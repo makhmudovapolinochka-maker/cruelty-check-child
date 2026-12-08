@@ -13,7 +13,7 @@
         { "name": "Fond", "slug": "fond", "color": "#FBF6EE" },
         { "name": "Surface", "slug": "surface", "color": "#F1DEDE" },
         { "name": "Principale", "slug": "principale", "color": "#9E4770" },
-        { "name": "Texte", "slug": "texte", "color": "#104547" },
+        { "name": "Texte", "slug": "texte", "color": "#1B3427" },
         { "name": "Surface alternative", "slug": "surface-alt", "color": "#E1EFE6" }
       ]
     },
@@ -45,7 +45,7 @@
       "rayon": "12px",
       "bordure": "2px",
       "duree": "0.2s",
-      "ombre": "0 0.5rem 1.5rem rgb(16 69 71 / 0.2)"
+      "ombre": "0 0.5rem 1.5rem rgb(27 52 39 / 0.2)"
     }
   },
   "styles": {
