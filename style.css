@@ -3,7 +3,7 @@ Theme Name: Cruelty Check Child
 Description: Thème enfant de Twenty Twenty-Five pour le projet Cruelty Check
 Author: Polina Makhmudova & Ihsan Allali
 Template: twentytwentyfive
-Version: 1.2.0
+Version: 1.3.0
 Text Domain: cruelty-check-child
 */
 
@@ -15,10 +15,14 @@ Text Domain: cruelty-check-child
   background: var(--wp--preset--color--texte);
   color: var(--wp--preset--color--fond);
 }
+/* Logo du header */
+.eco-header .eco-logo-entete {
+  margin: 0;
+}
 
-.eco-header .wp-block-site-title a {
-  color: var(--wp--preset--color--fond);
-  text-decoration: none;
+.eco-header .eco-logo-entete img {
+  display: block;
+  height: auto;
 }
 
 /* Liens du menu en pilules claires */
