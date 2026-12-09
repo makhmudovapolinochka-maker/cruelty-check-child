@@ -23,7 +23,11 @@
       "fluid": true,
       "fontFamilies": [
         { "name": "Titres", "slug": "titre", "fontFamily": "\"Playfair Display\", Georgia, serif" },
-        { "name": "Texte", "slug": "texte", "fontFamily": "\"Source Serif 4\", Georgia, serif" }
+        { "name": "Texte", "slug": "texte", "fontFamily": "\"Source Serif 4\", Georgia, serif" },
+        {"name": "Manuscrite",
+         "slug": "manuscrite",
+          "fontFamily": "\"Pinyon Script\", cursive"
+        }
       ],
       "fontSizes": [
         { "name": "Petit", "slug": "petit", "size": "0.875rem", "fluid": false },
@@ -45,7 +49,8 @@
       "rayon": "12px",
       "bordure": "2px",
       "duree": "0.2s",
-      "ombre": "0 0.5rem 1.5rem rgb(27 52 39 / 0.2)"
+           "ombre": "0 0.5rem 1.5rem rgb(27 52 39 / 0.2)",
+      "pilule": "999px"
     }
   },
   "styles": {
