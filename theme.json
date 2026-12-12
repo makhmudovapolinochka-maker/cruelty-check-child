@@ -48,7 +48,7 @@
       "rayon-l": "24px",
       "bordure": "2px",
       "duree": "0.2s",
-      "duree-apparition": "500ms",
+      "duree-apparition": "600ms",
       "ombre": "0 0.5rem 1.5rem rgb(27 52 39 / 0.2)",
       "ombre-carte": "0 0.25rem 1rem rgb(0 0 0 / 0.06)",
       "ombre-carte-survol": "0 0.5rem 1.5rem rgb(0 0 0 / 0.1)",

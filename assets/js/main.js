@@ -7,7 +7,8 @@ document.documentElement.classList.add("js");
 
 // 2. Apparition au défilement (cours 08)
 //    Dans Gutenberg : classe « reveal » sur les blocs à faire apparaître.
-const elementsReveal = document.querySelectorAll(".reveal");
+//    .eco-actions : la section entière déclenche ses cartes ensemble.
+const elementsReveal = document.querySelectorAll(".reveal, .eco-actions");
 
 if (elementsReveal.length > 0) {
   if ("IntersectionObserver" in window) {

@@ -390,98 +390,251 @@
 
 /* =========================================================
    Section 3 — Que peux-tu faire sur Cruelty Check ? (.eco-actions)
+   Figma : fond rose, cartes de 856 px. Zone icône blanche à gauche,
+   zone texte crème à droite, petit creux entre les deux en bas
+   (coins de 24 px qui se font face). Mobile : même visuel,
+   flèche › à la place du bouton, toute la carte est cliquable.
+   Une carte = un bloc Colonnes (colonne 1 icône, colonne 2 texte).
    ========================================================= */
 
-/* Fond vert sur toute la largeur de l'écran.
-   !important : marges « constrained » de WordPress */
+/* Fond rose sur toute la largeur de l'écran.
+   !important : marges « constrained », padding et couleurs
+   (classes has-…-color de WordPress, elles-mêmes en !important) */
 .eco-actions.eco-actions {
   width: 100vw;
   max-width: none !important;
   margin-left: calc(50% - 50vw) !important;
   margin-right: calc(50% - 50vw) !important;
+  padding: var(--wp--preset--spacing--xl) var(--wp--preset--spacing--l) !important;
+  background-color: var(--wp--preset--color--surface) !important;
+  color: var(--wp--preset--color--texte) !important;
 }
 
-/* Une carte = un bloc Colonnes.
-   !important : gap, padding et alignement écrits par Gutenberg */
-.eco-actions .wp-block-columns {
-  max-width: var(--wp--custom--largeur-actions);
-  margin-top: var(--wp--preset--spacing--xl);
+/* Titre : tout en vert, « Check » en manuscrite verte aussi */
+.eco-actions h2 {
+  margin: 0;
+  color: var(--wp--preset--color--texte);
+  font-size: clamp(1.3rem, 2.78vw, 2.5rem); /* 21 → 40 px */
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.eco-actions h2 mark {
+  background: none;
+  color: var(--wp--preset--color--texte) !important; /* bat has-principale-color */
+  font-family: var(--wp--preset--font-family--manuscrite);
+  font-size: 1.82em; /* 38 / 21 sur mobile */
+  font-weight: 400;
+  line-height: 0;
+}
+
+/* Carte : les deux colonnes restent côte à côte, même sur mobile.
+   !important : WordPress empile les colonnes sous 782 px (flex-wrap
+   et flex-basis: 100% en !important) et écrit gap / padding */
+.eco-actions .wp-block-columns.wp-block-columns {
+  position: relative; /* pour le lien qui couvre la carte (mobile) */
+  flex-wrap: nowrap !important;
+  max-width: 53.5rem; /* 856 px */
+  margin-top: var(--wp--preset--spacing--l);
   margin-bottom: 0;
   margin-left: auto !important;
   margin-right: auto !important;
   padding: 0 !important;
   gap: 0 !important;
   align-items: stretch !important;
-  border-radius: var(--wp--custom--rayon-l);
-  overflow: hidden;
-  box-shadow: var(--wp--custom--ombre-sombre);
 }
 
-.eco-actions .wp-block-columns > .wp-block-column {
+.eco-actions .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column {
   align-self: stretch !important;
   margin: 0 !important;
 }
 
-/* Colonne crème : icône centrée */
-.eco-actions .wp-block-columns > .wp-block-column:first-child {
-  flex-grow: 0;
+/* Zone icône : blanche, coins 24 / 0 / 12 / 24 sur mobile */
+.eco-actions .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column:first-child {
+  flex: 0 0 4.5rem !important;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--wp--preset--spacing--l) !important;
+  padding: var(--wp--preset--spacing--m) !important;
+  border-radius: 1.5rem 0 0.75rem 1.5rem;
+  background-color: var(--wp--preset--color--blanc) !important;
 }
 
 .eco-actions .wp-block-column:first-child .wp-block-image {
   margin: 0;
 }
 
+/* !important : largeur et hauteur écrites dans la balise */
 .eco-actions .wp-block-column:first-child img {
-  width: var(--wp--custom--icone) !important;
-  height: auto;
+  display: block;
+  width: auto !important;
+  height: 1.75rem !important; /* 28 px */
 }
 
-/* Colonne rose : texte */
-.eco-actions .wp-block-columns > .wp-block-column:last-child {
-  padding: var(--wp--preset--spacing--l) var(--wp--preset--spacing--xl) !important;
+/* Zone texte : crème, coins 0 / 24 / 24 / 12 sur mobile */
+.eco-actions .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column:last-child {
+  flex: 1 1 auto !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: var(--wp--preset--spacing--m) 3rem var(--wp--preset--spacing--m) var(--wp--preset--spacing--m) !important;
+  border-radius: 0 1.5rem 1.5rem 0.75rem;
+  background-color: var(--wp--preset--color--fond) !important;
+  color: var(--wp--preset--color--texte) !important;
+}
+
+/* !important : marges « flow » de WordPress entre les blocs */
+.eco-actions .wp-block-column:last-child > * {
+  margin: 0 !important;
 }
 
 .eco-actions .wp-block-column:last-child h3 {
-  margin-top: 0;
-  font-size: var(--wp--preset--font-size--sous-titre);
+  color: var(--wp--preset--color--texte);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
 }
 
-.eco-actions .wp-block-column:last-child .wp-block-buttons {
-  margin-top: var(--wp--preset--spacing--m);
+.eco-actions .wp-block-column:last-child p {
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 
-.eco-actions .wp-block-column:last-child .wp-element-button,
-.eco-actions .wp-block-column:last-child .wp-element-button:hover {
-  border: none;
+/* Mobile : le bouton devient un lien invisible qui couvre la carte,
+   avec une flèche › à droite. Le texte du lien reste lu par les
+   lecteurs d'écran (taille 0, pas display: none) */
+.eco-actions .wp-block-column:last-child .wp-element-button {
+  position: static;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--wp--preset--color--texte);
+  font-size: 0;
 }
 
-/* Apparition au défilement (cours 08) :
-   la carte est gérée par .reveal (style.css + main.js),
-   l'icône arrive juste après en tournant légèrement */
-.js .eco-actions .reveal .wp-block-column:first-child img {
+.eco-actions .wp-block-column:last-child .wp-element-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 1.5rem;
+}
+
+.eco-actions .wp-block-column:last-child .wp-element-button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 1.25rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.eco-actions .wp-block-column:last-child .wp-element-button:focus-visible {
+  outline: none;
+}
+
+.eco-actions .wp-block-column:last-child .wp-element-button:focus-visible::before {
+  outline: 3px solid var(--wp--preset--color--principale);
+  outline-offset: 3px;
+}
+
+/* Apparition au défilement (Figma) : toutes les cartes ensemble,
+   opacité 0 → 1 et 40 px vers le haut. main.js ajoute « is-visible »
+   sur la section. Sans JS (.js absent), tout reste visible. */
+.js .eco-actions .wp-block-columns {
   opacity: 0;
-  transform: scale(0.5) rotate(-12deg);
-  transition: opacity var(--wp--custom--duree-apparition) ease-out 150ms,
-              transform var(--wp--custom--duree-apparition) ease-out 150ms;
+  transform: translateY(2.5rem);
+  transition: opacity var(--wp--custom--duree-apparition) ease-out,
+              transform var(--wp--custom--duree-apparition) ease-out;
 }
 
-.js .eco-actions .reveal.is-visible .wp-block-column:first-child img {
+.js .eco-actions.is-visible .wp-block-columns {
   opacity: 1;
   transform: none;
 }
 
-/* Tablette et plus : icône 25 % | texte 75 % */
+/* Tablette et plus : version Figma desktop */
 @media (min-width: 782px) {
-  .eco-actions .wp-block-columns > .wp-block-column:first-child {
-    flex-basis: 25% !important;
+  .eco-actions.eco-actions {
+    padding: 7rem var(--wp--custom--marge-laterale) !important; /* 112 / 72 px */
   }
 
-  .eco-actions .wp-block-columns > .wp-block-column:last-child {
-    flex-basis: 75% !important;
+  .eco-actions h2 mark {
+    font-size: 2.25em; /* 90 / 40 */
+  }
+
+  .eco-actions .wp-block-columns.wp-block-columns {
+    margin-top: 2rem; /* 32 px entre les cartes */
+  }
+
+  .eco-actions h2 + .wp-block-columns.wp-block-columns {
+    margin-top: 3rem; /* 48 px sous le titre */
+  }
+
+  /* Zone icône 196 px, coins 48 / 0 / 24 / 48 */
+  .eco-actions .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column:first-child {
+    flex-basis: 12.25rem !important;
+    padding: var(--wp--preset--spacing--l) !important;
+    border-radius: 3rem 0 1.5rem 3rem;
+  }
+
+  .eco-actions .wp-block-column:first-child img {
+    height: 5.5rem !important; /* 88 px */
+  }
+
+  /* Zone texte : padding 32, écart 12, coins 0 / 48 / 48 / 24 */
+  .eco-actions .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column:last-child {
+    gap: 0.75rem;
+    padding: 2rem !important;
+    border-radius: 0 3rem 3rem 1.5rem;
+  }
+
+  .eco-actions .wp-block-column:last-child h3 {
+    font-size: var(--wp--preset--font-size--sous-titre); /* 24 px */
+  }
+
+  .eco-actions .wp-block-column:last-child p {
+    font-size: 1rem;
+    line-height: 1.5; /* 16 / 24 */
+  }
+
+  /* Le vrai bouton vert revient, la flèche disparaît */
+  .eco-actions .wp-block-column:last-child .wp-block-buttons {
+    margin-top: 0.25rem !important;
+  }
+
+  .eco-actions .wp-block-column:last-child .wp-element-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.5rem;
+    border: var(--wp--custom--bordure) solid var(--wp--preset--color--texte);
+    border-radius: var(--wp--custom--pilule);
+    background: var(--wp--preset--color--texte);
+    color: var(--wp--preset--color--fond);
+    font-size: 0.875rem;
+    transition: background var(--wp--custom--duree) ease-out,
+                color var(--wp--custom--duree) ease-out;
+  }
+
+  .eco-actions .wp-block-column:last-child .wp-element-button:is(:hover, :focus-visible) {
+    background: transparent;
+    color: var(--wp--preset--color--texte);
+  }
+
+  .eco-actions .wp-block-column:last-child .wp-element-button::before,
+  .eco-actions .wp-block-column:last-child .wp-element-button::after {
+    display: none;
+  }
+
+  .eco-actions .wp-block-column:last-child .wp-element-button:focus-visible {
+    outline: 3px solid var(--wp--preset--color--principale);
+    outline-offset: 3px;
   }
 }
 
@@ -629,7 +782,7 @@
     transform: none;
   }
 
-  .js .eco-actions .reveal .wp-block-column:first-child img {
+  .js .eco-actions .wp-block-columns {
     opacity: 1;
     transform: none;
   }
