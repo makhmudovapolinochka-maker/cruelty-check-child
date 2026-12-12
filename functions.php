@@ -1,5 +1,8 @@
 <?php
 
+// Produits, fiche et recherche (type de contenu « Produit »)
+require_once get_stylesheet_directory() . '/inc/produits.php';
+
 define(
     'CRUELTY_CHECK_FONTS',
     'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&display=swap'
@@ -33,6 +36,33 @@ add_action( 'wp_enqueue_scripts', function () {
             $dossier . '/assets/css/accueil.css',
             array( 'cruelty-check-child-style' ),
             $version
+        );
+    }
+
+    // Pages Recherche, fiche produit et résultats : styles + suggestions
+    if ( is_page( 'recherche' ) || is_singular( 'produit' ) || is_search() ) {
+        wp_enqueue_style(
+            'cruelty-check-recherche',
+            $dossier . '/assets/css/recherche.css',
+            array( 'cruelty-check-child-style' ),
+            $version
+        );
+
+        wp_enqueue_script(
+            'cruelty-check-recherche',
+            $dossier . '/assets/js/recherche.js',
+            array(),
+            $version,
+            array( 'strategy' => 'defer', 'in_footer' => true )
+        );
+
+        wp_add_inline_script(
+            'cruelty-check-recherche',
+            'window.ecoRecherche = ' . wp_json_encode( array(
+                'accueil'  => home_url( '/' ),
+                'produits' => eco_liste_produits(),
+            ) ) . ';',
+            'before'
         );
     }
 
