@@ -33,7 +33,6 @@
 /* Page Recherche seule : la section remplit l'écran sous le header,
    le footer n'apparaît qu'en descendant (header mobile : 64 px) */
 .eco-recherche:only-child {
-  justify-content: center;
   min-height: calc(100svh - 4rem);
 }
 
@@ -51,6 +50,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  /* Espace à droite = ce que « cruelty free » dépasse :
+     l'ensemble (titre + manuscrite) reste centré sur la page */
+  padding-right: calc(1.2 * 2.8em);
 }
 
 .eco-recherche__script {
@@ -92,8 +94,8 @@
 .eco-recherche__loupe {
   flex: none;
   align-self: center;
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
   color: var(--wp--preset--color--texte);
 }
 
@@ -485,12 +487,13 @@
      le footer n'apparaît qu'en descendant */
   .eco-recherche:only-child {
     min-height: calc(100svh - var(--wp--custom--hauteur-header));
-    padding-top: 4rem;
+    padding-top: clamp(4rem, 10vw, 9rem);
     padding-bottom: 4rem;
   }
 
   .eco-recherche__titre {
     margin-bottom: 1.5rem;
+    padding-right: calc(2 * 1.83em);
   }
 
   /* Sur la fiche et les résultats, la section est plus basse */
@@ -517,6 +520,11 @@
 
   .eco-recherche__champ {
     font-size: 1.125rem; /* 18 / 25 */
+  }
+
+  .eco-recherche__loupe {
+    width: 1.875rem; /* 30 px */
+    height: 1.875rem;
   }
 
   /* Bouton « Rechercher » : 144 × 52, vert, pilule */
