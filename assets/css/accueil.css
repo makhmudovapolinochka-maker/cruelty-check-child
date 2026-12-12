@@ -67,7 +67,7 @@
 
 /* Sous-titre : 16/24 mobile, 18/25 desktop */
 .eco-hero h1 + p {
-  max-width: 24.25rem; /* 387 px */
+  max-width: 27rem; /* une ligne pour « …qu'il en a l'air ? » */
   margin-top: var(--wp--preset--spacing--l);
   margin-bottom: 0;
   font-size: clamp(1rem, 1.25vw, 1.125rem);
