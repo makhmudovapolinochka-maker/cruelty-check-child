@@ -411,13 +411,17 @@
 }
 
 /* Titre : tout en vert, « Check » en manuscrite verte aussi */
+/* !important : couleur claire écrite par WordPress (classe has-fond-color).
+   Sur une seule ligne : taille liée à la largeur de l'écran sur mobile */
 .eco-actions h2 {
+  max-width: none;
   margin: 0;
-  color: var(--wp--preset--color--texte);
-  font-size: clamp(1.3rem, 2.78vw, 2.5rem); /* 21 → 40 px */
+  color: var(--wp--preset--color--texte) !important;
+  font-size: 4.4vw; /* ≈ 19 px sur 440 px */
   font-weight: 700;
   line-height: 1.15;
   text-align: center;
+  white-space: nowrap;
 }
 
 .eco-actions h2 mark {
@@ -427,6 +431,7 @@
   font-size: 1.82em; /* 38 / 21 sur mobile */
   font-weight: 400;
   line-height: 0;
+  margin-left: 0.15em;
 }
 
 /* Carte : les deux colonnes restent côte à côte, même sur mobile.
@@ -504,7 +509,15 @@
 
 /* Mobile : le bouton devient un lien invisible qui couvre la carte,
    avec une flèche › à droite. Le texte du lien reste lu par les
-   lecteurs d'écran (taille 0, pas display: none) */
+   lecteurs d'écran (taille 0, pas display: none).
+   Le bloc Boutons sort du flux : plus d'espace vide en bas de la carte.
+   !important : marges « flow » de WordPress */
+.eco-actions .wp-block-column:last-child .wp-block-buttons {
+  position: absolute;
+  inset: 0;
+  margin: 0 !important;
+}
+
 .eco-actions .wp-block-column:last-child .wp-element-button {
   position: static;
   min-height: 0;
@@ -522,7 +535,8 @@
   border-radius: 1.5rem;
 }
 
-.eco-actions .wp-block-column:last-child .wp-element-button::after {
+/* Flèche › : dessinée sur la colonne texte (décorative) */
+.eco-actions .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column:last-child::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -562,6 +576,10 @@
 @media (min-width: 782px) {
   .eco-actions.eco-actions {
     padding: 7rem var(--wp--custom--marge-laterale) !important; /* 112 / 72 px */
+  }
+
+  .eco-actions h2 {
+    font-size: clamp(1.75rem, 2.78vw, 2.5rem); /* 40 px sur 1440 */
   }
 
   .eco-actions h2 mark {
@@ -605,7 +623,12 @@
 
   /* Le vrai bouton vert revient, la flèche disparaît */
   .eco-actions .wp-block-column:last-child .wp-block-buttons {
+    position: static;
     margin-top: 0.25rem !important;
+  }
+
+  .eco-actions .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column:last-child::after {
+    display: none;
   }
 
   .eco-actions .wp-block-column:last-child .wp-element-button {
@@ -627,8 +650,7 @@
     color: var(--wp--preset--color--texte);
   }
 
-  .eco-actions .wp-block-column:last-child .wp-element-button::before,
-  .eco-actions .wp-block-column:last-child .wp-element-button::after {
+  .eco-actions .wp-block-column:last-child .wp-element-button::before {
     display: none;
   }
 
