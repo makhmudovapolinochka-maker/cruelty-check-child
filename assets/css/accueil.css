@@ -175,6 +175,10 @@
 
 /* =========================================================
    Section 2 — Que vérifions-nous réellement ? (.eco-criteres)
+   Figma desktop : padding 100 / 72, cartes 395 × 390, icône en HAUT,
+   fond vert, coins 24 px, ombre très légère, « pop » au survol.
+   Figma mobile : cartes horizontales (icône à gauche, texte à droite).
+   Le contenu des blocs ne change pas : seul l'ordre visuel change (CSS).
    ========================================================= */
 
 /* Pleine largeur avec marges de page.
@@ -183,8 +187,7 @@
   max-width: none;
   margin-left: 0 !important;
   margin-right: 0 !important;
-  padding-left: var(--wp--custom--marge-page);
-  padding-right: var(--wp--custom--marge-page);
+  padding: var(--wp--preset--spacing--xl) var(--wp--preset--spacing--l); /* 48 / 24 px */
 }
 
 .eco-criteres.eco-criteres > * {
@@ -193,72 +196,178 @@
   margin-right: 0 !important;
 }
 
-/* Texte d'intro : environ 2/3 de la largeur (Figma) */
-.eco-criteres.eco-criteres > p {
-  max-width: var(--wp--custom--largeur-texte);
+/* Titre : 22 px mobile → 40 px desktop */
+.eco-criteres h2 {
+  margin: 0;
+  font-size: clamp(1.375rem, 2.78vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
 }
 
-/* Mot « réellement ? » décalé vers le bas, sur la même ligne */
+/* « réellement ? » : manuscrite prune, sur la même ligne */
 .eco-criteres h2 mark {
-  position: relative;
-  top: 0.35em;
+  background: none;
+  font-family: var(--wp--preset--font-family--manuscrite);
+  font-size: 1.82em; /* 40 / 22 sur mobile */
+  font-weight: 400;
+  line-height: 0;
 }
 
-/* Mobile : une carte par ligne */
+/* Texte d'intro : 16 px mobile, 18/25 desktop, 856 px max */
+.eco-criteres.eco-criteres > p {
+  max-width: 53.5rem;
+  margin-top: var(--wp--preset--spacing--l);
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.39;
+}
+
+/* Liste des cartes : une sous l'autre sur mobile */
 .eco-criteres .is-layout-grid {
   grid-template-columns: 1fr;
-  gap: var(--wp--preset--spacing--xl);
-  margin-top: var(--wp--preset--spacing--xl);
+  gap: var(--wp--preset--spacing--l);
+  margin-top: var(--wp--preset--spacing--l);
 }
 
-/* Cartes : ombre + espace intérieur.
-   !important : padding écrit dans la balise par Gutenberg */
+/* Carte mobile : icône à gauche (40 px), titre + texte à droite.
+   !important : padding et fond écrits dans la balise par Gutenberg */
 .eco-criteres .is-layout-grid > * {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  grid-template-areas:
+    "icone titre"
+    "icone texte";
   align-items: center;
-  gap: var(--wp--preset--spacing--l);
-  padding: 3.5rem var(--wp--preset--spacing--xl) !important;
-  box-shadow: var(--wp--custom--ombre-carte);
+  column-gap: var(--wp--preset--spacing--m);
+  row-gap: 0.25rem;
+  padding: 1.25rem !important; /* 20 px */
+  border-radius: var(--wp--custom--rayon-m);
+  background-color: var(--wp--preset--color--texte) !important;
+  color: var(--wp--preset--color--fond);
+  text-align: left;
   transition: transform var(--wp--custom--duree) ease-out,
               box-shadow var(--wp--custom--duree) ease-out;
 }
 
-/* Effet « pop » au survol */
-.eco-criteres .is-layout-grid > *:hover {
-  transform: translateY(-6px) scale(1.03);
-  box-shadow: var(--wp--custom--ombre-carte-survol);
+/* !important : marges « flow » de WordPress entre les blocs */
+.eco-criteres .is-layout-grid > * > * {
+  margin: 0 !important;
 }
 
 .eco-criteres .is-layout-grid h3 {
-  font-size: var(--wp--preset--font-size--sous-titre);
+  grid-area: titre;
+  align-self: end;
+  color: var(--wp--preset--color--fond);
+  font-size: 1rem;
+  font-weight: 700;
 }
 
-/* Icône poussée vers le bas de la carte */
+.eco-criteres .is-layout-grid p {
+  grid-area: texte;
+  align-self: start;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
 .eco-criteres .is-layout-grid .wp-block-image {
-  margin-top: auto;
-  margin-bottom: 0;
+  grid-area: icone;
 }
 
 /* !important : largeur de l'image écrite dans la balise */
 .eco-criteres .is-layout-grid .wp-block-image img {
-  width: var(--wp--custom--icone) !important;
+  display: block;
+  width: 100% !important;
+  height: auto;
 }
 
-/* Espace au-dessus du bouton « Guide des mentions » */
+/* Bouton « Guide des mentions » : contour, centré sur mobile */
 .eco-criteres .wp-block-buttons {
-  margin-top: var(--wp--preset--spacing--xl);
+  justify-content: center;
+  margin-top: var(--wp--preset--spacing--l);
 }
 
-/* Tablette et plus : 3 cartes presque carrées
+.eco-criteres .wp-element-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem; /* 48 px */
+  padding: 0 1.75rem;
+  border: 1px solid var(--wp--preset--color--texte);
+  border-radius: 1.25rem;
+  background: transparent;
+  color: var(--wp--preset--color--texte);
+  font-size: 0.875rem;
+  transition: background var(--wp--custom--duree) ease-out;
+}
+
+.eco-criteres .wp-element-button:is(:hover, :focus-visible) {
+  background: var(--wp--preset--color--surface);
+}
+
+/* Tablette et plus : 3 cartes, icône en haut, tout centré
    (782px = point où WordPress place les colonnes côte à côte) */
 @media (min-width: 782px) {
-  .eco-criteres .is-layout-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .eco-criteres.eco-criteres {
+    padding: 6.25rem var(--wp--custom--marge-laterale); /* 100 / 72 px */
   }
 
+  .eco-criteres h2 mark {
+    font-size: 1.6em; /* 64 / 40 */
+  }
+
+  .eco-criteres .is-layout-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3.5rem; /* 56 px */
+    margin-top: 3.5rem;
+  }
+
+  /* Icône en haut : flex en colonne + order sur l'image */
   .eco-criteres .is-layout-grid > * {
-    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.75rem; /* 28 px */
+    aspect-ratio: 395 / 390;
+    padding: 3rem !important; /* 48 px */
+    border-radius: var(--wp--custom--rayon-l);
+    box-shadow: var(--wp--custom--ombre-carte);
+    text-align: center;
+  }
+
+  .eco-criteres .is-layout-grid .wp-block-image {
+    order: -1;
+  }
+
+  .eco-criteres .is-layout-grid .wp-block-image img {
+    width: auto !important;
+    height: 6rem; /* icônes de même hauteur */
+  }
+
+  .eco-criteres .is-layout-grid h3 {
+    font-size: var(--wp--preset--font-size--sous-titre); /* 24 px */
+  }
+
+  .eco-criteres .is-layout-grid p {
+    font-size: 1rem;
+    line-height: 1.5; /* 16 / 24 */
+  }
+
+  /* « Pop » : la carte grandit de 10 px de chaque côté (Figma) */
+  .eco-criteres .is-layout-grid > *:hover {
+    transform: scale(1.05);
+    box-shadow: var(--wp--custom--ombre-carte-survol);
+  }
+
+  /* Bouton : 211 × 52, pilule, aligné à gauche */
+  .eco-criteres .wp-block-buttons {
+    justify-content: flex-start;
+    margin-top: 3.5rem;
+  }
+
+  .eco-criteres .wp-element-button {
+    min-height: 3.25rem; /* 52 px */
+    border-width: 1.5px;
+    border-radius: var(--wp--custom--pilule);
+    font-size: 1rem;
   }
 }
 
