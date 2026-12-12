@@ -274,13 +274,25 @@ body {
   }
 }
 
-/* ===== Pied de page ===== */
-.eco-footer {
+/* =========================================================
+   Pied de page (.eco-footer) — Figma « Footer / Final »
+   Mobile (440) : logo centré, le reste aligné à gauche,
+   menu en liste avec traits. Desktop (≥ 782) : tout centré
+   dans une colonne de 558 px, menu sur une ligne avec points.
+   ========================================================= */
+
+/* !important : alignement écrit par WordPress (groupe flex vertical centré) */
+.eco-footer.eco-footer {
+  align-items: stretch !important;
   gap: 0;
   padding: var(--wp--preset--spacing--xl) var(--wp--preset--spacing--l);
   background-color: var(--wp--preset--color--texte);
   color: var(--wp--preset--color--fond);
-  text-align: center;
+}
+
+/* !important : marges « flow » de WordPress entre les blocs */
+.eco-footer.eco-footer > * {
+  margin: 0 !important;
 }
 
 .eco-footer a {
@@ -292,56 +304,77 @@ body {
   text-decoration: underline;
 }
 
-/* Logo + nom en deux polices */
+/* Logo lapin : 49 × 72 sur mobile, centré */
 .eco-footer .eco-logo {
-  margin: 0;
+  align-self: center;
 }
 
+.eco-footer .eco-logo img {
+  display: block;
+  width: 3.0625rem;
+  height: auto;
+}
+
+/* « Cruelty » + « Check » en dessous, décalé à droite */
 .eco-footer .eco-wordmark {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  margin: var(--wp--preset--spacing--m) 0 0;
+  align-items: flex-start;
+  align-self: center;
+  margin-top: var(--wp--preset--spacing--s) !important;
   line-height: 1;
 }
 
 .eco-wordmark-cruelty {
   font-family: var(--wp--preset--font-family--titre);
+  font-size: 1.25rem;
   font-weight: 700;
-  font-size: 2.25rem;
 }
 
 .eco-wordmark-check {
+  margin: -0.45em 0 0 1.35em;
   font-family: var(--wp--preset--font-family--manuscrite);
-  font-size: 2rem;
-  margin-block-start: 0;
-  margin-inline-start: 3em;
+  font-size: 1.75rem;
 }
 
-/* Newsletter : champ blanc + bouton rose clair */
+/* Newsletter : titre au-dessus, champ + bouton sur une ligne */
 .eco-footer .eco-newsletter {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: var(--wp--preset--spacing--s);
-  margin-block-start: var(--wp--preset--spacing--xl);
+  margin-top: var(--wp--preset--spacing--xl) !important;
+}
+
+.eco-newsletter__label {
+  font-family: var(--wp--preset--font-family--titre);
+  font-size: 0.75rem; /* 12 px */
+  font-weight: 700;
+}
+
+.eco-newsletter__champs {
+  display: flex;
+  gap: 0.625rem;
+  width: min(100%, 19.5rem); /* 189 + 98 px (Figma mobile) */
 }
 
 .eco-newsletter input {
-  width: 18rem;
-  max-width: 100%;
-  padding: 0.5rem 0.75rem;
+  flex: 1;
+  min-width: 0;
+  min-height: 1.625rem; /* 26 px */
+  padding: 0 0.75rem;
   border: 0;
-  border-radius: 6px;
-  background-color: var(--wp--preset--color--blanc);
+  border-radius: 0.625rem;
+  background-color: var(--wp--preset--color--fond);
   color: var(--wp--preset--color--texte);
   font-family: var(--wp--preset--font-family--titre);
+  font-size: 0.75rem;
   font-weight: 700;
-  font-size: var(--wp--preset--font-size--petit);
 }
 
 .eco-newsletter input::placeholder {
-  color: rgb(27 52 39 / 0.45);
+  color: var(--wp--preset--color--texte);
+  opacity: 0.45;
 }
 
 .eco-newsletter input:focus-visible {
@@ -350,15 +383,19 @@ body {
 }
 
 .eco-footer .eco-newsletter .wp-element-button {
-  padding: 0.5rem 1.5rem;
+  flex: none;
+  min-height: 1.625rem;
+  padding: 0 1.5rem;
   border: 0;
-  border-radius: var(--wp--custom--pilule);
+  border-radius: 1.25rem;
   background-color: var(--wp--preset--color--surface);
   color: var(--wp--preset--color--texte);
   font-family: var(--wp--preset--font-family--titre);
+  font-size: 0.75rem;
   font-weight: 700;
-  font-size: var(--wp--preset--font-size--petit);
   cursor: pointer;
+  transition: background-color var(--wp--custom--duree) ease-out,
+              color var(--wp--custom--duree) ease-out;
 }
 
 .eco-footer .eco-newsletter .wp-element-button:is(:hover, :focus-visible) {
@@ -366,53 +403,168 @@ body {
   color: var(--wp--preset--color--fond);
 }
 
-/* Menu avec points */
+/* Menu mobile : liste à gauche, traits clairs (40 %) entre les liens.
+   Sélecteurs longs : WordPress centre le menu (variable de justification) */
 .eco-footer .eco-nav-footer {
-  margin-block-start: var(--wp--preset--spacing--l);
-  font-size: var(--wp--preset--font-size--normal);
+  width: 100%;
+  margin-top: var(--wp--preset--spacing--l) !important;
+  font-size: 0.8125rem; /* 13 px */
 }
 
-.eco-nav-footer .wp-block-navigation__container {
-  gap: var(--wp--preset--spacing--l);
+.eco-footer .eco-nav-footer .wp-block-navigation__container {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
 }
 
-.eco-nav-footer .wp-block-navigation-item + .wp-block-navigation-item::before {
-  content: "•" / "";
-  margin-inline-end: var(--wp--preset--spacing--l);
+.eco-footer .eco-nav-footer .wp-block-navigation-item {
+  padding: 0.5rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--fond) 40%, transparent);
 }
 
-/* Réseaux : petits carrés noirs, logo blanc */
+.eco-footer .eco-nav-footer .wp-block-navigation-item:last-child {
+  border-bottom: 0;
+}
+
+/* Réseaux : carrés noirs, logo blanc, à gauche sur mobile */
 .eco-footer .wp-block-social-links {
-  justify-content: center;
-  gap: var(--wp--preset--spacing--s);
-  margin-block-start: var(--wp--preset--spacing--l);
-  font-size: 1rem;
+  justify-content: flex-start;
+  gap: 0.375rem;
+  margin-top: var(--wp--preset--spacing--l) !important;
 }
 
+/* Noir : couleur propre aux logos des réseaux (hors palette du site) */
 .eco-footer .wp-block-social-links.is-style-logos-only .wp-social-link {
-  padding: 0.3rem;
-  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border-radius: 0.375rem;
   background-color: #000000;
   color: var(--wp--preset--color--fond);
 }
 
-/* Liens légaux avec traits fins */
+.eco-footer .wp-social-link svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Liens légaux : en colonne sur mobile */
 .eco-footer .eco-legal {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin: var(--wp--preset--spacing--xl) 0 0;
+  flex-direction: column;
+  margin-top: var(--wp--preset--spacing--m) !important;
   padding: 0;
   list-style: none;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
+  line-height: 2; /* 11 / 25 */
 }
 
-.eco-footer .eco-legal li {
-  padding-inline: var(--wp--preset--spacing--l);
-}
+/* Desktop : colonne centrée de 558 px (Figma 1440 × 584) */
+@media (min-width: 782px) {
+  .eco-footer.eco-footer {
+    align-items: center !important;
+    padding: 5.25rem var(--wp--custom--marge-laterale) 2.5rem; /* 84 / 40 px */
+    text-align: center;
+  }
 
-.eco-footer .eco-legal li + li {
-  border-inline-start: 1px solid var(--wp--preset--color--fond);
+  .eco-footer .eco-logo img {
+    width: 5.625rem; /* 90 × 131 */
+  }
+
+  .eco-wordmark-cruelty {
+    font-size: 2rem; /* 32 px */
+  }
+
+  .eco-wordmark-check {
+    font-size: 3rem; /* 48 px */
+  }
+
+  .eco-footer .eco-newsletter {
+    width: min(100%, 34.875rem); /* 558 px */
+    margin-top: 3rem !important;
+    text-align: left;
+  }
+
+  .eco-newsletter__label {
+    font-size: 1rem; /* 16 px */
+  }
+
+  .eco-newsletter__champs {
+    width: 100%;
+  }
+
+  /* Champ 397 × 36, bouton 150 × 36 */
+  .eco-newsletter input {
+    min-height: 2.25rem;
+    background-color: var(--wp--preset--color--blanc);
+    font-size: 0.875rem;
+  }
+
+  .eco-footer .eco-newsletter .wp-element-button {
+    min-height: 2.25rem;
+    padding: 0 1.875rem;
+    font-size: 0.875rem;
+  }
+
+  /* Menu sur une ligne, séparé par des points */
+  .eco-footer .eco-nav-footer {
+    width: auto;
+    margin-top: 1.5rem !important;
+    font-size: 1.125rem; /* 18 px */
+  }
+
+  .eco-footer .eco-nav-footer .wp-block-navigation__container {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .eco-footer .eco-nav-footer .wp-block-navigation-item {
+    padding: 0;
+    border-top: 0;
+  }
+
+  .eco-footer .eco-nav-footer .wp-block-navigation-item + .wp-block-navigation-item::before {
+    content: "•" / "";
+    margin-inline-end: 1.5rem;
+  }
+
+  .eco-footer .wp-block-social-links {
+    justify-content: center;
+    margin-top: 2rem !important;
+  }
+
+  /* Carrés 40 × 40, logo 27 × 28 */
+  .eco-footer .wp-block-social-links.is-style-logos-only .wp-social-link {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .eco-footer .wp-social-link svg {
+    width: 1.6875rem;
+    height: 1.75rem;
+  }
+
+  /* Liens légaux sur une ligne, traits fins de 1 px entre eux */
+  .eco-footer .eco-legal {
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 2.25rem !important;
+    font-size: 0.8125rem; /* 13 / 25 */
+    line-height: 1.92;
+  }
+
+  .eco-footer .eco-legal li {
+    padding-inline: 1.3125rem; /* écart 21 px */
+  }
+
+  .eco-footer .eco-legal li + li {
+    border-inline-start: 1px solid var(--wp--preset--color--fond);
+  }
 }
 
 /* Texte lu par les lecteurs d'écran mais invisible */
