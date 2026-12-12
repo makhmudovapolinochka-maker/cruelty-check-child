@@ -152,7 +152,11 @@ body {
 }
 
 /* Liens en colonne, alignés à gauche */
-.eco-header .is-menu-open .wp-block-navigation__responsive-container-content {
+/* Sélecteur long : WordPress écrit
+   « .wp-block-navigation__responsive-container.is-menu-open
+     .wp-block-navigation__responsive-container-content { padding-top… } »
+   Liens à 40 px sous la bande verte (Figma : Y 102) */
+.eco-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
   padding: 6.375rem 2.4375rem 2rem; /* 102 / 39 px */
   align-items: stretch;
 }
@@ -163,8 +167,9 @@ body {
   gap: 0;
 }
 
-/* Liens alignés à gauche (Figma : X 39) */
-.eco-header .is-menu-open .wp-block-navigation-item {
+/* Liens alignés à gauche (Figma : X 39).
+   Sélecteur long : même raison que ci-dessus */
+.eco-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content .wp-block-navigation-item {
   width: 100%;
   align-items: flex-start;
 }
