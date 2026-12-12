@@ -7,9 +7,11 @@
 
 <!-- wp:html -->
 <form class="eco-newsletter" action="/newsletter/" method="get">
-  <label for="eco-newsletter-email" class="eco-visuellement-cache">Ton adresse e-mail</label>
-  <input type="email" id="eco-newsletter-email" name="email" placeholder="ton@email.be" autocomplete="email" required>
-  <button type="submit" class="wp-element-button">S'inscrire à la newsletter</button>
+  <label for="eco-newsletter-email" class="eco-newsletter__label">S'inscrire à la Newsletter</label>
+  <div class="eco-newsletter__champs">
+    <input type="email" id="eco-newsletter-email" name="email" placeholder="ton@email.be" autocomplete="email" required>
+    <button type="submit" class="wp-element-button">S'inscrire</button>
+  </div>
 </form>
 <!-- /wp:html -->
 

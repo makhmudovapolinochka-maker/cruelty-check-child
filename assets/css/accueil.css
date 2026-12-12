@@ -1,0 +1,817 @@
+/* =========================================================
+   CRUELTY CHECK — Page d'accueil
+   Chargé uniquement sur l'accueil (functions.php).
+   Mobile first : styles de base = mobile, puis @media (min-width).
+   Toutes les valeurs viennent des tokens de theme.json
+   (--wp--preset--… et --wp--custom--…).
+
+   À propos des !important : Gutenberg écrit certains styles
+   directement dans la balise (style="…") ou en !important
+   (marges de la mise en page « constrained »). Chaque !important
+   ci-dessous est commenté avec sa raison.
+   ========================================================= */
+
+
+/* =========================================================
+   Section 1 — Hero (.eco-hero, bloc Couverture)
+   Figma « Image hero » : 1440 × 820, texte en X 66 / Y 158,
+   largeur 530, titre 60/64, « produit. » en manuscrite.
+   Mobile (440) : tout est centré, titre 33 px.
+   ========================================================= */
+
+/* Hauteur, marges et position du contenu.
+   !important : hauteur, padding et position écrits par Gutenberg */
+.eco-hero.eco-hero {
+  min-height: 30rem !important;
+  padding: var(--wp--preset--spacing--xl) var(--wp--preset--spacing--l) !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+}
+
+/* Pas de voile sur la photo (le fond rose fait partie de l'image).
+   !important : opacité du voile écrite par Gutenberg */
+.eco-hero .wp-block-cover__background {
+  opacity: 0 !important;
+}
+
+/* Mobile (Figma 440) : fond rose dégradé + bande photo de 160 px
+   sous le sous-titre. La grande photo est cachée sous 782 px. */
+.eco-hero.eco-hero {
+  background: url("../images/hero-mobile-fond.webp") center / cover;
+}
+
+.eco-hero .wp-block-cover__image-background {
+  display: none;
+}
+
+/* Bande photo (décorative : pseudo-élément, pas de texte alternatif).
+   Pleine largeur de l'écran : 100vw recentré */
+.eco-hero h1 + p::after {
+  content: "";
+  display: block;
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  height: 10rem; /* 160 px */
+  margin-top: var(--wp--preset--spacing--l);
+  margin-left: -50vw;
+  /* Bords de la photo fondus dans l'image elle-même (WebP transparent) :
+     pas de coupure avec le fond. Hauteur fixe, jamais étirée */
+  background: url("../images/hero-mobile-photo.webp") center / auto 100% no-repeat;
+}
+
+/* Mobile : titre en haut, bouton en bas, tout centré */
+.eco-hero .wp-block-cover__inner-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Titre : « Avant d'acheter, vérifie ton produit. » */
+.eco-hero h1 {
+  margin: 0;
+  color: var(--wp--preset--color--texte);
+  font-size: clamp(2.0625rem, 4.17vw, 3.75rem); /* 33 → 60 px */
+  font-weight: 700;
+  line-height: 1.067; /* 64 / 60 */
+}
+
+/* « produit. » : manuscrite prune, sans agrandir la ligne */
+.eco-hero h1 mark {
+  background: none;
+  font-family: var(--wp--preset--font-family--manuscrite);
+  font-size: 1.83em; /* 110 / 60 */
+  font-weight: 400;
+  line-height: 0;
+}
+
+/* Sous-titre : 16/24 mobile, 18/25 desktop */
+.eco-hero h1 + p {
+  max-width: 18.4375rem; /* 295 px sur mobile (Figma) */
+  margin-top: var(--wp--preset--spacing--l);
+  margin-bottom: 0;
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.39;
+}
+
+/* Bouton « Vérifier un produit » : poussé en bas sur mobile */
+.eco-hero .wp-block-buttons {
+  margin-top: auto;
+  padding-top: var(--wp--preset--spacing--l);
+}
+
+.eco-hero .wp-element-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.5rem;
+  border: var(--wp--custom--bordure) solid var(--wp--preset--color--texte);
+  border-radius: 1.25rem; /* 20 px sur mobile */
+  background: var(--wp--preset--color--texte);
+  color: var(--wp--preset--color--fond);
+  font-size: 0.875rem;
+  transition: background var(--wp--custom--duree) ease-out,
+              color var(--wp--custom--duree) ease-out;
+}
+
+.eco-hero .wp-element-button:is(:hover, :focus-visible) {
+  background: transparent;
+  color: var(--wp--preset--color--texte);
+}
+
+/* Tablette et plus : texte à gauche, comme Figma */
+@media (min-width: 782px) {
+  .eco-hero.eco-hero {
+    min-height: clamp(36rem, 57vw, 51.25rem) !important; /* 820 px sur 1440 */
+    padding: clamp(5rem, 11vw, 9.875rem) 4.6vw clamp(4rem, 9vw, 7.5rem) !important;
+    justify-content: flex-start !important;
+  }
+
+  /* !important : marges « constrained » de WordPress dans la couverture */
+  .eco-hero .wp-block-cover__inner-container > * {
+    margin-left: 0 !important;
+  }
+
+  /* Grande photo de nouveau visible, bande mobile cachée */
+  .eco-hero.eco-hero {
+    background: none;
+  }
+
+  .eco-hero .wp-block-cover__image-background {
+    display: block;
+    object-position: center;
+  }
+
+  .eco-hero h1 + p {
+    max-width: 27rem; /* une ligne pour « …qu'il en a l'air ? » */
+  }
+
+  .eco-hero h1 + p::after {
+    display: none;
+  }
+
+  .eco-hero .wp-block-cover__inner-container {
+    align-items: flex-start;
+    max-width: 33.125rem; /* 530 px */
+    margin-left: 0;
+    text-align: left;
+  }
+
+  /* Bouton : 240 × 60, pilule, texte 21,6 px (Figma) */
+  .eco-hero .wp-block-buttons {
+    margin-top: 0;
+    padding-top: clamp(3rem, 15.4vw, 13.875rem); /* 222 px sur 1440 */
+  }
+
+  .eco-hero .wp-element-button {
+    min-height: 3.75rem;
+    padding: 0 2.125rem;
+    border-radius: var(--wp--custom--pilule);
+    font-size: 1.35rem;
+  }
+}
+
+
+/* =========================================================
+   Section 2 — Que vérifions-nous réellement ? (.eco-criteres)
+   Figma desktop : padding 100 / 72, cartes 395 × 390, icône en HAUT,
+   fond vert, coins 24 px, ombre très légère, « pop » au survol.
+   Figma mobile : cartes horizontales (icône à gauche, texte à droite).
+   Le contenu des blocs ne change pas : seul l'ordre visuel change (CSS).
+   ========================================================= */
+
+/* Pleine largeur avec marges de page.
+   Classe doublée + !important : marges « constrained » de WordPress */
+.eco-criteres.eco-criteres {
+  max-width: none;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding: var(--wp--preset--spacing--xl) var(--wp--preset--spacing--l); /* 48 / 24 px */
+}
+
+.eco-criteres.eco-criteres > * {
+  max-width: none;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Titre : 22 px mobile → 40 px desktop */
+.eco-criteres h2 {
+  margin: 0;
+  font-size: clamp(1.375rem, 2.78vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+/* « réellement ? » : manuscrite prune, sur la même ligne */
+.eco-criteres h2 mark {
+  background: none;
+  font-family: var(--wp--preset--font-family--manuscrite);
+  font-size: 1.82em; /* 40 / 22 sur mobile */
+  font-weight: 400;
+  line-height: 0;
+  margin-left: 0.2em; /* espace de 12 px (Figma) */
+}
+
+/* Texte d'intro : 16 px mobile, 18/25 desktop, 856 px max */
+.eco-criteres.eco-criteres > p {
+  max-width: 53.5rem;
+  margin-top: var(--wp--preset--spacing--l);
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.39;
+}
+
+/* Liste des cartes : une sous l'autre sur mobile */
+.eco-criteres .is-layout-grid {
+  grid-template-columns: 1fr;
+  grid-auto-rows: 1fr; /* toutes les cartes ont la même hauteur */
+  gap: var(--wp--preset--spacing--l);
+  margin-top: var(--wp--preset--spacing--l);
+}
+
+/* Carte mobile : icône à gauche (40 px), titre + texte à droite.
+   !important : padding et fond écrits dans la balise par Gutenberg */
+.eco-criteres .is-layout-grid > * {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  grid-template-areas:
+    "icone titre"
+    "icone texte";
+  align-items: center;
+  column-gap: var(--wp--preset--spacing--m);
+  row-gap: 0.25rem;
+  padding: 1.25rem !important; /* 20 px */
+  border-radius: var(--wp--custom--rayon-m);
+  background-color: var(--wp--preset--color--texte) !important;
+  color: var(--wp--preset--color--fond);
+  text-align: left;
+  transition: transform var(--wp--custom--duree) ease-out,
+              box-shadow var(--wp--custom--duree) ease-out;
+}
+
+/* !important : marges « flow » de WordPress entre les blocs */
+.eco-criteres .is-layout-grid > * > * {
+  margin: 0 !important;
+}
+
+/* Titre et texte collés à gauche sur mobile.
+   !important : alignement écrit par Gutenberg (classe has-text-align-…) */
+.eco-criteres .is-layout-grid :is(h3, p) {
+  width: 100%;
+  text-align: left !important;
+}
+
+.eco-criteres .is-layout-grid h3 {
+  grid-area: titre;
+  align-self: end;
+  color: var(--wp--preset--color--fond);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.eco-criteres .is-layout-grid p {
+  grid-area: texte;
+  align-self: start;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.eco-criteres .is-layout-grid .wp-block-image {
+  grid-area: icone;
+}
+
+/* !important : largeur de l'image écrite dans la balise */
+.eco-criteres .is-layout-grid .wp-block-image img {
+  display: block;
+  width: 100% !important;
+  height: auto;
+}
+
+/* Bouton « Guide des mentions » : contour, centré sur mobile */
+.eco-criteres .wp-block-buttons {
+  justify-content: center;
+  margin-top: var(--wp--preset--spacing--l);
+}
+
+.eco-criteres .wp-element-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem; /* 48 px */
+  padding: 0 1.75rem;
+  border: 1px solid var(--wp--preset--color--texte);
+  border-radius: 1.25rem;
+  background: transparent;
+  color: var(--wp--preset--color--texte);
+  font-size: 0.875rem;
+  transition: background var(--wp--custom--duree) ease-out;
+}
+
+.eco-criteres .wp-element-button:is(:hover, :focus-visible) {
+  background: var(--wp--preset--color--surface);
+}
+
+/* Tablette et plus : 3 cartes, icône en haut, tout centré
+   (782px = point où WordPress place les colonnes côte à côte) */
+@media (min-width: 782px) {
+  .eco-criteres.eco-criteres {
+    padding: 6.25rem var(--wp--custom--marge-laterale); /* 100 / 72 px */
+  }
+
+  .eco-criteres h2 mark {
+    font-size: 1.6em; /* 64 / 40 */
+  }
+
+  .eco-criteres .is-layout-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3.5rem; /* 56 px */
+    margin-top: 3.5rem;
+  }
+
+  /* Icône en haut : flex en colonne + order sur l'image */
+  .eco-criteres .is-layout-grid > * {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.75rem; /* 28 px */
+    aspect-ratio: 395 / 390;
+    padding: 3rem !important; /* 48 px */
+    border-radius: var(--wp--custom--rayon-l);
+    box-shadow: var(--wp--custom--ombre-carte);
+    text-align: center;
+  }
+
+  .eco-criteres .is-layout-grid .wp-block-image {
+    order: -1;
+  }
+
+  /* Icônes de même hauteur (96 px).
+     !important : largeur et hauteur écrites dans la balise par Gutenberg */
+  .eco-criteres .is-layout-grid .wp-block-image img {
+    width: auto !important;
+    height: 6rem !important;
+  }
+
+  /* Titre et texte centrés sur desktop (Figma) */
+  .eco-criteres .is-layout-grid :is(h3, p) {
+    text-align: center !important;
+  }
+
+  .eco-criteres .is-layout-grid h3 {
+    font-size: var(--wp--preset--font-size--sous-titre); /* 24 px */
+  }
+
+  .eco-criteres .is-layout-grid p {
+    font-size: 1rem;
+    line-height: 1.5; /* 16 / 24 */
+  }
+
+  /* « Pop » : la carte grandit de 10 px de chaque côté (Figma) */
+  .eco-criteres .is-layout-grid > *:hover {
+    transform: scale(1.05);
+    box-shadow: var(--wp--custom--ombre-carte-survol);
+  }
+
+  /* Bouton : 211 × 52, pilule, aligné à gauche */
+  .eco-criteres .wp-block-buttons {
+    justify-content: flex-start;
+    margin-top: 3.5rem;
+  }
+
+  .eco-criteres .wp-element-button {
+    min-height: 3.25rem; /* 52 px */
+    border-width: 1.5px;
+    border-radius: var(--wp--custom--pilule);
+    font-size: 1rem;
+  }
+}
+
+
+/* =========================================================
+   Section 3 — Que peux-tu faire sur Cruelty Check ? (.eco-actions)
+   Figma : fond rose, cartes de 856 px. Zone icône blanche à gauche,
+   zone texte crème à droite, petit creux entre les deux en bas
+   (coins de 24 px qui se font face). Mobile : même visuel,
+   flèche › à la place du bouton, toute la carte est cliquable.
+   Une carte = un bloc Colonnes (colonne 1 icône, colonne 2 texte).
+   ========================================================= */
+
+/* Fond rose sur toute la largeur de l'écran.
+   !important : marges « constrained », padding et couleurs
+   (classes has-…-color de WordPress, elles-mêmes en !important) */
+.eco-actions.eco-actions {
+  width: 100vw;
+  max-width: none !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  margin-bottom: 0 !important;
+  padding: var(--wp--preset--spacing--xl) var(--wp--preset--spacing--l) !important;
+  background-color: var(--wp--preset--color--surface) !important;
+  color: var(--wp--preset--color--texte) !important;
+}
+
+/* Titre : tout en vert, « Check » en manuscrite verte aussi */
+/* !important : couleur claire écrite par WordPress (classe has-fond-color).
+   Sur une seule ligne : taille liée à la largeur de l'écran sur mobile */
+.eco-actions h2 {
+  max-width: none;
+  margin: 0;
+  color: var(--wp--preset--color--texte) !important;
+  font-size: 4.4vw; /* ≈ 19 px sur 440 px */
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.eco-actions h2 mark {
+  background: none;
+  color: var(--wp--preset--color--texte) !important; /* bat has-principale-color */
+  font-family: var(--wp--preset--font-family--manuscrite);
+  font-size: 1.6em; /* même rapport que la section 2 */
+  font-weight: 400;
+  line-height: 0;
+}
+
+/* Carte : les deux colonnes restent côte à côte, même sur mobile.
+   !important : WordPress empile les colonnes sous 782 px (flex-wrap
+   et flex-basis: 100% en !important) et écrit gap / padding */
+.eco-actions .wp-block-columns.wp-block-columns {
+  position: relative; /* pour le lien qui couvre la carte (mobile) */
+  flex-wrap: nowrap !important;
+  max-width: 53.5rem; /* 856 px */
+  margin-top: var(--wp--preset--spacing--l);
+  margin-bottom: 0;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  align-items: stretch !important;
+}
+
+.eco-actions .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column {
+  align-self: stretch !important;
+  margin: 0 !important;
+}
+
+/* Zone icône : blanche, coins 24 / 0 / 12 / 24 sur mobile */
+.eco-actions .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column:first-child {
+  flex: 0 0 4.5rem !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--wp--preset--spacing--m) !important;
+  border-radius: 1.5rem 0 0.75rem 1.5rem;
+  background-color: var(--wp--preset--color--blanc) !important;
+}
+
+.eco-actions .wp-block-column:first-child .wp-block-image {
+  margin: 0;
+}
+
+/* !important : largeur et hauteur écrites dans la balise */
+.eco-actions .wp-block-column:first-child img {
+  display: block;
+  width: auto !important;
+  height: 1.75rem !important; /* 28 px */
+}
+
+/* Zone texte : crème, coins 0 / 24 / 24 / 12 sur mobile */
+.eco-actions .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column:last-child {
+  flex: 1 1 auto !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: var(--wp--preset--spacing--m) 3rem var(--wp--preset--spacing--m) var(--wp--preset--spacing--m) !important;
+  border-radius: 0 1.5rem 1.5rem 0.75rem;
+  background-color: var(--wp--preset--color--fond) !important;
+  color: var(--wp--preset--color--texte) !important;
+}
+
+/* !important : marges « flow » de WordPress entre les blocs */
+.eco-actions .wp-block-column:last-child > * {
+  margin: 0 !important;
+}
+
+.eco-actions .wp-block-column:last-child h3 {
+  color: var(--wp--preset--color--texte);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.eco-actions .wp-block-column:last-child p {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* Mobile : le bouton devient un lien invisible qui couvre la carte,
+   avec une flèche › à droite. Le texte du lien reste lu par les
+   lecteurs d'écran (taille 0, pas display: none).
+   Le bloc Boutons sort du flux : plus d'espace vide en bas de la carte.
+   !important : marges « flow » de WordPress */
+.eco-actions .wp-block-column:last-child .wp-block-buttons {
+  position: absolute;
+  inset: 0;
+  margin: 0 !important;
+}
+
+.eco-actions .wp-block-column:last-child .wp-element-button {
+  position: static;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--wp--preset--color--texte);
+  font-size: 0;
+}
+
+.eco-actions .wp-block-column:last-child .wp-element-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 1.5rem;
+}
+
+/* Flèche › : dessinée sur la colonne texte (décorative) */
+.eco-actions .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column:last-child::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 1.25rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.eco-actions .wp-block-column:last-child .wp-element-button:focus-visible {
+  outline: none;
+}
+
+.eco-actions .wp-block-column:last-child .wp-element-button:focus-visible::before {
+  outline: 3px solid var(--wp--preset--color--principale);
+  outline-offset: 3px;
+}
+
+/* Apparition au défilement (Figma) : toutes les cartes ensemble,
+   opacité 0 → 1 et 40 px vers le haut. main.js ajoute « is-visible »
+   sur la section. Sans JS (.js absent), tout reste visible. */
+.js .eco-actions .wp-block-columns {
+  opacity: 0;
+  transform: translateY(2.5rem);
+  transition: opacity var(--wp--custom--duree-apparition) ease-out,
+              transform var(--wp--custom--duree-apparition) ease-out;
+}
+
+.js .eco-actions.is-visible .wp-block-columns {
+  opacity: 1;
+  transform: none;
+}
+
+/* Pas de bande crème entre la section rose et la section blanche.
+   !important : espace entre blocs (blockGap) écrit par WordPress */
+.eco-actions + * {
+  margin-top: 0 !important;
+}
+
+/* Tablette et plus : version Figma desktop */
+@media (min-width: 782px) {
+  .eco-actions.eco-actions {
+    padding: 7rem var(--wp--custom--marge-laterale) !important; /* 112 / 72 px */
+  }
+
+  .eco-actions h2 {
+    font-size: clamp(1.75rem, 2.78vw, 2.5rem); /* 40 px sur 1440 */
+  }
+
+
+
+  .eco-actions .wp-block-columns.wp-block-columns {
+    margin-top: 2rem; /* 32 px entre les cartes */
+  }
+
+  .eco-actions h2 + .wp-block-columns.wp-block-columns {
+    margin-top: 3rem; /* 48 px sous le titre */
+  }
+
+  /* Zone icône 196 px, coins 48 / 0 / 24 / 48 */
+  .eco-actions .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column:first-child {
+    flex-basis: 12.25rem !important;
+    padding: var(--wp--preset--spacing--l) !important;
+    border-radius: 3rem 0 1.5rem 3rem;
+  }
+
+  .eco-actions .wp-block-column:first-child img {
+    height: 5.5rem !important; /* 88 px */
+  }
+
+  /* Zone texte : padding 32, écart 12, coins 0 / 48 / 48 / 24 */
+  .eco-actions .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column:last-child {
+    gap: 0.75rem;
+    padding: 2rem !important;
+    border-radius: 0 3rem 3rem 1.5rem;
+  }
+
+  .eco-actions .wp-block-column:last-child h3 {
+    font-size: var(--wp--preset--font-size--sous-titre); /* 24 px */
+  }
+
+  .eco-actions .wp-block-column:last-child p {
+    font-size: 1rem;
+    line-height: 1.5; /* 16 / 24 */
+  }
+
+  /* Le vrai bouton vert revient, la flèche disparaît */
+  .eco-actions .wp-block-column:last-child .wp-block-buttons {
+    position: static;
+    margin-top: 0.25rem !important;
+  }
+
+  .eco-actions .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column:last-child::after {
+    display: none;
+  }
+
+  .eco-actions .wp-block-column:last-child .wp-element-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.5rem;
+    border: var(--wp--custom--bordure) solid var(--wp--preset--color--texte);
+    border-radius: var(--wp--custom--pilule);
+    background: var(--wp--preset--color--texte);
+    color: var(--wp--preset--color--fond);
+    font-size: 0.875rem;
+    transition: background var(--wp--custom--duree) ease-out,
+                color var(--wp--custom--duree) ease-out;
+  }
+
+  .eco-actions .wp-block-column:last-child .wp-element-button:is(:hover, :focus-visible) {
+    background: transparent;
+    color: var(--wp--preset--color--texte);
+  }
+
+  .eco-actions .wp-block-column:last-child .wp-element-button::before {
+    display: none;
+  }
+
+  .eco-actions .wp-block-column:last-child .wp-element-button:focus-visible {
+    outline: 3px solid var(--wp--preset--color--principale);
+    outline-offset: 3px;
+  }
+}
+
+
+/* =========================================================
+   Section 4 — Pourquoi vérifier ses produits ? (.eco-pourquoi)
+   Mesures prises sur la maquette Figma (1440 px)
+   ========================================================= */
+
+/* Section blanche sur toute la largeur de l'écran.
+   !important : marges « constrained » et padding écrit par Gutenberg */
+.eco-pourquoi.eco-pourquoi {
+  width: 100vw;
+  max-width: none !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  padding: var(--wp--preset--spacing--xl) var(--wp--custom--marge-laterale) !important;
+  background: var(--wp--preset--color--blanc);
+}
+
+.eco-pourquoi.eco-pourquoi > * {
+  max-width: none;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Mobile : texte puis photo.
+   !important : gap écrit par Gutenberg */
+.eco-pourquoi .wp-block-columns {
+  gap: var(--wp--preset--spacing--xl) !important;
+  margin: 0;
+}
+
+/* Titre H2 gras, 40 px sur 1440 px */
+.eco-pourquoi h2 {
+  margin: 0;
+  font-size: var(--wp--custom--titre-section);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+/* Paragraphes : 18 px / 25 px sur 1440 px, proportionnels en dessous */
+.eco-pourquoi .wp-block-column > p {
+  margin-top: 1.25rem;
+  margin-bottom: 0;
+  font-size: clamp(0.9375rem, 1.25vw, 1.125rem);
+  line-height: 1.39;
+}
+
+/* Bande rose (paragraphe mis en avant).
+   !important : padding et marges du Groupe écrits par Gutenberg */
+.eco-pourquoi__citation {
+  margin-top: clamp(1.5rem, 3.3vw, 3rem) !important;
+  margin-bottom: 0 !important;
+  padding: clamp(1rem, 1.67vw, 1.5rem) clamp(1.25rem, 2.2vw, 2rem) !important;
+  border-radius: var(--wp--custom--rayon-m);
+  background: var(--wp--preset--color--surface);
+}
+
+.eco-pourquoi__citation p {
+  margin: 0;
+  color: var(--wp--preset--color--texte);
+  font-family: var(--wp--preset--font-family--titre);
+  font-size: clamp(1.125rem, 1.67vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* « pouvoir » : même police que la phrase, seulement en prune
+   (couleur choisie dans Gutenberg) */
+.eco-pourquoi__citation mark {
+  background: none;
+  font: inherit;
+}
+
+/* Paragraphe sous la bande */
+.eco-pourquoi .eco-pourquoi__citation + p {
+  margin-top: 1.5rem;
+}
+
+/* Bouton prune en pilule, centré sous le texte (Figma).
+   !important : alignement écrit par Gutenberg (is-content-justification-…) */
+.eco-pourquoi .wp-block-buttons {
+  justify-content: center !important;
+  margin-top: 1.5rem;
+}
+
+.eco-pourquoi .wp-element-button {
+  padding: 0.625rem 1.25rem;
+  border: none;
+  border-radius: var(--wp--custom--pilule);
+  background: var(--wp--preset--color--principale);
+  color: var(--wp--preset--color--fond);
+  font-size: clamp(0.875rem, 1.11vw, 1rem);
+  transition: transform var(--wp--custom--duree) ease-out;
+}
+
+.eco-pourquoi .wp-element-button:is(:hover, :focus-visible) {
+  background: var(--wp--preset--color--principale);
+  color: var(--wp--preset--color--fond);
+  transform: translateY(-2px);
+}
+
+/* Photo : proportions 526 × 560 (Figma) */
+.eco-pourquoi .wp-block-image {
+  margin: 0;
+}
+
+.eco-pourquoi .wp-block-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 526 / 560;
+  object-fit: cover;
+  border-radius: var(--wp--custom--rayon-l); /* 24 px */
+}
+
+/* Tablette et plus : texte 635 px | écart 135 px | photo 526 px (sur 1440).
+   La photo commence au niveau du premier paragraphe
+   (hauteur du titre H2 + son espace en dessous). */
+@media (min-width: 782px) {
+  .eco-pourquoi.eco-pourquoi {
+    padding-top: var(--wp--custom--espace-section) !important;
+    padding-bottom: var(--wp--custom--espace-section) !important;
+  }
+
+  .eco-pourquoi .wp-block-columns {
+    gap: var(--wp--custom--ecart-pourquoi) !important;
+    align-items: flex-start !important;
+  }
+
+  .eco-pourquoi .wp-block-columns > .wp-block-column:first-child {
+    flex-basis: 54.7% !important;
+  }
+
+  .eco-pourquoi .wp-block-columns > .wp-block-column:last-child {
+    flex-basis: 45.3% !important;
+    margin-top: calc(var(--wp--custom--titre-section) * 1.15 + 1.25rem) !important;
+  }
+}
+
+
+/* =========================================================
+   Accessibilité : moins de mouvement si demandé
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .eco-criteres .is-layout-grid > *:hover {
+    transform: none;
+  }
+
+  .js .eco-actions .wp-block-columns {
+    opacity: 1;
+    transform: none;
+  }
+}
