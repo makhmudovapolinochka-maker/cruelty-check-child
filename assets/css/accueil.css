@@ -1,0 +1,350 @@
+/* =========================================================
+   CRUELTY CHECK — Page d'accueil
+   Chargé uniquement sur l'accueil (functions.php).
+   Mobile first : styles de base = mobile, puis @media (min-width).
+   Toutes les valeurs viennent des tokens de theme.json
+   (--wp--preset--… et --wp--custom--…).
+
+   À propos des !important : Gutenberg écrit certains styles
+   directement dans la balise (style="…") ou en !important
+   (marges de la mise en page « constrained »). Chaque !important
+   ci-dessous est commenté avec sa raison.
+   ========================================================= */
+
+
+/* =========================================================
+   Section 2 — Que vérifions-nous réellement ? (.eco-criteres)
+   ========================================================= */
+
+/* Pleine largeur avec marges de page.
+   Classe doublée + !important : marges « constrained » de WordPress */
+.eco-criteres.eco-criteres {
+  max-width: none;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: var(--wp--custom--marge-page);
+  padding-right: var(--wp--custom--marge-page);
+}
+
+.eco-criteres.eco-criteres > * {
+  max-width: none;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Texte d'intro : environ 2/3 de la largeur (Figma) */
+.eco-criteres.eco-criteres > p {
+  max-width: var(--wp--custom--largeur-texte);
+}
+
+/* Mot « réellement ? » décalé vers le bas, sur la même ligne */
+.eco-criteres h2 mark {
+  position: relative;
+  top: 0.35em;
+}
+
+/* Mobile : une carte par ligne */
+.eco-criteres .is-layout-grid {
+  grid-template-columns: 1fr;
+  gap: var(--wp--preset--spacing--xl);
+  margin-top: var(--wp--preset--spacing--xl);
+}
+
+/* Cartes : ombre + espace intérieur.
+   !important : padding écrit dans la balise par Gutenberg */
+.eco-criteres .is-layout-grid > * {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--wp--preset--spacing--l);
+  padding: 3.5rem var(--wp--preset--spacing--xl) !important;
+  box-shadow: var(--wp--custom--ombre-carte);
+  transition: transform var(--wp--custom--duree) ease-out,
+              box-shadow var(--wp--custom--duree) ease-out;
+}
+
+/* Effet « pop » au survol */
+.eco-criteres .is-layout-grid > *:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: var(--wp--custom--ombre-carte-survol);
+}
+
+.eco-criteres .is-layout-grid h3 {
+  font-size: var(--wp--preset--font-size--sous-titre);
+}
+
+/* Icône poussée vers le bas de la carte */
+.eco-criteres .is-layout-grid .wp-block-image {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+/* !important : largeur de l'image écrite dans la balise */
+.eco-criteres .is-layout-grid .wp-block-image img {
+  width: var(--wp--custom--icone) !important;
+}
+
+/* Espace au-dessus du bouton « Guide des mentions » */
+.eco-criteres .wp-block-buttons {
+  margin-top: var(--wp--preset--spacing--xl);
+}
+
+/* Tablette et plus : 3 cartes presque carrées
+   (782px = point où WordPress place les colonnes côte à côte) */
+@media (min-width: 782px) {
+  .eco-criteres .is-layout-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .eco-criteres .is-layout-grid > * {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+
+/* =========================================================
+   Section 3 — Que peux-tu faire sur Cruelty Check ? (.eco-actions)
+   ========================================================= */
+
+/* Fond vert sur toute la largeur de l'écran.
+   !important : marges « constrained » de WordPress */
+.eco-actions.eco-actions {
+  width: 100vw;
+  max-width: none !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+}
+
+/* Une carte = un bloc Colonnes.
+   !important : gap, padding et alignement écrits par Gutenberg */
+.eco-actions .wp-block-columns {
+  max-width: var(--wp--custom--largeur-actions);
+  margin-top: var(--wp--preset--spacing--xl);
+  margin-bottom: 0;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  align-items: stretch !important;
+  border-radius: var(--wp--custom--rayon-l);
+  overflow: hidden;
+  box-shadow: var(--wp--custom--ombre-sombre);
+}
+
+.eco-actions .wp-block-columns > .wp-block-column {
+  align-self: stretch !important;
+  margin: 0 !important;
+}
+
+/* Colonne crème : icône centrée */
+.eco-actions .wp-block-columns > .wp-block-column:first-child {
+  flex-grow: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--wp--preset--spacing--l) !important;
+}
+
+.eco-actions .wp-block-column:first-child .wp-block-image {
+  margin: 0;
+}
+
+.eco-actions .wp-block-column:first-child img {
+  width: var(--wp--custom--icone) !important;
+  height: auto;
+}
+
+/* Colonne rose : texte */
+.eco-actions .wp-block-columns > .wp-block-column:last-child {
+  padding: var(--wp--preset--spacing--l) var(--wp--preset--spacing--xl) !important;
+}
+
+.eco-actions .wp-block-column:last-child h3 {
+  margin-top: 0;
+  font-size: var(--wp--preset--font-size--sous-titre);
+}
+
+.eco-actions .wp-block-column:last-child .wp-block-buttons {
+  margin-top: var(--wp--preset--spacing--m);
+}
+
+.eco-actions .wp-block-column:last-child .wp-element-button,
+.eco-actions .wp-block-column:last-child .wp-element-button:hover {
+  border: none;
+}
+
+/* Apparition au défilement (cours 08) :
+   la carte est gérée par .reveal (style.css + main.js),
+   l'icône arrive juste après en tournant légèrement */
+.js .eco-actions .reveal .wp-block-column:first-child img {
+  opacity: 0;
+  transform: scale(0.5) rotate(-12deg);
+  transition: opacity var(--wp--custom--duree-apparition) ease-out 150ms,
+              transform var(--wp--custom--duree-apparition) ease-out 150ms;
+}
+
+.js .eco-actions .reveal.is-visible .wp-block-column:first-child img {
+  opacity: 1;
+  transform: none;
+}
+
+/* Tablette et plus : icône 25 % | texte 75 % */
+@media (min-width: 782px) {
+  .eco-actions .wp-block-columns > .wp-block-column:first-child {
+    flex-basis: 25% !important;
+  }
+
+  .eco-actions .wp-block-columns > .wp-block-column:last-child {
+    flex-basis: 75% !important;
+  }
+}
+
+
+/* =========================================================
+   Section 4 — Pourquoi vérifier ses produits ? (.eco-pourquoi)
+   Mesures prises sur la maquette Figma (1440 px)
+   ========================================================= */
+
+/* Section blanche sur toute la largeur de l'écran.
+   !important : marges « constrained » et padding écrit par Gutenberg */
+.eco-pourquoi.eco-pourquoi {
+  width: 100vw;
+  max-width: none !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  padding: var(--wp--preset--spacing--xl) var(--wp--custom--marge-pourquoi) !important;
+  background: var(--wp--preset--color--blanc);
+}
+
+.eco-pourquoi.eco-pourquoi > * {
+  max-width: none;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Mobile : texte puis photo.
+   !important : gap écrit par Gutenberg */
+.eco-pourquoi .wp-block-columns {
+  gap: var(--wp--preset--spacing--xl) !important;
+  margin: 0;
+}
+
+/* Titre H2 gras, 40 px sur 1440 px */
+.eco-pourquoi h2 {
+  margin: 0;
+  font-size: var(--wp--custom--titre-section);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+/* Paragraphes : 18 px / 25 px sur 1440 px, proportionnels en dessous */
+.eco-pourquoi .wp-block-column > p {
+  margin-top: 1.25rem;
+  margin-bottom: 0;
+  font-size: clamp(0.9375rem, 1.25vw, 1.125rem);
+  line-height: 1.39;
+}
+
+/* Bande rose (paragraphe mis en avant).
+   !important : padding et marges du Groupe écrits par Gutenberg */
+.eco-pourquoi__citation {
+  margin-top: clamp(1.5rem, 3.3vw, 3rem) !important;
+  margin-bottom: 0 !important;
+  padding: clamp(1rem, 1.67vw, 1.5rem) clamp(1.25rem, 2.2vw, 2rem) !important;
+  border-radius: var(--wp--custom--rayon-m);
+  background: var(--wp--preset--color--surface);
+}
+
+.eco-pourquoi__citation p {
+  margin: 0;
+  color: var(--wp--preset--color--texte);
+  font-family: var(--wp--preset--font-family--titre);
+  font-size: clamp(1.125rem, 1.67vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* « pouvoir » en manuscrite (couleur choisie dans Gutenberg) */
+.eco-pourquoi__citation mark {
+  background: none;
+  font-family: var(--wp--preset--font-family--manuscrite);
+  font-size: 1.35em;
+  font-weight: 400;
+}
+
+/* Paragraphe sous la bande */
+.eco-pourquoi .eco-pourquoi__citation + p {
+  margin-top: 1.5rem;
+}
+
+/* Bouton prune en pilule + léger soulèvement (survol et clavier) */
+.eco-pourquoi .wp-block-buttons {
+  margin-top: 1.5rem;
+}
+
+.eco-pourquoi .wp-element-button {
+  padding: 0.625rem 1.25rem;
+  border: none;
+  border-radius: var(--wp--custom--pilule);
+  background: var(--wp--preset--color--principale);
+  color: var(--wp--preset--color--fond);
+  font-size: clamp(0.875rem, 1.11vw, 1rem);
+  transition: transform var(--wp--custom--duree) ease-out;
+}
+
+.eco-pourquoi .wp-element-button:is(:hover, :focus-visible) {
+  background: var(--wp--preset--color--principale);
+  color: var(--wp--preset--color--fond);
+  transform: translateY(-2px);
+}
+
+/* Photo : proportions 526 × 560 (Figma) */
+.eco-pourquoi .wp-block-image {
+  margin: 0;
+}
+
+.eco-pourquoi .wp-block-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 526 / 560;
+  object-fit: cover;
+}
+
+/* Tablette et plus : texte 635 px | écart 135 px | photo 526 px (sur 1440).
+   La photo commence au niveau du premier paragraphe
+   (hauteur du titre H2 + son espace en dessous). */
+@media (min-width: 782px) {
+  .eco-pourquoi.eco-pourquoi {
+    padding-top: var(--wp--custom--espace-section) !important;
+    padding-bottom: var(--wp--custom--espace-section) !important;
+  }
+
+  .eco-pourquoi .wp-block-columns {
+    gap: var(--wp--custom--ecart-pourquoi) !important;
+    align-items: flex-start !important;
+  }
+
+  .eco-pourquoi .wp-block-columns > .wp-block-column:first-child {
+    flex-basis: 54.7% !important;
+  }
+
+  .eco-pourquoi .wp-block-columns > .wp-block-column:last-child {
+    flex-basis: 45.3% !important;
+    margin-top: calc(var(--wp--custom--titre-section) * 1.15 + 1.25rem) !important;
+  }
+}
+
+
+/* =========================================================
+   Accessibilité : moins de mouvement si demandé
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .eco-criteres .is-layout-grid > *:hover {
+    transform: none;
+  }
+
+  .js .eco-actions .reveal .wp-block-column:first-child img {
+    opacity: 1;
+    transform: none;
+  }
+}
