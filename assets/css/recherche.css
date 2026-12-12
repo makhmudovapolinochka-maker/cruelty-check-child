@@ -30,6 +30,13 @@
   background: var(--wp--preset--color--fond);
 }
 
+/* Page Recherche seule : la section remplit l'écran sous le header,
+   le footer n'apparaît qu'en descendant (header mobile : 64 px) */
+.eco-recherche:only-child {
+  justify-content: center;
+  min-height: calc(100svh - 4rem);
+}
+
 /* Titre : « cruelty free » en manuscrite prune, plus bas, à droite */
 .eco-recherche__titre {
   margin: 0;
@@ -39,17 +46,21 @@
   font-weight: 700;
   line-height: 1.067;
   text-align: center;
+  /* « cruelty free » passe sous la ligne, aligné à droite et
+     dépasse un peu (Figma). La largeur du titre = celle de la 1re ligne */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .eco-recherche__script {
-  position: relative;
-  top: 0.3em;
-  margin-left: 0.1em;
+  align-self: flex-end;
+  margin: -0.45em -1.2em 0 0;
   color: var(--wp--preset--color--principale);
   font-family: var(--wp--preset--font-family--manuscrite);
   font-size: 2.8em; /* 48 / 17 sur mobile */
   font-weight: 400;
-  line-height: 0;
+  line-height: 1;
   white-space: nowrap;
 }
 
@@ -63,7 +74,7 @@
 /* Barre mobile : 392 × 52, fond crème, bord 2 px, coins 26 px */
 .eco-recherche__barre {
   display: flex;
-  align-items: center;
+  align-items: stretch; /* le bouton prend toute la hauteur intérieure */
   gap: 0.75rem;
   min-height: 3.25rem;
   padding: 0 0.5rem 0 1rem;
@@ -80,6 +91,7 @@
 
 .eco-recherche__loupe {
   flex: none;
+  align-self: center;
   width: 1.25rem;
   height: 1.25rem;
   color: var(--wp--preset--color--texte);
@@ -115,6 +127,7 @@
 .eco-recherche__bouton {
   display: flex;
   flex: none;
+  align-self: center;
   align-items: center;
   justify-content: center;
   width: 2.75rem; /* zone de clic 44 px */
@@ -468,6 +481,18 @@
     padding: clamp(5rem, 16.7vw, 15rem) var(--wp--custom--marge-laterale);
   }
 
+  /* Page Recherche seule : la section remplit l'écran sous le header,
+     le footer n'apparaît qu'en descendant */
+  .eco-recherche:only-child {
+    min-height: calc(100svh - var(--wp--custom--hauteur-header));
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  .eco-recherche__titre {
+    margin-bottom: 1.5rem;
+  }
+
   /* Sur la fiche et les résultats, la section est plus basse */
   .eco-recherche:has(+ .eco-fiche),
   .eco-recherche:has(+ .eco-resultats) {
@@ -476,13 +501,15 @@
   }
 
   .eco-recherche__script {
+    margin-right: -2em; /* dépasse la 1re ligne à droite (Figma) */
     font-size: 1.83em; /* 110 / 60 */
   }
 
-  /* Barre desktop : 856 × 64, blanche, bord 1,5 px, pilule */
+  /* Barre desktop : 856 × 64, blanche, bord 1,5 px, pilule.
+     Le bouton suit l'arrondi avec 5 px d'écart tout autour */
   .eco-recherche__barre {
     min-height: 4rem;
-    padding: 0.375rem 0.375rem 0.375rem 1.5rem;
+    padding: 0.3125rem 0.3125rem 0.3125rem 1.5rem;
     border-width: 1.5px;
     border-radius: var(--wp--custom--pilule);
     background: var(--wp--preset--color--blanc);
@@ -494,9 +521,10 @@
 
   /* Bouton « Rechercher » : 144 × 52, vert, pilule */
   .eco-recherche__bouton {
+    align-self: stretch;
     width: auto;
-    height: 3.25rem;
-    padding: 0 1.75rem;
+    height: auto;
+    padding: 0 2.25rem;
     border: var(--wp--custom--bordure) solid var(--wp--preset--color--texte);
     border-radius: var(--wp--custom--pilule);
     background: var(--wp--preset--color--texte);
