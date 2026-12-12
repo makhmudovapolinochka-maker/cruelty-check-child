@@ -125,9 +125,11 @@ body {
 /* ----- Menu burger ouvert (Figma « Menu burger », 440 × 458) ----- */
 
 /* Bande verte en haut (62 px), puis fond crème */
-.eco-header .wp-block-navigation__responsive-container.is-menu-open {
+/* Sélecteur long : WordPress écrit « .wp-block-navigation:not(.has-background)
+   .wp-block-navigation__responsive-container.is-menu-open { background: #fff } » */
+.eco-header .wp-block-navigation:not(.has-background) .wp-block-navigation__responsive-container.is-menu-open {
   padding: 0;
-  background: var(--wp--preset--color--texte);
+  background: var(--wp--preset--color--fond);
   color: var(--wp--preset--color--texte);
 }
 
@@ -198,6 +200,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  box-sizing: border-box; /* le padding reste dans les 100 % */
   width: 100%; /* 337 px dans Figma : toute la largeur */
   min-height: 2.75rem;
   padding: 0 1.25rem;
