@@ -3,7 +3,7 @@ Theme Name: Cruelty Check Child
 Description: Thème enfant de Twenty Twenty-Five pour le projet Cruelty Check
 Author: Polina Makhmudova & Ihsan Allali
 Template: twentytwentyfive
-Version: 1.4.0
+Version: 1.5.0
 Text Domain: cruelty-check-child
 */
 
@@ -51,47 +51,116 @@ body {
   transform: none;
 }
 
-/* En-tête : fond vert foncé, texte crème */
+/* =========================================================
+   En-tête (Figma « Header/Final » : 1440 × 92, marges 11 / 72)
+   ========================================================= */
 .eco-header {
-  gap: var(--wp--preset--spacing--m);
-  padding: var(--wp--preset--spacing--m) var(--wp--preset--spacing--l);
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--wp--preset--spacing--l);
+  min-height: 4rem;
+  padding: 0.375rem var(--wp--preset--spacing--l);
   background: var(--wp--preset--color--texte);
   color: var(--wp--preset--color--fond);
 }
-/* Logo du header */
+
+/* Logo (lapin + « Cruelty check » en une image) */
 .eco-header .eco-logo-entete {
-  margin: 0;
+  display: block;
+  flex-shrink: 0;
 }
 
 .eco-header .eco-logo-entete img {
   display: block;
+  width: clamp(12rem, 19vw, 17.125rem); /* 274 px sur 1440 */
   height: auto;
 }
 
-/* Liens du menu en pilules claires */
-.eco-header .eco-nav .wp-block-navigation-item__content {
-  padding: var(--wp--preset--spacing--s) var(--wp--preset--spacing--m);
-  border-radius: var(--wp--custom--pilule);
-  background: var(--wp--preset--color--surface);
-  color: var(--wp--preset--color--texte);
-  font-size: var(--wp--preset--font-size--petit);
-  text-decoration: none;
-  transition: background var(--wp--custom--duree), color var(--wp--custom--duree);
+/* Liens du menu : texte clair, trait dessous au survol, au focus
+   et sur la page en cours (Figma « Lien nav ») */
+.eco-header .eco-nav .wp-block-navigation__container {
+  gap: 2.5rem;
 }
-/* Survol, focus clavier et page en cours : pilule couleur principale */
-.eco-header .eco-nav .wp-block-navigation-item__content:is(:hover, :focus-visible, [aria-current="page"]) {
-  background: var(--wp--preset--color--principale);
+
+.eco-header .eco-nav .wp-block-navigation-item__content {
+  position: relative;
+  padding: 0.625rem 0;
+  color: var(--wp--preset--color--fond);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.eco-header .eco-nav .wp-block-navigation-item__content::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.375rem;
+  height: 2px;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--wp--custom--duree) ease-out;
+}
+
+.eco-header .eco-nav .wp-block-navigation-item__content:is(:hover, :focus-visible, [aria-current="page"])::after {
+  opacity: 1;
+}
+
+/* « Se connecter » : visible seulement dans le menu mobile */
+.eco-header .eco-nav .eco-nav-mobile {
+  display: none;
+}
+
+.eco-header .wp-block-navigation__responsive-container.is-menu-open .eco-nav-mobile {
+  display: block;
+}
+
+/* Menu mobile ouvert : fond crème, liens verts */
+.eco-header .wp-block-navigation__responsive-container.is-menu-open {
+  background: var(--wp--preset--color--fond);
+  color: var(--wp--preset--color--texte);
+}
+
+.eco-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+  color: var(--wp--preset--color--texte);
+}
+
+/* Icône du menu burger visible sur fond foncé */
+.eco-header .wp-block-navigation__responsive-container-open {
   color: var(--wp--preset--color--fond);
 }
 
-/* Bouton « Se connecter » : pilule claire */
+/* FR / EN + « Se connecter » : cachés sur mobile (dans le menu burger) */
+.eco-header__actions {
+  display: none;
+}
+
+.eco-langues {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.eco-langues__actif {
+  color: var(--wp--preset--color--surface);
+}
+
+/* Bouton « Se connecter » : pilule rose poudré, texte vert */
 .eco-header .wp-element-button {
-  padding: var(--wp--preset--spacing--s) var(--wp--preset--spacing--l);
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem; /* 44 px */
+  padding: 0 1.25rem;
   border: var(--wp--custom--bordure) solid var(--wp--preset--color--surface);
   border-radius: var(--wp--custom--pilule);
   background: var(--wp--preset--color--surface);
   color: var(--wp--preset--color--texte);
-  font-size: var(--wp--preset--font-size--petit);
+  font-size: 1.125rem;
+  line-height: 1.4;
+  transition: background var(--wp--custom--duree) ease-out,
+              color var(--wp--custom--duree) ease-out;
 }
 
 .eco-header .wp-element-button:is(:hover, :focus-visible) {
@@ -99,9 +168,16 @@ body {
   color: var(--wp--preset--color--fond);
 }
 
-/* Icône du menu burger (mobile) visible sur fond foncé */
-.eco-header .wp-block-navigation__responsive-container-open {
-  color: var(--wp--preset--color--fond);
+/* Tablette et plus : menu visible, FR / EN et bouton à droite */
+@media (min-width: 782px) {
+  .eco-header {
+    min-height: var(--wp--custom--hauteur-header);
+    padding: 0.6875rem var(--wp--custom--marge-laterale);
+  }
+
+  .eco-header__actions {
+    display: flex;
+  }
 }
 
 /* ===== Pied de page ===== */

@@ -14,7 +14,6 @@
         { "name": "Surface", "slug": "surface", "color": "#F1DEDE" },
         { "name": "Principale", "slug": "principale", "color": "#9E4770" },
         { "name": "Texte", "slug": "texte", "color": "#1B3427" },
-        { "name": "Surface alternative", "slug": "surface-alt", "color": "#E1EFE6" },
         { "name": "Blanc", "slug": "blanc", "color": "#FFFFFF" }
       ]
     },
@@ -57,7 +56,8 @@
       "pilule": "999px",
       "icone": "120px",
       "marge-page": "6vw",
-      "marge-pourquoi": "5vw",
+      "marge-laterale": "5vw",
+      "hauteur-header": "5.75rem",
       "ecart-pourquoi": "9.4vw",
       "espace-section": "7.5rem",
       "largeur-texte": "62rem",

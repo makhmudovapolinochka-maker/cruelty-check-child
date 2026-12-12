@@ -13,6 +13,132 @@
 
 
 /* =========================================================
+   Section 1 — Hero (.eco-hero, bloc Couverture)
+   Figma « Image hero » : 1440 × 820, texte en X 66 / Y 158,
+   largeur 530, titre 60/64, « produit. » en manuscrite.
+   Mobile (440) : tout est centré, titre 33 px.
+   ========================================================= */
+
+/* Hauteur, marges et position du contenu.
+   !important : hauteur, padding et position écrits par Gutenberg */
+.eco-hero.eco-hero {
+  min-height: 30rem !important;
+  padding: var(--wp--preset--spacing--xl) var(--wp--preset--spacing--l) !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+}
+
+/* Pas de voile sur la photo (le fond rose fait partie de l'image).
+   !important : opacité du voile écrite par Gutenberg */
+.eco-hero .wp-block-cover__background {
+  opacity: 0 !important;
+}
+
+/* La photo garde le lapin visible sur les écrans étroits */
+.eco-hero .wp-block-cover__image-background {
+  object-position: 70% center;
+}
+
+/* Mobile : titre en haut, bouton en bas, tout centré */
+.eco-hero .wp-block-cover__inner-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Titre : « Avant d'acheter, vérifie ton produit. » */
+.eco-hero h1 {
+  margin: 0;
+  color: var(--wp--preset--color--texte);
+  font-size: clamp(2.0625rem, 4.17vw, 3.75rem); /* 33 → 60 px */
+  font-weight: 700;
+  line-height: 1.067; /* 64 / 60 */
+}
+
+/* « produit. » : manuscrite prune, sans agrandir la ligne */
+.eco-hero h1 mark {
+  background: none;
+  font-family: var(--wp--preset--font-family--manuscrite);
+  font-size: 1.83em; /* 110 / 60 */
+  font-weight: 400;
+  line-height: 0;
+}
+
+/* Sous-titre : 16/24 mobile, 18/25 desktop */
+.eco-hero h1 + p {
+  max-width: 24.25rem; /* 387 px */
+  margin-top: var(--wp--preset--spacing--l);
+  margin-bottom: 0;
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.39;
+}
+
+/* Bouton « Vérifier un produit » : poussé en bas sur mobile */
+.eco-hero .wp-block-buttons {
+  margin-top: auto;
+  padding-top: var(--wp--preset--spacing--xl);
+}
+
+.eco-hero .wp-element-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.5rem;
+  border: var(--wp--custom--bordure) solid var(--wp--preset--color--texte);
+  border-radius: 1.25rem; /* 20 px sur mobile */
+  background: var(--wp--preset--color--texte);
+  color: var(--wp--preset--color--fond);
+  font-size: 0.875rem;
+  transition: background var(--wp--custom--duree) ease-out,
+              color var(--wp--custom--duree) ease-out;
+}
+
+.eco-hero .wp-element-button:is(:hover, :focus-visible) {
+  background: transparent;
+  color: var(--wp--preset--color--texte);
+}
+
+/* Tablette et plus : texte à gauche, comme Figma */
+@media (min-width: 782px) {
+  .eco-hero.eco-hero {
+    min-height: clamp(36rem, 57vw, 51.25rem) !important; /* 820 px sur 1440 */
+    padding: clamp(5rem, 11vw, 9.875rem) 4.6vw clamp(4rem, 9vw, 7.5rem) !important;
+    justify-content: flex-start !important;
+  }
+
+  /* !important : marges « constrained » de WordPress dans la couverture */
+  .eco-hero .wp-block-cover__inner-container > * {
+    margin-left: 0 !important;
+  }
+
+  .eco-hero .wp-block-cover__image-background {
+    object-position: center;
+  }
+
+  .eco-hero .wp-block-cover__inner-container {
+    align-items: flex-start;
+    max-width: 33.125rem; /* 530 px */
+    margin-left: 0;
+    text-align: left;
+  }
+
+  /* Bouton : 240 × 60, pilule, texte 21,6 px (Figma) */
+  .eco-hero .wp-block-buttons {
+    margin-top: 0;
+    padding-top: clamp(3rem, 15.4vw, 13.875rem); /* 222 px sur 1440 */
+  }
+
+  .eco-hero .wp-element-button {
+    min-height: 3.75rem;
+    padding: 0 2.125rem;
+    border-radius: var(--wp--custom--pilule);
+    font-size: 1.35rem;
+  }
+}
+
+
+/* =========================================================
    Section 2 — Que vérifions-nous réellement ? (.eco-criteres)
    ========================================================= */
 
@@ -212,7 +338,7 @@
   max-width: none !important;
   margin-left: calc(50% - 50vw) !important;
   margin-right: calc(50% - 50vw) !important;
-  padding: var(--wp--preset--spacing--xl) var(--wp--custom--marge-pourquoi) !important;
+  padding: var(--wp--preset--spacing--xl) var(--wp--custom--marge-laterale) !important;
   background: var(--wp--preset--color--blanc);
 }
 
