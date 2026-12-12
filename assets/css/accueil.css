@@ -34,9 +34,28 @@
   opacity: 0 !important;
 }
 
-/* La photo garde le lapin visible sur les écrans étroits */
+/* Mobile (Figma 440) : fond rose dégradé + bande photo de 160 px
+   sous le sous-titre. La grande photo est cachée sous 782 px. */
+.eco-hero.eco-hero {
+  background: url("../images/hero-mobile-fond.webp") center / cover;
+}
+
 .eco-hero .wp-block-cover__image-background {
-  object-position: 70% center;
+  display: none;
+}
+
+/* Bande photo (décorative : pseudo-élément, pas de texte alternatif).
+   Pleine largeur de l'écran : 100vw recentré */
+.eco-hero h1 + p::after {
+  content: "";
+  display: block;
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  height: 10rem; /* 160 px */
+  margin-top: var(--wp--preset--spacing--l);
+  margin-left: -50vw;
+  background: url("../images/hero-mobile-photo.webp") center / cover;
 }
 
 /* Mobile : titre en haut, bouton en bas, tout centré */
@@ -67,7 +86,7 @@
 
 /* Sous-titre : 16/24 mobile, 18/25 desktop */
 .eco-hero h1 + p {
-  max-width: 27rem; /* une ligne pour « …qu'il en a l'air ? » */
+  max-width: 18.4375rem; /* 295 px sur mobile (Figma) */
   margin-top: var(--wp--preset--spacing--l);
   margin-bottom: 0;
   font-size: clamp(1rem, 1.25vw, 1.125rem);
@@ -77,7 +96,7 @@
 /* Bouton « Vérifier un produit » : poussé en bas sur mobile */
 .eco-hero .wp-block-buttons {
   margin-top: auto;
-  padding-top: var(--wp--preset--spacing--xl);
+  padding-top: var(--wp--preset--spacing--l);
 }
 
 .eco-hero .wp-element-button {
@@ -112,8 +131,22 @@
     margin-left: 0 !important;
   }
 
+  /* Grande photo de nouveau visible, bande mobile cachée */
+  .eco-hero.eco-hero {
+    background: none;
+  }
+
   .eco-hero .wp-block-cover__image-background {
+    display: block;
     object-position: center;
+  }
+
+  .eco-hero h1 + p {
+    max-width: 27rem; /* une ligne pour « …qu'il en a l'air ? » */
+  }
+
+  .eco-hero h1 + p::after {
+    display: none;
   }
 
   .eco-hero .wp-block-cover__inner-container {

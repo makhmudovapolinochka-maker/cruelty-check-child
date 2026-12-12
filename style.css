@@ -127,9 +127,16 @@ body {
 /* Bande verte en haut (62 px), puis fond crème */
 .eco-header .wp-block-navigation__responsive-container.is-menu-open {
   padding: 0;
+  background: var(--wp--preset--color--texte);
+  color: var(--wp--preset--color--texte);
+}
+
+/* La bande est sur la boîte du menu : elle descend avec la croix
+   quand la barre d'admin WordPress est affichée (connectée) */
+.eco-header .is-menu-open .wp-block-navigation__responsive-dialog {
+  min-height: 100%;
   background: linear-gradient(var(--wp--preset--color--texte) 0 3.875rem,
                               var(--wp--preset--color--fond) 3.875rem);
-  color: var(--wp--preset--color--texte);
 }
 
 /* Bouton fermer : croix claire dans la bande verte */
@@ -156,8 +163,10 @@ body {
   gap: 0;
 }
 
+/* Liens alignés à gauche (Figma : X 39) */
 .eco-header .is-menu-open .wp-block-navigation-item {
   width: 100%;
+  align-items: flex-start;
 }
 
 .eco-header .is-menu-open .wp-block-navigation-item__content {
@@ -184,7 +193,9 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  width: 100%; /* 337 px dans Figma : toute la largeur */
   min-height: 2.75rem;
+  padding: 0 1.25rem;
   border-radius: 1.25rem;
   background: var(--wp--preset--color--texte);
   color: var(--wp--preset--color--fond);
