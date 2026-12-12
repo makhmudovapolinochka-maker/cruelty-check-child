@@ -55,7 +55,9 @@
   height: 10rem; /* 160 px */
   margin-top: var(--wp--preset--spacing--l);
   margin-left: -50vw;
-  background: url("../images/hero-mobile-photo.webp") center / cover;
+  /* Bords de la photo fondus dans l'image elle-même (WebP transparent) :
+     pas de coupure avec le fond. Hauteur fixe, jamais étirée */
+  background: url("../images/hero-mobile-photo.webp") center / auto 100% no-repeat;
 }
 
 /* Mobile : titre en haut, bouton en bas, tout centré */
