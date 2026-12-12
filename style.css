@@ -331,10 +331,12 @@ body {
   font-weight: 700;
 }
 
+/* « Check » sous « Cruelty », décalé à droite (Figma) :
+   seule la majuscule touche le « y », les autres lettres restent dessous */
 .eco-wordmark-check {
-  margin: -0.45em 0 0 1.35em;
+  margin: -0.15em 0 0 1.4em;
   font-family: var(--wp--preset--font-family--manuscrite);
-  font-size: 1.75rem;
+  font-size: 1.5rem;
 }
 
 /* Newsletter : titre au-dessus, champ + bouton sur une ligne */
@@ -480,7 +482,7 @@ body {
   }
 
   .eco-wordmark-check {
-    font-size: 3rem; /* 48 px */
+    font-size: 2.5rem; /* Pinyon Script est plus large que la police Figma */
   }
 
   .eco-footer .eco-newsletter {
