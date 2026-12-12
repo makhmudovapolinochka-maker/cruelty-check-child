@@ -3,7 +3,7 @@ Theme Name: Cruelty Check Child
 Description: Thème enfant de Twenty Twenty-Five pour le projet Cruelty Check
 Author: Polina Makhmudova & Ihsan Allali
 Template: twentytwentyfive
-Version: 1.5.0
+Version: 1.5.1
 Text Domain: cruelty-check-child
 */
 
@@ -58,8 +58,8 @@ body {
   flex-wrap: nowrap;
   align-items: center;
   gap: var(--wp--preset--spacing--l);
-  min-height: 4rem;
-  padding: 0.375rem var(--wp--preset--spacing--l);
+  min-height: 4rem; /* 64 px (Figma mobile) */
+  padding: 0.375rem var(--wp--preset--spacing--l); /* 6 / 24 px */
   background: var(--wp--preset--color--texte);
   color: var(--wp--preset--color--fond);
 }
@@ -72,7 +72,7 @@ body {
 
 .eco-header .eco-logo-entete img {
   display: block;
-  width: clamp(12rem, 19vw, 17.125rem); /* 274 px sur 1440 */
+  width: clamp(14.5rem, 19vw, 17.125rem); /* 232 px mobile → 274 px sur 1440 */
   height: auto;
 }
 
@@ -107,31 +107,91 @@ body {
   opacity: 1;
 }
 
-/* « Se connecter » : visible seulement dans le menu mobile */
+/* « Se connecter » dans le menu : seulement dans le menu burger */
 .eco-header .eco-nav .eco-nav-mobile {
   display: none;
 }
 
-.eco-header .wp-block-navigation__responsive-container.is-menu-open .eco-nav-mobile {
-  display: block;
-}
-
-/* Menu mobile ouvert : fond crème, liens verts */
-.eco-header .wp-block-navigation__responsive-container.is-menu-open {
-  background: var(--wp--preset--color--fond);
-  color: var(--wp--preset--color--texte);
-}
-
-.eco-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
-  color: var(--wp--preset--color--texte);
-}
-
-/* Icône du menu burger visible sur fond foncé */
+/* Icône burger (45 px, trait clair) */
 .eco-header .wp-block-navigation__responsive-container-open {
   color: var(--wp--preset--color--fond);
 }
 
-/* FR / EN + « Se connecter » : cachés sur mobile (dans le menu burger) */
+.eco-header .wp-block-navigation__responsive-container-open svg {
+  width: 2.8125rem;
+  height: 2.8125rem;
+}
+
+/* ----- Menu burger ouvert (Figma « Menu burger », 440 × 458) ----- */
+
+/* Bande verte en haut (62 px), puis fond crème */
+.eco-header .wp-block-navigation__responsive-container.is-menu-open {
+  padding: 0;
+  background: linear-gradient(var(--wp--preset--color--texte) 0 3.875rem,
+                              var(--wp--preset--color--fond) 3.875rem);
+  color: var(--wp--preset--color--texte);
+}
+
+/* Bouton fermer : croix claire dans la bande verte */
+.eco-header .is-menu-open .wp-block-navigation__responsive-container-close {
+  top: 0.5625rem;
+  right: var(--wp--preset--spacing--l);
+  color: var(--wp--preset--color--fond);
+}
+
+.eco-header .is-menu-open .wp-block-navigation__responsive-container-close svg {
+  width: 2.8125rem;
+  height: 2.8125rem;
+}
+
+/* Liens en colonne, alignés à gauche */
+.eco-header .is-menu-open .wp-block-navigation__responsive-container-content {
+  padding: 6.375rem 2.4375rem 2rem; /* 102 / 39 px */
+  align-items: stretch;
+}
+
+.eco-header .is-menu-open .wp-block-navigation__container {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.eco-header .is-menu-open .wp-block-navigation-item {
+  width: 100%;
+}
+
+.eco-header .is-menu-open .wp-block-navigation-item__content {
+  padding: 0.625rem 0;
+  color: var(--wp--preset--color--texte);
+}
+
+.eco-header .is-menu-open .wp-block-navigation-item__content::after {
+  display: none;
+}
+
+/* Trait de 1 px entre les liens */
+.eco-header .is-menu-open .wp-block-navigation-item + .wp-block-navigation-item:not(.eco-nav-mobile) {
+  border-top: 1px solid var(--wp--preset--color--texte);
+}
+
+/* « Se connecter » : bouton vert pleine largeur, coins 20 px */
+.eco-header .is-menu-open .eco-nav-mobile {
+  display: block;
+  margin-top: var(--wp--preset--spacing--xl);
+}
+
+.eco-header .is-menu-open .eco-nav-mobile .wp-block-navigation-item__content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 2.75rem;
+  border-radius: 1.25rem;
+  background: var(--wp--preset--color--texte);
+  color: var(--wp--preset--color--fond);
+  font-size: 1rem;
+}
+
+/* FR / EN + « Se connecter » : cachés sous 1024 px (dans le menu burger) */
 .eco-header__actions {
   display: none;
 }
@@ -148,7 +208,7 @@ body {
 }
 
 /* Bouton « Se connecter » : pilule rose poudré, texte vert */
-.eco-header .wp-element-button {
+.eco-header .eco-header__actions .wp-element-button {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem; /* 44 px */
@@ -159,17 +219,31 @@ body {
   color: var(--wp--preset--color--texte);
   font-size: 1.125rem;
   line-height: 1.4;
+  white-space: nowrap;
   transition: background var(--wp--custom--duree) ease-out,
               color var(--wp--custom--duree) ease-out;
 }
 
-.eco-header .wp-element-button:is(:hover, :focus-visible) {
+.eco-header .eco-header__actions .wp-element-button:is(:hover, :focus-visible) {
   background: transparent;
   color: var(--wp--preset--color--fond);
 }
 
-/* Tablette et plus : menu visible, FR / EN et bouton à droite */
-@media (min-width: 782px) {
+/* EXCEPTION max-width (commentée) : WordPress n'affiche le burger que
+   sous 600 px. Entre 600 et 1023 px, le menu complet ne tient pas :
+   on garde donc le burger jusqu'à 1023 px. */
+@media (max-width: 1023px) {
+  .eco-header .wp-block-navigation__responsive-container-open:not(.always-shown) {
+    display: flex;
+  }
+
+  .eco-header .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+    display: none;
+  }
+}
+
+/* Grand écran (1024 px et plus) : menu visible, FR / EN et bouton à droite */
+@media (min-width: 1024px) {
   .eco-header {
     min-height: var(--wp--custom--hauteur-header);
     padding: 0.6875rem var(--wp--custom--marge-laterale);
