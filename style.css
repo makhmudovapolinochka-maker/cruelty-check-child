@@ -332,9 +332,9 @@ body {
 }
 
 /* « Check » sous « Cruelty », décalé à droite (Figma) :
-   seule la majuscule touche le « y », les autres lettres restent dessous */
+   un peu plus bas et plus à droite pour ne pas toucher le « y » */
 .eco-wordmark-check {
-  margin: -0.15em 0 0 1.4em;
+  margin: 0.05em 0 0 2em;
   font-family: var(--wp--preset--font-family--manuscrite);
   font-size: 1.5rem;
 }
