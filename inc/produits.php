@@ -196,7 +196,7 @@ add_shortcode( 'eco_recherche', function ( $attributs ) {
 			<div class="eco-recherche__barre">
 				<?php echo eco_icone_loupe(); ?>
 				<label for="eco-recherche-champ" class="eco-visuellement-cache">Rechercher une marque ou un produit</label>
-				<input id="eco-recherche-champ" class="eco-recherche__champ" type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="Rechercher une marque ou un produit…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="eco-recherche-suggestions">
+				<input id="eco-recherche-champ" class="eco-recherche__champ" type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="Rechercher une marque ou un produit…" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="eco-recherche-suggestions">
 				<button type="submit" class="eco-recherche__bouton"><span class="eco-recherche__bouton-texte">Rechercher</span><?php echo eco_icone_fleche(); ?></button>
 			</div>
 			<ul id="eco-recherche-suggestions" class="eco-recherche__suggestions" role="listbox" aria-label="Suggestions" hidden></ul>
@@ -334,6 +334,9 @@ add_shortcode( 'eco_resultats', function () {
 					</li>
 				<?php endwhile; ?>
 			</ul>
+		<?php elseif ( '' === trim( get_search_query() ) ) : ?>
+			<h2 id="eco-resultats-titre" class="eco-resultats__titre">Tape le nom d’une marque ou d’un produit</h2>
+			<p class="eco-resultats__aide">Par exemple une marque de maquillage, ou choisis une recherche populaire ci-dessus.</p>
 		<?php else : ?>
 			<h2 id="eco-resultats-titre" class="eco-resultats__titre">Aucun produit trouvé pour « <?php echo esc_html( get_search_query() ); ?> »</h2>
 			<p class="eco-resultats__aide">Essaie avec le nom d’une marque ou d’un produit, ou choisis une recherche populaire ci-dessus.</p>

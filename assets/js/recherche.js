@@ -82,6 +82,18 @@ function afficher(saisie) {
   champ.setAttribute("aria-expanded", "true");
 }
 
+// Auto-remplissage : Tab (ou flèche droite en fin de texte) complète
+// le champ avec la première suggestion (ou celle choisie aux flèches)
+function completer() {
+  const choisi = liste.querySelector('[aria-selected="true"]') || liste.firstElementChild;
+  if (!choisi || liste.hidden) return false;
+  const texte = choisi.firstElementChild.textContent;
+  if (normaliser(texte) === normaliser(champ.value)) return false;
+  champ.value = texte;
+  afficher(texte);
+  return true;
+}
+
 // Clavier : flèches pour choisir, Entrée pour ouvrir, Échap pour fermer
 function deplacer(direction) {
   const items = [...liste.children];
@@ -103,6 +115,10 @@ if (champ && liste) {
     } else if (evenement.key === "ArrowUp") {
       evenement.preventDefault();
       deplacer(-1);
+    } else if (evenement.key === "Tab" && !evenement.shiftKey) {
+      if (completer()) evenement.preventDefault();
+    } else if (evenement.key === "ArrowRight" && champ.selectionStart === champ.value.length) {
+      completer();
     } else if (evenement.key === "Escape") {
       fermer();
     } else if (evenement.key === "Enter") {

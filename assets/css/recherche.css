@@ -30,10 +30,12 @@
   background: var(--wp--preset--color--fond);
 }
 
-/* Page Recherche seule : la section remplit l'écran sous le header,
-   le footer n'apparaît qu'en descendant (header mobile : 64 px) */
+/* Page Recherche seule : la section fait exactement la hauteur de
+   l'écran sous le header (64 px sur mobile), contenu centré.
+   --wp-admin--admin-bar--height : barre d'admin (seulement connectée) */
 .eco-recherche:only-child {
-  min-height: calc(100svh - 4rem);
+  justify-content: center;
+  min-height: calc(100svh - 4rem - var(--wp-admin--admin-bar--height, 0px));
 }
 
 /* Titre : « cruelty free » en manuscrite prune, plus bas, à droite */
@@ -85,10 +87,10 @@
   background: var(--wp--preset--color--fond);
 }
 
-/* Anneau de focus sur toute la barre (non défini dans Figma) */
+/* Focus (clavier ou clic) : le bord s'épaissit, sans couleur ajoutée.
+   Indispensable pour savoir où l'on tape (accessibilité) */
 .eco-recherche__barre:focus-within {
-  outline: 3px solid var(--wp--preset--color--principale);
-  outline-offset: 3px;
+  box-shadow: 0 0 0 1.5px var(--wp--preset--color--texte);
 }
 
 .eco-recherche__loupe {
@@ -486,9 +488,9 @@
   /* Page Recherche seule : la section remplit l'écran sous le header,
      le footer n'apparaît qu'en descendant */
   .eco-recherche:only-child {
-    min-height: calc(100svh - var(--wp--custom--hauteur-header));
-    padding-top: clamp(4rem, 10vw, 9rem);
-    padding-bottom: 4rem;
+    min-height: calc(100svh - var(--wp--custom--hauteur-header) - var(--wp-admin--admin-bar--height, 0px));
+    padding-top: 3rem;
+    padding-bottom: 3rem;
   }
 
   .eco-recherche__titre {
