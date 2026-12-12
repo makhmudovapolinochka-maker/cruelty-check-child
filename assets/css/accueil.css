@@ -211,6 +211,7 @@
   font-size: 1.82em; /* 40 / 22 sur mobile */
   font-weight: 400;
   line-height: 0;
+  margin-left: 0.2em; /* espace de 12 px (Figma) */
 }
 
 /* Texte d'intro : 16 px mobile, 18/25 desktop, 856 px max */
@@ -224,6 +225,7 @@
 /* Liste des cartes : une sous l'autre sur mobile */
 .eco-criteres .is-layout-grid {
   grid-template-columns: 1fr;
+  grid-auto-rows: 1fr; /* toutes les cartes ont la même hauteur */
   gap: var(--wp--preset--spacing--l);
   margin-top: var(--wp--preset--spacing--l);
 }
@@ -251,6 +253,13 @@
 /* !important : marges « flow » de WordPress entre les blocs */
 .eco-criteres .is-layout-grid > * > * {
   margin: 0 !important;
+}
+
+/* Titre et texte collés à gauche sur mobile.
+   !important : alignement écrit par Gutenberg (classe has-text-align-…) */
+.eco-criteres .is-layout-grid :is(h3, p) {
+  width: 100%;
+  text-align: left !important;
 }
 
 .eco-criteres .is-layout-grid h3 {
@@ -337,9 +346,16 @@
     order: -1;
   }
 
+  /* Icônes de même hauteur (96 px).
+     !important : largeur et hauteur écrites dans la balise par Gutenberg */
   .eco-criteres .is-layout-grid .wp-block-image img {
     width: auto !important;
-    height: 6rem; /* icônes de même hauteur */
+    height: 6rem !important;
+  }
+
+  /* Titre et texte centrés sur desktop (Figma) */
+  .eco-criteres .is-layout-grid :is(h3, p) {
+    text-align: center !important;
   }
 
   .eco-criteres .is-layout-grid h3 {
