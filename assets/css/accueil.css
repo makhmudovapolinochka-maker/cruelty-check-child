@@ -729,12 +729,11 @@
   line-height: 1.25;
 }
 
-/* « pouvoir » en manuscrite (couleur choisie dans Gutenberg) */
+/* « pouvoir » : même police que la phrase, seulement en prune
+   (couleur choisie dans Gutenberg) */
 .eco-pourquoi__citation mark {
   background: none;
-  font-family: var(--wp--preset--font-family--manuscrite);
-  font-size: 1.35em;
-  font-weight: 400;
+  font: inherit;
 }
 
 /* Paragraphe sous la bande */
@@ -742,8 +741,10 @@
   margin-top: 1.5rem;
 }
 
-/* Bouton prune en pilule + léger soulèvement (survol et clavier) */
+/* Bouton prune en pilule, centré sous le texte (Figma).
+   !important : alignement écrit par Gutenberg (is-content-justification-…) */
 .eco-pourquoi .wp-block-buttons {
+  justify-content: center !important;
   margin-top: 1.5rem;
 }
 
@@ -773,6 +774,7 @@
   height: auto;
   aspect-ratio: 526 / 560;
   object-fit: cover;
+  border-radius: var(--wp--custom--rayon-l); /* 24 px */
 }
 
 /* Tablette et plus : texte 635 px | écart 135 px | photo 526 px (sur 1440).
