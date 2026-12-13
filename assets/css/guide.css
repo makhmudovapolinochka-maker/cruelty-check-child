@@ -516,9 +516,10 @@
     line-height: 1.39;
   }
 
-  /* Menu : pilules de 52 px, écart 30, sur une seule ligne */
+  /* Menu : pilules de 52 px, écart 30, sur une seule ligne.
+     !important : WordPress écrit « flex-wrap: wrap » sur le bloc Boutons */
   .eco-guide-menu .wp-block-buttons {
-    flex-wrap: nowrap;
+    flex-wrap: nowrap !important;
     gap: 1.875rem;
   }
 
