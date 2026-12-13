@@ -104,7 +104,17 @@ function deplacer(direction) {
   champ.setAttribute("aria-activedescendant", items[suivant].id);
 }
 
+// Texte d'exemple du champ : court sur mobile, long sur desktop (Figma)
+const ecranLarge = window.matchMedia("(min-width: 782px)");
+function texteExemple() {
+  champ.placeholder = ecranLarge.matches
+    ? "Rechercher une marque ou un produit…"
+    : "Nom du produit";
+}
+
 if (champ && liste) {
+  texteExemple();
+  ecranLarge.addEventListener("change", texteExemple);
   champ.addEventListener("input", () => afficher(champ.value));
   champ.addEventListener("blur", fermer);
   champ.addEventListener("keydown", (evenement) => {

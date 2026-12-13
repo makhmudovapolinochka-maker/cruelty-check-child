@@ -177,7 +177,7 @@ function eco_icone_loupe() {
 }
 
 function eco_icone_fleche() {
-	return '<svg class="eco-recherche__fleche" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><path d="M8 12h7.5M12.5 8.5 16 12l-3.5 3.5" fill="none" stroke="var(--wp--preset--color--fond)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+	return '<svg class="eco-recherche__fleche" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M7.5 12h8M12.5 8.5 16 12l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }
 
 /**

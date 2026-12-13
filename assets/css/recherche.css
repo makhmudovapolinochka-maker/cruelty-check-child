@@ -43,26 +43,23 @@
   margin: 0;
   color: var(--wp--preset--color--texte);
   font-family: var(--wp--preset--font-family--titre);
-  font-size: clamp(1.0625rem, 4.17vw, 3.75rem); /* 17 → 60 px */
+  font-size: clamp(1rem, 4.17vw, 3.75rem); /* 16 → 60 px */
   font-weight: 700;
   line-height: 1.067;
   text-align: center;
-  /* « cruelty free » passe sous la ligne, aligné à droite et
-     dépasse un peu (Figma). La largeur du titre = celle de la 1re ligne */
+  /* Mobile (Figma) : « cruelty free » sur la même ligne, même ligne de base.
+     Si l'écran est trop étroit, il passe à la ligne (wrap) */
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  /* Espace à droite = ce que « cruelty free » dépasse :
-     l'ensemble (titre + manuscrite) reste centré sur la page */
-  padding-right: calc(1.2 * 2.8em);
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  column-gap: 0.3em;
 }
 
 .eco-recherche__script {
-  align-self: flex-end;
-  margin: -0.45em -1.2em 0 0;
   color: var(--wp--preset--color--principale);
   font-family: var(--wp--preset--font-family--manuscrite);
-  font-size: 2.8em; /* 48 / 17 sur mobile */
+  font-size: 2em; /* ≈ 34 px sur mobile */
   font-weight: 400;
   line-height: 1;
   white-space: nowrap;
@@ -222,7 +219,7 @@
   list-style: none;
 }
 
-/* Chip : pilule à contour, fond rose au survol */
+/* Chip mobile : pilule verte pleine (Figma mobile) */
 .eco-chip {
   display: inline-flex;
   align-items: center;
@@ -230,7 +227,8 @@
   padding: 0 1.25rem;
   border: 1.5px solid var(--wp--preset--color--texte);
   border-radius: var(--wp--custom--pilule);
-  color: var(--wp--preset--color--texte);
+  background: var(--wp--preset--color--texte);
+  color: var(--wp--preset--color--fond);
   font-size: 0.875rem;
   text-decoration: none;
   transition: background var(--wp--custom--duree) ease-out;
@@ -238,6 +236,7 @@
 
 .eco-chip:is(:hover, :focus-visible) {
   background: var(--wp--preset--color--surface);
+  color: var(--wp--preset--color--texte);
 }
 
 .eco-chip:focus-visible {
@@ -493,9 +492,15 @@
     padding-bottom: 3rem;
   }
 
+  /* Desktop (Figma) : « cruelty free » passe sous la 1re ligne, à droite,
+     et dépasse un peu. L'espace à droite (padding) = ce dépassement :
+     l'ensemble reste centré sur la page */
   .eco-recherche__titre {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
     margin-bottom: 1.5rem;
-    padding-right: calc(2 * 1.83em);
+    padding-right: calc(1.3 * 1.3em);
   }
 
   /* Sur la fiche et les résultats, la section est plus basse */
@@ -506,8 +511,9 @@
   }
 
   .eco-recherche__script {
-    margin-right: -2em; /* dépasse la 1re ligne à droite (Figma) */
-    font-size: 1.83em; /* 110 / 60 */
+    align-self: flex-end;
+    margin: -0.45em -1.3em 0 0; /* dépasse la 1re ligne à droite (Figma) */
+    font-size: 1.3em; /* 78 px pour un titre de 60 px */
   }
 
   /* Barre desktop : 856 × 64, blanche, bord 1,5 px, pilule.
@@ -570,8 +576,10 @@
     font-size: 1.125rem;
   }
 
-  /* Chips : hauteur 46, padding 0 28 */
+  /* Chips desktop : contour, fond transparent, hauteur 46, padding 0 28 */
   .eco-chip {
+    background: transparent;
+    color: var(--wp--preset--color--texte);
     min-height: 2.875rem;
     padding: 0 1.75rem;
     font-size: 1.125rem;
