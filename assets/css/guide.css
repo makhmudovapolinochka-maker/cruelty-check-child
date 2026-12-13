@@ -508,7 +508,6 @@
   .eco-guide-lapin img {
     width: clamp(4rem, 7.4vw, 6.6875rem); /* 107 px */
     height: auto;
-    transform: scaleX(-1); /* retourné (Figma) */
   }
 
   .eco-guide-intro > p {
