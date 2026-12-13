@@ -1,0 +1,706 @@
+/* =========================================================
+   CRUELTY CHECK — Page « Guide des mentions »
+   La page est construite À LA MAIN dans l'éditeur (blocs Groupe,
+   Colonnes, Titre, Paragraphe, Image, Liste, Boutons, Détails).
+   Ce fichier ne fait que la mise en forme, grâce aux classes
+   ajoutées dans « Avancé → Classe(s) CSS additionnelle(s) ».
+   Mobile first : base = mobile (Figma 440), puis ≥ 782 px (Figma 1440).
+   ========================================================= */
+
+/* Défilement doux vers les ancres du menu (#cruelty-free, #faq…),
+   seulement si la personne n'a pas demandé moins d'animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Les sections ne se collent pas au bord haut après le défilement */
+.eco-page-guide [id] {
+  scroll-margin-top: var(--wp--preset--spacing--l);
+}
+
+/* !important : marges « constrained » de WordPress autour du contenu */
+.eco-page-guide.eco-page-guide {
+  margin-top: 0 !important;
+  background: var(--wp--preset--color--blanc);
+}
+
+.eco-page-guide .entry-content > * {
+  max-width: none;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Titres de la page : texte vert, police du site en gras */
+.eco-page-guide :is(h1, h2, h3, h4) {
+  margin: 0;
+  color: var(--wp--preset--color--texte);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Mot en manuscrite prune (surligné dans l'éditeur) */
+.eco-page-guide :is(h1, h2, h3, p) mark {
+  background: none;
+  color: var(--wp--preset--color--principale);
+  font-family: var(--wp--preset--font-family--manuscrite);
+  font-weight: 400;
+}
+
+
+/* =========================================================
+   1. Intro : titre, texte, menu de la page
+   ========================================================= */
+.eco-guide-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--wp--preset--spacing--m);
+  padding: var(--wp--preset--spacing--xl) var(--wp--preset--spacing--l);
+  text-align: center;
+}
+
+/* Rangée titre + lapin */
+.eco-guide-intro__titre {
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--wp--preset--spacing--s);
+}
+
+.eco-guide-intro h1 {
+  font-size: 1.5rem; /* 24 px mobile */
+  line-height: 1.1;
+}
+
+.eco-guide-intro h1 mark {
+  font-size: 2em; /* « mentions » : 48 / 24 */
+  line-height: 0;
+}
+
+/* Lapin décoratif : desktop seulement (Figma) */
+.eco-guide-lapin {
+  display: none;
+}
+
+.eco-guide-intro > p {
+  max-width: 40rem; /* 640 px */
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Menu : pilules vertes. Le bloc Boutons passe à la ligne sur mobile */
+.eco-guide-menu {
+  position: relative;
+  margin-top: var(--wp--preset--spacing--s);
+}
+
+.eco-guide-menu .wp-block-buttons {
+  justify-content: center;
+  gap: var(--wp--preset--spacing--s);
+}
+
+.eco-guide-menu .wp-element-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.125rem; /* 34 px mobile */
+  padding: 0 0.9375rem;
+  border: var(--wp--custom--bordure) solid var(--wp--preset--color--texte);
+  border-radius: var(--wp--custom--pilule);
+  background: var(--wp--preset--color--texte);
+  color: var(--wp--preset--color--fond);
+  font-size: 0.8125rem;
+  transition: background var(--wp--custom--duree) ease-out,
+              color var(--wp--custom--duree) ease-out;
+}
+
+.eco-guide-menu .wp-element-button:is(:hover, :focus-visible) {
+  background: transparent;
+  color: var(--wp--preset--color--texte);
+}
+
+.eco-guide-menu .wp-element-button:focus-visible {
+  outline: 3px solid var(--wp--preset--color--principale);
+  outline-offset: 3px;
+}
+
+/* Oreilles de lapin posées sur le bouton « FAQ » : desktop seulement */
+.eco-guide-oreilles {
+  display: none;
+}
+
+
+/* =========================================================
+   2. Sections 01, 02, 03 : numéro + titre, puis contenu
+   ========================================================= */
+.eco-guide-section {
+  padding: var(--wp--preset--spacing--xl) var(--wp--preset--spacing--l);
+}
+
+/* !important : marges et écart du bloc Colonnes écrits par WordPress */
+.eco-guide-section > .wp-block-columns {
+  gap: var(--wp--preset--spacing--l) !important;
+  margin: 0 !important;
+}
+
+/* Colonne gauche mobile : « 01 » et le titre sur une ligne */
+.eco-guide-section .wp-block-column:first-child {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.eco-guide-numero {
+  margin: 0;
+  color: var(--wp--preset--color--principale);
+  font-size: 5rem; /* 80 px mobile */
+  font-weight: 700;
+  line-height: 0.8;
+}
+
+.eco-guide-section h2 {
+  color: var(--wp--preset--color--principale);
+  font-size: 1.125rem; /* 18 px mobile */
+}
+
+/* Colonne droite : blocs les uns sous les autres */
+.eco-guide-section .wp-block-column:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--l);
+}
+
+/* !important : marges « flow » de WordPress entre les blocs */
+.eco-guide-section .wp-block-column:last-child > * {
+  margin: 0 !important;
+}
+
+.eco-guide-section h3 {
+  font-size: 1.125rem;
+}
+
+.eco-guide-section .wp-block-column:last-child p {
+  font-size: 1rem;
+  line-height: 1.56;
+}
+
+/* Encadré « Attention » : rose, coins 16 */
+.eco-guide-attention {
+  align-items: center;
+  gap: var(--wp--preset--spacing--m);
+  padding: 0.75rem var(--wp--preset--spacing--m) !important;
+  border-radius: var(--wp--custom--rayon-m);
+  background: var(--wp--preset--color--surface);
+}
+
+.eco-guide-attention > * {
+  margin: 0 !important;
+}
+
+.eco-guide-attention img {
+  width: 1.4375rem; /* 23 px */
+  height: auto;
+}
+
+.eco-guide-attention p {
+  font-size: 0.875rem !important;
+}
+
+/* Grilles de cartes : une colonne sur mobile.
+   !important : la mise en page « Grille » ou « Rangée » du bloc Groupe */
+.eco-guide-cartes,
+.eco-guide-labels {
+  display: grid !important;
+  grid-template-columns: 1fr;
+  gap: var(--wp--preset--spacing--m) !important;
+}
+
+/* Carte crème avec ombre légère */
+.eco-guide-carte,
+.eco-guide-label {
+  padding: var(--wp--preset--spacing--m) !important;
+  border-radius: var(--wp--custom--rayon-m);
+  background: var(--wp--preset--color--fond);
+  box-shadow: 0 0.125rem 0.5rem rgb(0 0 0 / 0.06); /* ombre Figma mobile */
+}
+
+.eco-guide-carte > *,
+.eco-guide-label > * {
+  margin: 0 !important;
+}
+
+.eco-guide-carte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--s);
+}
+
+/* Chiffre (2013, REACH, 1,2 million) en prune */
+.eco-guide-chiffre {
+  color: var(--wp--preset--color--principale);
+  font-size: 1.5rem !important;
+  font-weight: 700;
+  line-height: 1.1 !important;
+}
+
+/* Sous-titre manuscrit (« Porte sur les tests ») */
+.eco-guide-script {
+  color: var(--wp--preset--color--principale);
+  font-family: var(--wp--preset--font-family--manuscrite);
+  font-size: 2rem !important;
+  line-height: 1 !important;
+}
+
+/* Carte label : logo à gauche, texte à droite */
+.eco-guide-label {
+  display: flex !important;
+  align-items: center;
+  gap: var(--wp--preset--spacing--m);
+}
+
+.eco-guide-label figure {
+  flex: none;
+  margin: 0;
+}
+
+.eco-guide-label img {
+  width: 5rem;
+  height: auto;
+}
+
+.eco-guide-label .wp-block-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.eco-guide-label .wp-block-group > * {
+  margin: 0 !important;
+}
+
+/* Badge « Audité » / « Sur déclaration » : pilule verte avec coche */
+.eco-guide-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0 1rem;
+  border-radius: var(--wp--custom--pilule);
+  background: var(--wp--preset--color--texte);
+  color: var(--wp--preset--color--fond);
+  font-size: 0.875rem !important;
+  line-height: 1.8 !important;
+}
+
+.eco-guide-badge::before {
+  content: "";
+  width: 1.25rem;
+  height: 1.25rem;
+  background: url("../images/guide/check.svg") center / contain no-repeat;
+}
+
+/* Ingrédients d'origine animale : liste de pastilles vertes */
+.eco-guide-pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wp--preset--spacing--s);
+  padding: 0;
+  list-style: none;
+}
+
+.eco-guide-pastilles li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2rem;
+  padding: 0 0.875rem;
+  border-radius: var(--wp--custom--pilule);
+  background: var(--wp--preset--color--texte);
+  color: var(--wp--preset--color--fond);
+  font-size: 0.8125rem;
+}
+
+.eco-guide-pastilles li::before {
+  content: "";
+  width: 0.8125rem;
+  height: 0.8125rem;
+  background: url("../images/guide/origine-animale.svg") center / contain no-repeat;
+}
+
+/* Échelle de notation de l'emballage : 3 carrés roses */
+.eco-guide-echelle {
+  position: relative;
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--wp--preset--spacing--s) !important;
+}
+
+.eco-guide-etape {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--wp--preset--spacing--s);
+  padding: 0.75rem !important;
+  border-radius: var(--wp--custom--rayon-m);
+  background: var(--wp--preset--color--surface);
+  text-align: center;
+}
+
+.eco-guide-etape > * {
+  margin: 0 !important;
+}
+
+.eco-guide-etape img {
+  width: 3rem; /* 48 px mobile */
+  height: auto;
+}
+
+.eco-guide-etape p {
+  font-size: 0.875rem !important;
+  font-weight: 700;
+  line-height: 1.3 !important;
+}
+
+
+/* =========================================================
+   3. FAQ : blocs « Détails » (s'ouvrent au clic, sans JavaScript)
+   ========================================================= */
+.eco-guide-faq {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem; /* 12 px entre les questions */
+  padding: var(--wp--preset--spacing--xl) var(--wp--preset--spacing--l);
+}
+
+.eco-guide-faq > * {
+  margin: 0 !important;
+}
+
+/* !important : la règle « > * { margin: 0 } » juste au-dessus */
+.eco-guide-faq h2 {
+  margin-bottom: 0.75rem !important; /* 24 px sous le titre */
+  font-size: 1.5rem; /* 24 px mobile */
+}
+
+.eco-guide-faq details {
+  padding: var(--wp--preset--spacing--m);
+  border-radius: var(--wp--custom--rayon-m);
+  background: var(--wp--preset--color--fond);
+  box-shadow: 0 0.125rem 0.5rem rgb(0 0 0 / 0.06);
+}
+
+/* Ligne de la question : texte à gauche, « + » / « − » à droite */
+.eco-guide-faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--wp--preset--color--texte);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+/* Triangle par défaut du navigateur retiré (Safari et Chrome) */
+.eco-guide-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.eco-guide-faq summary::after {
+  content: "+" / "";
+  flex: none;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.eco-guide-faq details[open] summary::after {
+  content: "−" / "";
+}
+
+.eco-guide-faq summary:focus-visible {
+  outline: 3px solid var(--wp--preset--color--principale);
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+
+.eco-guide-faq details p {
+  margin: var(--wp--preset--spacing--s) 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   4. Sources : 3 listes empilées sur mobile
+   ========================================================= */
+.eco-guide-sources {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--l);
+  padding: var(--wp--preset--spacing--xl) var(--wp--preset--spacing--l);
+}
+
+.eco-guide-sources > * {
+  margin: 0 !important;
+}
+
+.eco-guide-sources h2 {
+  font-size: 1.375rem; /* 22 px mobile */
+}
+
+.eco-guide-sources h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1.125rem;
+}
+
+.eco-guide-sources ul {
+  margin: 0;
+  padding-left: 1.2em;
+  line-height: 1.5;
+}
+
+.eco-guide-sources a {
+  color: var(--wp--preset--color--texte);
+}
+
+
+/* =========================================================
+   Desktop (Figma 1440)
+   ========================================================= */
+@media (min-width: 782px) {
+  /* Intro : padding 120 / 72 / 96 */
+  .eco-guide-intro {
+    gap: var(--wp--preset--spacing--l);
+    padding: 7.5rem var(--wp--custom--marge-laterale) 6rem;
+  }
+
+  .eco-guide-intro h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem); /* 72 px */
+  }
+
+  .eco-guide-intro h1 mark {
+    font-size: 1.6em;
+  }
+
+  .eco-guide-lapin {
+    display: block;
+    margin: 0;
+  }
+
+  .eco-guide-lapin img {
+    width: clamp(4rem, 7.4vw, 6.6875rem); /* 107 px */
+    height: auto;
+    transform: scaleX(-1); /* retourné (Figma) */
+  }
+
+  .eco-guide-intro > p {
+    font-size: 1.125rem; /* 18 / 25 */
+    line-height: 1.39;
+  }
+
+  /* Menu : pilules de 52 px, écart 30 */
+  .eco-guide-menu .wp-block-buttons {
+    gap: 1.875rem;
+  }
+
+  .eco-guide-menu .wp-element-button {
+    min-height: 3.25rem;
+    padding: 0 1.75rem;
+    font-size: 1.125rem;
+  }
+
+  /* Oreilles posées au-dessus du dernier bouton (FAQ) */
+  .eco-guide-oreilles {
+    display: block;
+    position: absolute;
+    top: -2.9rem;
+    right: 0.75rem;
+    z-index: 1;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .eco-guide-oreilles img {
+    width: 3.75rem; /* 60 × 50 */
+    height: auto;
+  }
+
+  /* Sections : 160 px entre elles, colonnes 306 | 966 */
+  .eco-guide-section {
+    padding: 5rem var(--wp--custom--marge-laterale);
+  }
+
+  .eco-guide-section > .wp-block-columns {
+    gap: var(--wp--preset--spacing--l) !important;
+  }
+
+  .eco-guide-section .wp-block-column:first-child {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6875rem;
+    text-align: center;
+  }
+
+  .eco-guide-numero {
+    font-size: clamp(4.5rem, 8.3vw, 7.5rem); /* 120 px */
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .eco-guide-section h2 {
+    font-size: clamp(1.5rem, 2.4vw, 2.1875rem); /* 35 px */
+    font-weight: 400;
+  }
+
+  .eco-guide-section .wp-block-column:last-child {
+    gap: 4rem; /* 64 px entre les blocs */
+  }
+
+  .eco-guide-section h3 {
+    font-size: clamp(1.5rem, 2.1vw, 1.875rem); /* 30 px */
+  }
+
+  .eco-guide-section .wp-block-column:last-child p {
+    font-size: 1.125rem; /* 18 / 25 */
+    line-height: 1.39;
+  }
+
+  .eco-guide-attention {
+    padding: 0.75rem var(--wp--preset--spacing--l) !important;
+    border-radius: var(--wp--custom--rayon-l);
+  }
+
+  .eco-guide-attention p {
+    font-size: 1.125rem !important;
+  }
+
+  /* 3 cartes chiffres / 3 cartes emballage, 2 ou 3 cartes labels */
+  .eco-guide-cartes {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 2rem !important;
+  }
+
+  .eco-guide-labels {
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 2rem !important;
+  }
+
+  .eco-guide-carte,
+  .eco-guide-label {
+    padding: var(--wp--preset--spacing--l) 2rem !important;
+    border-radius: var(--wp--custom--rayon-l);
+    box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 0.06); /* ombre Figma desktop */
+  }
+
+  .eco-guide-label {
+    padding: 2rem !important;
+  }
+
+  .eco-guide-label img {
+    width: 7.75rem; /* 124 px */
+  }
+
+  .eco-guide-script {
+    font-size: 3rem !important; /* 48 px */
+  }
+
+  /* Échelle : carrés de 110 px reliés par un trait vert de 4 px */
+  .eco-guide-echelle {
+    gap: var(--wp--preset--spacing--l) !important;
+  }
+
+  .eco-guide-echelle::before {
+    content: "";
+    position: absolute;
+    top: 3.4375rem; /* milieu des carrés de 110 px */
+    right: 16%;
+    left: 16%;
+    height: 4px;
+    background: var(--wp--preset--color--texte);
+  }
+
+  .eco-guide-etape {
+    position: relative; /* au-dessus du trait */
+    padding: 0 !important;
+    background: none;
+  }
+
+  .eco-guide-etape figure {
+    display: grid;
+    place-items: center;
+    width: 6.875rem; /* 110 × 110 */
+    height: 6.875rem;
+    border-radius: var(--wp--custom--rayon-l);
+    background: var(--wp--preset--color--surface);
+  }
+
+  .eco-guide-etape img {
+    width: 5.25rem; /* 84 px */
+  }
+
+  .eco-guide-etape p {
+    font-size: 1.5rem !important; /* 24 / 25 */
+    font-weight: 400;
+  }
+
+  /* FAQ : section verte, questions crème de 1142 px */
+  .eco-guide-faq {
+    align-items: center;
+    gap: 1.875rem; /* 30 px entre les questions */
+    padding: 6rem var(--wp--custom--marge-laterale);
+    background: var(--wp--preset--color--texte);
+  }
+
+  .eco-guide-faq h2 {
+    margin-bottom: 2.625rem !important; /* 72 px sous le titre */
+    color: var(--wp--preset--color--fond);
+    font-size: clamp(2rem, 3.5vw, 3.125rem); /* 50 px */
+    font-weight: 400;
+  }
+
+  .eco-guide-faq .wp-block-details,
+  .eco-guide-faq details {
+    width: 100%;
+    max-width: 71.375rem; /* 1142 px */
+  }
+
+  .eco-guide-faq details {
+    padding: 2.5rem;
+    border-radius: 2.5rem; /* 40 px */
+    box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 0.06);
+  }
+
+  .eco-guide-faq summary {
+    font-size: clamp(1.125rem, 1.6vw, 1.4375rem); /* 23 px */
+  }
+
+  .eco-guide-faq summary::after {
+    font-size: 1.6875rem; /* 27 px */
+  }
+
+  .eco-guide-faq details p {
+    margin-top: 1.8rem; /* 29 px */
+    font-size: 1.125rem;
+    line-height: 1.39;
+  }
+
+  /* Sources : 3 colonnes */
+  .eco-guide-sources {
+    padding: 5rem var(--wp--custom--marge-laterale);
+  }
+
+  .eco-guide-sources h2 {
+    font-size: clamp(1.75rem, 2.8vw, 2.5rem); /* 40 / 46 */
+  }
+
+  .eco-guide-sources h3 {
+    font-size: 1.375rem; /* 22 px */
+  }
+
+  .eco-guide-sources ul {
+    font-size: 1.125rem;
+  }
+}

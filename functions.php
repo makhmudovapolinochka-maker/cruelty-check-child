@@ -40,6 +40,16 @@ add_action( 'wp_enqueue_scripts', function () {
         );
     }
 
+    // Page Guide des mentions (construite à la main dans l'éditeur)
+    if ( is_page( 'guide-des-mentions' ) ) {
+        wp_enqueue_style(
+            'cruelty-check-guide',
+            $dossier . '/assets/css/guide.css',
+            array( 'cruelty-check-child-style' ),
+            $version( 'assets/css/guide.css' )
+        );
+    }
+
     // Pages Recherche, fiche produit et résultats : styles + suggestions
     if ( is_page( 'recherche' ) || is_singular( 'produit' ) || is_search() ) {
         wp_enqueue_style(
@@ -85,10 +95,11 @@ add_action( 'wp_enqueue_scripts', function () {
     );
 } );
 
-// Dans l'éditeur Gutenberg : le composant carte et l'accueil
+// Dans l'éditeur Gutenberg : le composant carte, l'accueil et le guide
 add_action( 'after_setup_theme', function () {
     add_editor_style( array(
         'assets/css/components/card.css',
         'assets/css/accueil.css',
+        'assets/css/guide.css',
     ) );
 } );
