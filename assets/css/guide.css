@@ -32,8 +32,10 @@
   margin-bottom: 0 !important;
 }
 
-/* Titres de la page : texte vert, police du site en gras */
-.eco-page-guide :is(h1, h2, h3, h4) {
+/* Titres de la page : texte vert, police du site en gras.
+   Sélecteurs par section (et pas par la page) : ils marchent aussi
+   dans l'éditeur, où la classe .eco-page-guide n'existe pas */
+:is(.eco-guide-intro, .eco-guide-section, .eco-guide-faq, .eco-guide-sources) :is(h1, h2, h3, h4) {
   margin: 0;
   color: var(--wp--preset--color--texte);
   font-weight: 700;
@@ -41,7 +43,7 @@
 }
 
 /* Mot en manuscrite prune (surligné dans l'éditeur) */
-.eco-page-guide :is(h1, h2, h3, p) mark {
+:is(.eco-guide-intro, .eco-guide-section, .eco-guide-faq, .eco-guide-sources) :is(h1, h2, h3, p) mark {
   background: none;
   color: var(--wp--preset--color--principale);
   font-family: var(--wp--preset--font-family--manuscrite);
@@ -68,9 +70,12 @@
   gap: var(--wp--preset--spacing--s);
 }
 
+/* « Le guide des mentions » sur une seule ligne (Figma) */
 .eco-guide-intro h1 {
+  flex: 0 0 auto;
   font-size: 1.5rem; /* 24 px mobile */
   line-height: 1.1;
+  white-space: nowrap;
 }
 
 .eco-guide-intro h1 mark {
