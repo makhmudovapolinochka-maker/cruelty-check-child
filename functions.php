@@ -3,12 +3,10 @@
 // Produits, fiche et recherche (type de contenu « Produit »)
 require_once get_stylesheet_directory() . '/inc/produits.php';
 
-define(
-    'CRUELTY_CHECK_FONTS',
-    'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&display=swap'
-);
+// Polices : 2 familles (Source Serif 4 + Pinyon Script) hébergées dans
+// assets/fonts et déclarées dans theme.json (RGPD : rien chez Google)
 
-// Sur le site : polices, style.css, composants, styles de l'accueil et scripts
+// Sur le site : style.css, composants, styles de l'accueil et scripts
 add_action( 'wp_enqueue_scripts', function () {
     $dossier = get_stylesheet_directory_uri();
 
@@ -17,8 +15,6 @@ add_action( 'wp_enqueue_scripts', function () {
     $version = function ( $fichier ) {
         return (string) filemtime( get_stylesheet_directory() . '/' . $fichier );
     };
-
-    wp_enqueue_style( 'cruelty-check-fonts', CRUELTY_CHECK_FONTS, array(), null );
 
     wp_enqueue_style(
         'cruelty-check-child-style',
@@ -89,10 +85,9 @@ add_action( 'wp_enqueue_scripts', function () {
     );
 } );
 
-// Dans l'éditeur Gutenberg : les mêmes polices, le composant carte et l'accueil
+// Dans l'éditeur Gutenberg : le composant carte et l'accueil
 add_action( 'after_setup_theme', function () {
     add_editor_style( array(
-        CRUELTY_CHECK_FONTS,
         'assets/css/components/card.css',
         'assets/css/accueil.css',
     ) );

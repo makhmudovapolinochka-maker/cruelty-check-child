@@ -723,7 +723,7 @@
 .eco-pourquoi__citation p {
   margin: 0;
   color: var(--wp--preset--color--texte);
-  font-family: var(--wp--preset--font-family--titre);
+  font-family: var(--wp--preset--font-family--texte);
   font-size: clamp(1.125rem, 1.67vw, 1.5rem);
   font-weight: 700;
   line-height: 1.25;

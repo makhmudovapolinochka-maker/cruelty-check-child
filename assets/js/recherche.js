@@ -113,6 +113,12 @@ function texteExemple() {
 }
 
 if (champ && liste) {
+  // Message en français si on envoie le champ vide (au lieu de l'anglais du navigateur)
+  champ.addEventListener("invalid", () => {
+    champ.setCustomValidity("Tape le nom d'un produit ou d'une marque.");
+  });
+  champ.addEventListener("input", () => champ.setCustomValidity(""));
+
   texteExemple();
   ecranLarge.addEventListener("change", texteExemple);
   champ.addEventListener("input", () => afficher(champ.value));
