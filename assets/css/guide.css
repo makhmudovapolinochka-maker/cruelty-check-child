@@ -1,5 +1,5 @@
 /* =========================================================
-   CRUELTY CHECK — Page « Guide des mentions » (v3.2)
+   CRUELTY CHECK — Page « Guide des mentions » (v3.3)
    La page est construite À LA MAIN dans l'éditeur (blocs Groupe,
    Colonnes, Titre, Paragraphe, Image, Liste, Boutons, Détails).
    Ce fichier ne fait que la mise en forme, grâce aux classes
@@ -202,6 +202,12 @@
   font-size: 1.125rem;
 }
 
+/* Titre H3 plus proche de son contenu : 12 px au lieu de 24.
+   !important : écrase la marge 0 ci-dessus (même règle, plus précise) */
+.eco-guide-section .wp-block-column:last-child > h3 + * {
+  margin-top: -0.75rem !important;
+}
+
 .eco-guide-section .wp-block-column:last-child p {
   font-size: 1rem;
   line-height: 1.56;
@@ -236,6 +242,14 @@
   display: grid !important;
   grid-template-columns: 1fr;
   gap: var(--wp--preset--spacing--m) !important;
+}
+
+/* !important : marge « flow » que WordPress ajoute à partir de la 2e carte
+   (sinon la 1re carte est plus haute que les autres) */
+.eco-guide-cartes > *,
+.eco-guide-labels > *,
+.eco-guide-echelle > * {
+  margin: 0 !important;
 }
 
 /* Carte crème avec ombre légère */
@@ -329,7 +343,7 @@
 }
 
 /* Ingrédients d'origine animale : liste de pastilles vertes */
-.eco-guide-pastilles {
+:is(.eco-guide-pastilles, .eco-guide-section .wp-block-list) {
   display: flex;
   flex-wrap: wrap;
   gap: var(--wp--preset--spacing--s);
@@ -337,7 +351,7 @@
   list-style: none;
 }
 
-.eco-guide-pastilles li {
+:is(.eco-guide-pastilles, .eco-guide-section .wp-block-list) li {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
@@ -349,7 +363,7 @@
   font-size: 0.8125rem;
 }
 
-.eco-guide-pastilles li::before {
+:is(.eco-guide-pastilles, .eco-guide-section .wp-block-list) li::before {
   content: "";
   width: 0.8125rem;
   height: 0.8125rem;
@@ -555,9 +569,9 @@
   .eco-guide-menu .eco-guide-oreilles {
     display: block;
     position: absolute;
-    top: -2.6rem; /* bas des oreilles caché derrière « FAQ » */
+    top: -3.05rem; /* oreilles posées juste au-dessus de « FAQ » (pas derrière : le bouton devient transparent au survol) */
     right: 1.15rem;
-    z-index: 0;
+    z-index: 1;
     margin: 0 !important;
     pointer-events: none;
   }
@@ -596,6 +610,11 @@
 
   .eco-guide-section .wp-block-column:last-child {
     gap: 4rem; /* 64 px entre les blocs */
+  }
+
+  /* 24 px entre un titre H3 et son contenu (Figma) : 64 - 40 */
+  .eco-guide-section .wp-block-column:last-child > h3 + * {
+    margin-top: -2.5rem !important;
   }
 
   .eco-guide-section h3 {
@@ -651,7 +670,11 @@
   }
 
   /* Échelle : carrés de 110 px reliés par un trait vert de 4 px */
+  /* Premier carré au début de « Recyclage », dernier à la fin de « Rechargeable ».
+     !important : mise en page WordPress du bloc Groupe */
   .eco-guide-echelle {
+    display: flex !important;
+    justify-content: space-between;
     gap: var(--wp--preset--spacing--l) !important;
   }
 
@@ -659,8 +682,8 @@
     content: "";
     position: absolute;
     top: 3.4375rem; /* milieu des carrés de 110 px */
-    right: 16%;
-    left: 16%;
+    right: 4rem; /* le trait finit sous les carrés */
+    left: 4rem;
     height: 4px;
     background: var(--wp--preset--color--texte);
   }
