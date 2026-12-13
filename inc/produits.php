@@ -295,7 +295,7 @@ add_shortcode( 'eco_fiche_produit', function () {
 								<?php endif; ?>
 							</p>
 							<?php if ( $critere['ancre'] ) : ?>
-								<a class="eco-critere__lien" href="<?php echo esc_url( home_url( '/guide-des-mentions/#' . $critere['ancre'] ) ); ?>">Qu’est-ce que ça veut dire ?</a>
+								<a class="eco-critere__lien" href="<?php echo esc_url( home_url( '/?pagename=guide-des-mentions#' . $critere['ancre'] ) ); ?>">Qu’est-ce que ça veut dire ?</a>
 							<?php endif; ?>
 						</div>
 					</li>

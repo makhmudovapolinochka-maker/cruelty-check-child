@@ -83,9 +83,11 @@
   line-height: 0;
 }
 
-/* Lapin décoratif : desktop seulement (Figma) */
+/* Lapin décoratif : desktop seulement (Figma).
+   flex: none : sinon le titre (sur une ligne) l'écrase à 0 px */
 .eco-guide-lapin {
   display: none;
+  flex: none;
 }
 
 .eco-guide-intro > p {
@@ -95,10 +97,18 @@
   line-height: 1.5;
 }
 
-/* Menu : pilules vertes. Le bloc Boutons passe à la ligne sur mobile */
-.eco-guide-menu {
+/* Menu : pilules vertes. Le bloc Boutons passe à la ligne sur mobile.
+   Largeur = celle des boutons (les oreilles se calent sur « FAQ »).
+   !important : largeur « constrained » de WordPress (645 px) */
+.eco-guide-menu.eco-guide-menu {
   position: relative;
-  margin-top: var(--wp--preset--spacing--s);
+  width: fit-content;
+  max-width: 100% !important;
+  margin: var(--wp--preset--spacing--s) auto 0 !important;
+}
+
+.eco-guide-menu > * {
+  max-width: none !important;
 }
 
 .eco-guide-menu .wp-block-buttons {
@@ -506,8 +516,9 @@
     line-height: 1.39;
   }
 
-  /* Menu : pilules de 52 px, écart 30 */
+  /* Menu : pilules de 52 px, écart 30, sur une seule ligne */
   .eco-guide-menu .wp-block-buttons {
+    flex-wrap: nowrap;
     gap: 1.875rem;
   }
 
@@ -518,13 +529,14 @@
   }
 
   /* Oreilles posées au-dessus du dernier bouton (FAQ) */
-  .eco-guide-oreilles {
+  /* !important : marges « constrained » de WordPress (auto) */
+  .eco-guide-menu .eco-guide-oreilles {
     display: block;
     position: absolute;
     top: -2.9rem;
     right: 0.75rem;
     z-index: 1;
-    margin: 0;
+    margin: 0 !important;
     pointer-events: none;
   }
 
