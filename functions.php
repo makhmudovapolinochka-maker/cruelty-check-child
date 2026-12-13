@@ -10,8 +10,13 @@ define(
 
 // Sur le site : polices, style.css, composants, styles de l'accueil et scripts
 add_action( 'wp_enqueue_scripts', function () {
-    $version = wp_get_theme()->get( 'Version' );
     $dossier = get_stylesheet_directory_uri();
+
+    // Version = date de modification du fichier : dès qu'un fichier change
+    // sur le serveur, le navigateur recharge la nouvelle version (pas de cache)
+    $version = function ( $fichier ) {
+        return (string) filemtime( get_stylesheet_directory() . '/' . $fichier );
+    };
 
     wp_enqueue_style( 'cruelty-check-fonts', CRUELTY_CHECK_FONTS, array(), null );
 
@@ -19,14 +24,14 @@ add_action( 'wp_enqueue_scripts', function () {
         'cruelty-check-child-style',
         get_stylesheet_uri(),
         array(),
-        $version
+        $version( 'style.css' )
     );
 
     wp_enqueue_style(
         'cruelty-check-card',
         $dossier . '/assets/css/components/card.css',
         array( 'cruelty-check-child-style' ),
-        $version
+        $version( 'assets/css/components/card.css' )
     );
 
     // Styles des sections de l'accueil : chargés seulement sur l'accueil
@@ -35,7 +40,7 @@ add_action( 'wp_enqueue_scripts', function () {
             'cruelty-check-accueil',
             $dossier . '/assets/css/accueil.css',
             array( 'cruelty-check-child-style' ),
-            $version
+            $version( 'assets/css/accueil.css' )
         );
     }
 
@@ -45,14 +50,14 @@ add_action( 'wp_enqueue_scripts', function () {
             'cruelty-check-recherche',
             $dossier . '/assets/css/recherche.css',
             array( 'cruelty-check-child-style' ),
-            $version
+            $version( 'assets/css/recherche.css' )
         );
 
         wp_enqueue_script(
             'cruelty-check-recherche',
             $dossier . '/assets/js/recherche.js',
             array(),
-            $version,
+            $version( 'assets/js/recherche.js' ),
             array( 'strategy' => 'defer', 'in_footer' => true )
         );
 
@@ -70,7 +75,7 @@ add_action( 'wp_enqueue_scripts', function () {
         'cruelty-check-navigation',
         $dossier . '/assets/js/navigation.js',
         array(),
-        $version,
+        $version( 'assets/js/navigation.js' ),
         true
     );
 
@@ -79,7 +84,7 @@ add_action( 'wp_enqueue_scripts', function () {
         'cruelty-check-main',
         $dossier . '/assets/js/main.js',
         array(),
-        $version,
+        $version( 'assets/js/main.js' ),
         array( 'strategy' => 'defer', 'in_footer' => true )
     );
 } );
