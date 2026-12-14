@@ -50,6 +50,39 @@ add_action( 'wp_enqueue_scripts', function () {
         );
     }
 
+    // Page Éco-quiz : styles, questions (quiz-donnees.js) et logique (quiz.js)
+    if ( is_page( 'eco-quiz' ) ) {
+        wp_enqueue_style(
+            'cruelty-check-quiz',
+            $dossier . '/assets/css/quiz.css',
+            array( 'cruelty-check-child-style' ),
+            $version( 'assets/css/quiz.css' )
+        );
+
+        wp_enqueue_script(
+            'cruelty-check-quiz-donnees',
+            $dossier . '/assets/js/quiz-donnees.js',
+            array(),
+            $version( 'assets/js/quiz-donnees.js' ),
+            array( 'strategy' => 'defer', 'in_footer' => true )
+        );
+
+        wp_enqueue_script(
+            'cruelty-check-quiz',
+            $dossier . '/assets/js/quiz.js',
+            array( 'cruelty-check-quiz-donnees' ),
+            $version( 'assets/js/quiz.js' ),
+            array( 'strategy' => 'defer', 'in_footer' => true )
+        );
+
+        // Dossier des icônes juste / faux de la correction
+        wp_add_inline_script(
+            'cruelty-check-quiz',
+            'window.ecoQuizIcones = ' . wp_json_encode( $dossier . '/assets/images/criteres/' ) . ';',
+            'before'
+        );
+    }
+
     // Pages Recherche, fiche produit et résultats : styles + suggestions
     if ( is_page( 'recherche' ) || is_singular( 'produit' ) || is_search() ) {
         wp_enqueue_style(
@@ -95,11 +128,12 @@ add_action( 'wp_enqueue_scripts', function () {
     );
 } );
 
-// Dans l'éditeur Gutenberg : le composant carte, l'accueil et le guide
+// Dans l'éditeur Gutenberg : le composant carte, l'accueil, le guide et le quiz
 add_action( 'after_setup_theme', function () {
     add_editor_style( array(
         'assets/css/components/card.css',
         'assets/css/accueil.css',
         'assets/css/guide.css',
+        'assets/css/quiz.css',
     ) );
 } );
