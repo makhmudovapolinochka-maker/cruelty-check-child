@@ -1,5 +1,5 @@
 /* =========================================================
-   CRUELTY CHECK — Page « Connexion » (v1.1)
+   CRUELTY CHECK — Page « Connexion » (v1.2)
    Colonne texte construite À LA MAIN dans l'éditeur (Groupe, Titre,
    Paragraphe, Rangées). La carte du formulaire vient du bloc
    Shortcode [eco_compte] (inc/compte.php), onglets : connexion.js.
@@ -328,7 +328,7 @@
   .eco-connexion {
     align-items: center;
     gap: 3rem;
-    padding: 6rem var(--wp--custom--marge-laterale) !important; /* 96 / 72 */
+    padding: 8rem var(--wp--custom--marge-laterale) 10rem !important; /* plus d'air que Figma (96) : demandé */
   }
 
   .eco-connexion__texte {
@@ -543,6 +543,7 @@
     justify-content: center;
     align-items: flex-start;
     gap: 4.625rem; /* 74 px */
+    min-height: calc(100vh - var(--wp--custom--hauteur-header)); /* la section remplit l'écran */
   }
 
   .eco-connexion__texte {
