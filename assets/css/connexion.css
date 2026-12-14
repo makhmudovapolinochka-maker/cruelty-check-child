@@ -1,5 +1,5 @@
 /* =========================================================
-   CRUELTY CHECK — Page « Connexion » (v1.0)
+   CRUELTY CHECK — Page « Connexion » (v1.1)
    Colonne texte construite À LA MAIN dans l'éditeur (Groupe, Titre,
    Paragraphe, Rangées). La carte du formulaire vient du bloc
    Shortcode [eco_compte] (inc/compte.php), onglets : connexion.js.
@@ -19,6 +19,11 @@
    ========================================================= */
 .eco-page-connexion {
   background: var(--wp--preset--color--fond);
+}
+
+/* Pas de bande crème entre le header et la page (espace automatique de WordPress) */
+.wp-site-blocks > .eco-page-connexion {
+  margin-block-start: 0;
 }
 
 .eco-connexion {
@@ -371,6 +376,10 @@
   .eco-avantage img {
     width: 2.4375rem; /* 39 px */
     height: auto;
+  }
+
+  .eco-avantage .wp-block-group > * {
+    margin: 0 !important; /* WordPress centre les blocs (marges auto) : texte collé à gauche */
   }
 
   .eco-avantage .wp-block-group {
