@@ -326,7 +326,7 @@ body {
 }
 
 .eco-wordmark-cruelty {
-  font-family: var(--wp--preset--font-family--titre);
+  font-family: var(--wp--preset--font-family--texte);
   font-size: 1.25rem;
   font-weight: 700;
 }
@@ -349,7 +349,7 @@ body {
 }
 
 .eco-newsletter__label {
-  font-family: var(--wp--preset--font-family--titre);
+  font-family: var(--wp--preset--font-family--texte);
   font-size: 0.75rem; /* 12 px */
   font-weight: 700;
 }
@@ -369,7 +369,7 @@ body {
   border-radius: 0.625rem;
   background-color: var(--wp--preset--color--fond);
   color: var(--wp--preset--color--texte);
-  font-family: var(--wp--preset--font-family--titre);
+  font-family: var(--wp--preset--font-family--texte);
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -392,7 +392,7 @@ body {
   border-radius: 1.25rem;
   background-color: var(--wp--preset--color--surface);
   color: var(--wp--preset--color--texte);
-  font-family: var(--wp--preset--font-family--titre);
+  font-family: var(--wp--preset--font-family--texte);
   font-size: 0.75rem;
   font-weight: 700;
   cursor: pointer;
