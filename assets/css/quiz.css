@@ -1,5 +1,5 @@
 /* =========================================================
-   CRUELTY CHECK — Page « Éco-quiz » (v1.0)
+   CRUELTY CHECK — Page « Éco-quiz » (v1.2)
    Construite À LA MAIN dans l'éditeur (Groupe, Titre, Paragraphe,
    Image, Boutons). La carte question, le score et la correction
    sont remplis par assets/js/quiz.js.
@@ -52,7 +52,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--wp--preset--spacing--l);
-  padding: 2rem var(--wp--preset--spacing--l) 3rem !important;
+  padding: 2rem var(--wp--preset--spacing--l) 2rem !important;
   background: var(--wp--preset--color--surface) url("../images/quiz/hero-mobile-fond.webp") center / cover no-repeat;
 }
 
@@ -90,7 +90,7 @@
   font-size: 0.8125rem; /* 13 px */
 }
 
-/* Photo en fondu (mobile seulement) : transparente en haut et en bas */
+/* Photo en fondu (mobile seulement) : le fondu est déjà dans l'image */
 .eco-quiz-hero__photo {
   margin-right: calc(-1 * var(--wp--preset--spacing--l)) !important;
   margin-left: calc(-1 * var(--wp--preset--spacing--l)) !important;
@@ -99,15 +99,14 @@
 .eco-quiz-hero__photo img {
   display: block;
   width: 100%;
-  height: 14.375rem; /* 230 px */
-  object-fit: cover;
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 80%, transparent 100%);
+  height: auto; /* 440 × 230 */
 }
 
 /* Bouton « Commencer le quiz » : vert, coins 12 (Figma mobile) */
 .eco-quiz-hero .wp-block-button__link {
   min-height: 1.8125rem;
   padding: 0.25rem 0.875rem;
+  border: 0;
   border-radius: var(--wp--custom--rayon);
   background: var(--wp--preset--color--texte);
   color: var(--wp--preset--color--fond);
@@ -677,8 +676,9 @@
   .eco-quiz-hero {
     justify-content: center;
     gap: 2rem;
-    min-height: 52.625rem; /* 842 px */
-    padding: 6rem 8.2vw !important; /* texte à 118 px du bord */
+    /* Hauteur = écran sous le header (842 px max, Figma) */
+    min-height: clamp(34rem, calc(100svh - var(--wp--custom--hauteur-header) - var(--wp-admin--admin-bar--height, 0px)), 52.625rem);
+    padding: 4rem 8.2vw !important; /* texte à 118 px du bord */
     background: var(--wp--preset--color--fond) url("../images/quiz/hero.webp") center / cover no-repeat;
   }
 
@@ -689,6 +689,11 @@
   .eco-quiz-hero h1 {
     font-size: clamp(2.25rem, 3.5vw, 3.125rem); /* 50 px */
     text-align: left;
+  }
+
+  /* 16 px entre le titre et le texte (Figma), 32 px ailleurs */
+  .eco-quiz-hero > h1 + p {
+    margin-top: -1rem !important;
   }
 
   .eco-quiz-hero > p {
