@@ -105,8 +105,14 @@ body {
 
 /* Trait au survol et au focus clavier seulement (Figma « Lien nav »).
    Pas sur [aria-current] : avec les liens « /?pagename=… », WordPress
-   marque TOUS les liens comme page en cours (même chemin « / »). */
+   marque TOUS les liens comme page en cours (même chemin « / »).
+   La page en cours est soulignée grâce à main.js (règle suivante). */
 .eco-header .eco-nav .wp-block-navigation-item__content:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
+
+/* Page en cours : classe « est-actif » posée par main.js */
+.eco-header .eco-nav .wp-block-navigation-item__content.est-actif::after {
   opacity: 1;
 }
 
