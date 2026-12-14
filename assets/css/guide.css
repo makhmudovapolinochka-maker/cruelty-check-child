@@ -1,5 +1,5 @@
 /* =========================================================
-   CRUELTY CHECK — Page « Guide des mentions » (v3.8)
+   CRUELTY CHECK — Page « Guide des mentions » (v3.10)
    La page est construite À LA MAIN dans l'éditeur (blocs Groupe,
    Colonnes, Titre, Paragraphe, Image, Liste, Boutons, Détails).
    Ce fichier ne fait que la mise en forme, grâce aux classes
@@ -531,6 +531,11 @@
   content: "−" / "";
 }
 
+/* Pas de cadre au clic de souris ; le cadre prune reste au clavier (accessibilité) */
+.eco-guide-faq summary:focus {
+  outline: none;
+}
+
 .eco-guide-faq summary:focus-visible {
   outline: 3px solid var(--wp--preset--color--principale);
   outline-offset: 4px;
@@ -569,8 +574,29 @@
 
 .eco-guide-sources ul {
   margin: 0;
-  padding-left: 1.2em;
+  padding-left: 0;
+  list-style: none; /* Figma : une ligne par source, sans puce */
   line-height: 1.5;
+}
+
+.eco-guide-sources li {
+  margin: 0;
+}
+
+/* !important : largeur « constrained » (645 px) et écart des Colonnes de WordPress */
+.eco-guide-sources > * {
+  max-width: none !important;
+}
+
+.eco-guide-sources .wp-block-columns {
+  gap: var(--wp--preset--spacing--l) !important;
+}
+
+/* Texte collé depuis un document : le « code » garde la police du site */
+:is(.eco-guide-section, .eco-guide-faq, .eco-guide-sources) code {
+  padding: 0;
+  background: none;
+  font: inherit;
 }
 
 .eco-guide-sources a {
@@ -836,5 +862,18 @@
 
   .eco-guide-sources ul {
     font-size: 1.125rem;
+    line-height: 1.39; /* 18 / 25 */
+  }
+
+  /* Bloc de 1176 px centré (Figma), colonnes écart 16 */
+  .eco-guide-sources > * {
+    width: 100%;
+    max-width: 73.5rem !important;
+    margin-right: auto !important;
+    margin-left: auto !important;
+  }
+
+  .eco-guide-sources .wp-block-columns {
+    gap: 1rem !important;
   }
 }
