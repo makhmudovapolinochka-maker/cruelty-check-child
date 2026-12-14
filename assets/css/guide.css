@@ -1,5 +1,5 @@
 /* =========================================================
-   CRUELTY CHECK — Page « Guide des mentions » (v3.10)
+   CRUELTY CHECK — Page « Guide des mentions » (v3.11)
    La page est construite À LA MAIN dans l'éditeur (blocs Groupe,
    Colonnes, Titre, Paragraphe, Image, Liste, Boutons, Détails).
    Ce fichier ne fait que la mise en forme, grâce aux classes
@@ -482,6 +482,7 @@
   flex-direction: column;
   gap: 0.75rem; /* 12 px entre les questions */
   padding: var(--wp--preset--spacing--xl) var(--wp--preset--spacing--l);
+  background: var(--wp--preset--color--texte); /* vert aussi sur mobile */
 }
 
 .eco-guide-faq > * {
@@ -491,6 +492,7 @@
 /* !important : la règle « > * { margin: 0 } » juste au-dessus */
 .eco-guide-faq h2 {
   margin-bottom: 0.75rem !important; /* 24 px sous le titre */
+  color: var(--wp--preset--color--fond);
   font-size: 1.5rem; /* 24 px mobile */
 }
 
