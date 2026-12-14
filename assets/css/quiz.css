@@ -1,5 +1,5 @@
 /* =========================================================
-   CRUELTY CHECK — Page « Éco-quiz » (v1.4)
+   CRUELTY CHECK — Page « Éco-quiz » (v1.7)
    Construite À LA MAIN dans l'éditeur (Groupe, Titre, Paragraphe,
    Image, Boutons). La carte question, le score et la correction
    sont remplis par assets/js/quiz.js.
@@ -105,18 +105,18 @@
 /* Bouton remonté sur le bas en fondu de la photo (mobile).
    !important : marge 0 des blocs du hero, plus haut */
 .eco-quiz-hero > .wp-block-buttons {
-  margin-top: -1.5rem !important;
+  margin-top: -3.5rem !important; /* plus négatif = bouton plus haut */
 }
 
 /* Bouton « Commencer le quiz » : vert, coins 12 (Figma mobile) */
 .eco-quiz-hero .wp-block-button__link {
-  min-height: 1.8125rem;
-  padding: 0.25rem 0.875rem;
+  min-height: 2.75rem; /* 44 px : zone tactile confortable */
+  padding: 0.5rem 1.25rem;
   border: 0 !important; /* !important : bordure prune des boutons (theme.json) */
   border-radius: var(--wp--custom--rayon);
   background: var(--wp--preset--color--texte);
   color: var(--wp--preset--color--fond);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 700;
   transition: background var(--wp--custom--duree) ease-out;
 }
@@ -439,8 +439,8 @@
 }
 
 .eco-quiz-suivante {
-  min-height: 1.8125rem;
-  padding: 0.25rem 0.875rem;
+  min-height: 2.75rem; /* 44 px */
+  padding: 0.5rem 1.25rem;
   border: 0;
   border-radius: var(--wp--custom--rayon);
   background: var(--wp--preset--color--texte);
@@ -530,8 +530,8 @@
 }
 
 .eco-quiz-resultat .wp-block-button__link {
-  min-height: 1.8125rem;
-  padding: 0.25rem 0.875rem;
+  min-height: 2.75rem; /* 44 px */
+  padding: 0.5rem 1.25rem;
   border: 1px solid var(--wp--preset--color--principale);
   border-radius: var(--wp--custom--pilule);
   background: var(--wp--preset--color--principale);
@@ -680,11 +680,12 @@
 @media (min-width: 782px) {
   /* Hero : grande photo, texte à gauche */
   .eco-quiz-hero {
-    justify-content: center;
+    justify-content: flex-start; /* texte en haut, pas centré */
     gap: 2rem;
     /* Photo entière en largeur, seul le bas est rogné (≈ 770 px sur 1440) */
     min-height: 53.5vw;
-    padding: 3rem 8.2vw !important; /* texte à 118 px du bord */
+    /* Haut : 144 px au-dessus du titre (plus grand = plus bas). Côtés : 118 px */
+    padding: 9rem 8.2vw 3rem !important;
     background: var(--wp--preset--color--fond) url("../images/quiz/hero.webp") center top / cover no-repeat;
   }
 
