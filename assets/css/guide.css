@@ -1,5 +1,5 @@
 /* =========================================================
-   CRUELTY CHECK — Page « Guide des mentions » (v3.4)
+   CRUELTY CHECK — Page « Guide des mentions » (v3.5)
    La page est construite À LA MAIN dans l'éditeur (blocs Groupe,
    Colonnes, Titre, Paragraphe, Image, Liste, Boutons, Détails).
    Ce fichier ne fait que la mise en forme, grâce aux classes
@@ -250,6 +250,27 @@
 .eco-guide-labels > *,
 .eco-guide-echelle > * {
   margin: 0 !important;
+}
+
+/* Toutes les cartes d'une rangée ont la même hauteur.
+   !important : un Groupe « Rangée » centre ses éléments (align-items: center) */
+.eco-guide-cartes,
+.eco-guide-labels {
+  align-items: stretch !important;
+}
+
+/* Si le titre « Comment on note l'emballage » et l'échelle sont dans
+   une même Rangée : on les remet l'un sous l'autre, échelle pleine largeur.
+   !important : mise en page « Rangée » de WordPress */
+.eco-guide-section .wp-block-group:has(> .eco-guide-echelle) {
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  gap: var(--wp--preset--spacing--l) !important;
+}
+
+.eco-guide-echelle {
+  width: 100%;
 }
 
 /* Carte crème avec ombre légère */
