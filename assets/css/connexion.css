@@ -1,0 +1,571 @@
+/* =========================================================
+   CRUELTY CHECK — Page « Connexion » (v1.3)
+   Colonne texte construite À LA MAIN dans l'éditeur (Groupe, Titre,
+   Paragraphe, Rangées). La carte du formulaire vient du bloc
+   Shortcode [eco_compte] (inc/compte.php), onglets : connexion.js.
+   Mobile first ; desktop à partir de 782 px, 2 colonnes à partir de 1100 px.
+   Figma : Desk « Se connecter » 1440 × 1428, Mobile 440 × 1303.
+   ========================================================= */
+
+/* ---------- Bouton « Se connecter » du header : état page active (prune) ---------- */
+.eco-header .eco-header__actions .wp-element-button {
+  border-color: var(--wp--preset--color--principale);
+  background: var(--wp--preset--color--principale);
+  color: var(--wp--preset--color--blanc);
+}
+
+/* =========================================================
+   1. Section (mobile : fond crème, 1 colonne de 392 px)
+   ========================================================= */
+.eco-page-connexion {
+  background: var(--wp--preset--color--fond);
+}
+
+/* Pas de bande crème entre le header et la page (espace automatique de WordPress) */
+.wp-site-blocks > .eco-page-connexion {
+  margin-block-start: 0;
+}
+
+.eco-connexion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--l); /* 24 px */
+  padding: 2rem var(--wp--preset--spacing--l) 3rem !important; /* 32 / 24 / 48 / 24 */
+}
+
+/* Les blocs prennent toute la largeur (annule les 645 px « constrained » de WP)
+   et perdent les marges automatiques de WordPress */
+.eco-connexion > *,
+.eco-connexion__texte > * {
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+/* ---------- Titre et paragraphe ---------- */
+.eco-connexion__texte {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; /* 16 px */
+}
+
+.eco-connexion h1 {
+  margin: 0;
+  color: var(--wp--preset--color--texte);
+  font-size: 1.5rem; /* 24 px (style Figma « titre mobile ») : 20 px était trop petit */
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Mobile : « l'éco-quiz » reste vert (Figma) ; prune à partir de 782 px.
+   !important : la couleur du surlignage WordPress (.has-principale-color) est en !important */
+.eco-connexion h1 mark {
+  background: none;
+  color: var(--wp--preset--color--texte) !important;
+}
+
+.eco-connexion__texte > p {
+  font-size: 1rem; /* 16 px */
+  font-weight: 300;
+  line-height: 1.5; /* 24 px */
+}
+
+/* ---------- 3 avantages : desktop seulement ---------- */
+.eco-avantages {
+  display: none;
+}
+
+/* =========================================================
+   2. Carte du formulaire (mobile : 392 de large, padding 24, rayon 24)
+   ========================================================= */
+.eco-compte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--l); /* 24 px */
+  padding: var(--wp--preset--spacing--l); /* 24 px */
+  border-radius: var(--wp--custom--rayon-l); /* 24 px */
+  background: var(--wp--preset--color--surface);
+  color: var(--wp--preset--color--texte);
+}
+
+.eco-compte p {
+  margin: 0;
+}
+
+/* Lapin qui dépasse de la carte (mobile : petit, 80 px) */
+.eco-connexion > .eco-compte {
+  margin-top: 2.5rem !important; /* place pour le lapin ; .eco-connexion > * met la marge à 0 en !important */
+}
+
+.eco-compte__lapin {
+  position: absolute;
+  top: -4.0625rem; /* les pattes posées sur le bord de la carte */
+  right: 1.5rem;
+  z-index: 1;
+  width: 5rem; /* 80 px */
+  height: auto;
+}
+
+/* ---------- Onglets (mobile : 13 px, trait gris 285 px + indicateur prune 2 px) ---------- */
+.eco-compte__onglets {
+  display: flex;
+  gap: 2.5rem; /* 40 px */
+  max-width: 17.8125rem; /* 285 px */
+  border-bottom: 1px solid rgb(27 52 39 / 0.3);
+}
+
+.eco-compte__onglet {
+  margin-bottom: -1px; /* l'indicateur recouvre le trait gris */
+  padding-bottom: 0.5rem; /* 8 px */
+  border-bottom: 2px solid transparent;
+  color: var(--wp--preset--color--texte);
+  font-size: 0.8125rem; /* 13 px */
+  font-weight: 300;
+  line-height: 1.5625rem; /* 25 px */
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--wp--custom--duree) ease-out,
+              border-color var(--wp--custom--duree) ease-out;
+}
+
+/* Onglet actif : sans JS (aria-current) ou avec JS (aria-selected) */
+.eco-compte__onglet:is([aria-current="true"], [aria-selected="true"]) {
+  border-bottom-color: var(--wp--preset--color--principale);
+}
+
+.eco-compte__onglet:hover {
+  color: var(--wp--preset--color--principale);
+}
+
+/* ---------- Formulaire ---------- */
+.eco-compte__formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--l); /* 24 px */
+}
+
+.eco-compte__champs {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; /* 16 px entre les champs */
+}
+
+.eco-compte__champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* 8 px entre le label et la zone */
+}
+
+.eco-compte__champ label {
+  font-size: 0.8125rem; /* 13 px */
+  font-weight: 300;
+  line-height: 1.5625rem;
+}
+
+.eco-compte__champ input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 3rem; /* 48 px */
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 0.625rem; /* 10 px */
+  background: var(--wp--preset--color--fond);
+  color: var(--wp--preset--color--texte);
+  font-family: inherit;
+  font-size: 1rem; /* 16 px : évite le zoom automatique sur iPhone */
+}
+
+/* Champ en erreur : contour prune */
+.eco-compte__champ input[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 2px var(--wp--preset--color--principale);
+}
+
+.eco-compte__aide {
+  margin-top: -0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 300;
+  opacity: 0.8;
+}
+
+.eco-compte__oubli {
+  align-self: flex-start;
+  color: var(--wp--preset--color--texte);
+  font-size: 0.8125rem;
+  font-weight: 300;
+  text-underline-offset: 0.2em;
+}
+
+/* Message d'erreur en haut du formulaire */
+.eco-compte__message {
+  margin-bottom: var(--wp--preset--spacing--l) !important; /* .eco-compte p met la marge à 0 */
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--wp--preset--color--principale);
+  border-radius: 0.625rem;
+  background: var(--wp--preset--color--blanc);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+/* ---------- Cases à cocher (mobile : 15 × 15, coins carrés, bordure verte) ---------- */
+.eco-compte__cases {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* 8 px */
+}
+
+.eco-compte__case {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* 8 px */
+  font-size: 0.8125rem; /* 13 px */
+  font-weight: 300;
+  line-height: 1.5625rem;
+}
+
+.eco-compte__case input {
+  flex: none;
+  width: 0.9375rem; /* 15 px */
+  height: 0.9375rem;
+  margin: 0;
+  border: 1px solid var(--wp--preset--color--texte);
+  border-radius: 0;
+  background: var(--wp--preset--color--fond) center / 75% no-repeat;
+  cursor: pointer;
+  appearance: none;
+}
+
+/* Case cochée : fond prune + coche blanche (dessin SVG) */
+.eco-compte__case input:checked {
+  border-color: var(--wp--preset--color--principale);
+  background-color: var(--wp--preset--color--principale);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.eco-compte__case input[aria-invalid="true"] {
+  border: 2px solid var(--wp--preset--color--principale);
+}
+
+.eco-compte__case a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Bouton principal (mobile : 344 × 48, rayon 20) ---------- */
+.eco-compte__bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 3rem; /* 48 px */
+  padding: 0 1.75rem;
+  border: 2px solid var(--wp--preset--color--texte);
+  border-radius: 1.25rem; /* 20 px */
+  background: var(--wp--preset--color--texte);
+  color: var(--wp--preset--color--fond);
+  font-family: inherit;
+  font-size: 0.875rem; /* 14 px */
+  font-weight: 300;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--wp--custom--duree) ease-out,
+              border-color var(--wp--custom--duree) ease-out,
+              color var(--wp--custom--duree) ease-out;
+}
+
+.eco-compte__bouton:hover {
+  border-color: var(--wp--preset--color--principale);
+  background: var(--wp--preset--color--principale);
+}
+
+/* ---------- Focus clavier : contour prune visible ---------- */
+.eco-compte :is(a, input, button):focus-visible {
+  outline: 2px solid var(--wp--preset--color--principale);
+  outline-offset: 2px;
+}
+
+/* ---------- Carte de confirmation (compte créé / connecté) ---------- */
+.eco-compte--confirmation {
+  align-items: center;
+  text-align: center;
+}
+
+.eco-compte__valide {
+  display: grid;
+  place-items: center;
+  width: 4.5rem; /* 72 px */
+  height: 4.5rem;
+  border-radius: var(--wp--custom--pilule);
+  background: var(--wp--preset--color--texte);
+  color: var(--wp--preset--color--blanc);
+}
+
+.eco-compte__titre {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.eco-compte__texte {
+  font-size: 0.875rem;
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.eco-compte__liens {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--wp--preset--spacing--m);
+  width: 100%;
+}
+
+.eco-compte__deconnexion {
+  color: var(--wp--preset--color--texte);
+  font-size: 0.875rem;
+  text-underline-offset: 0.2em;
+}
+
+/* =========================================================
+   3. Desktop (782 px et plus)
+   ========================================================= */
+@media (min-width: 782px) {
+  .eco-page-connexion {
+    background: var(--wp--preset--color--blanc);
+  }
+
+  .eco-connexion {
+    align-items: center;
+    gap: 3rem;
+    padding: 8rem var(--wp--custom--marge-laterale) 10rem !important; /* plus d'air que Figma (96) : demandé */
+  }
+
+  .eco-connexion__texte {
+    gap: 1.9375rem; /* 31 px */
+    width: 100%;
+    max-width: 39.75rem; /* 636 px */
+  }
+
+  .eco-connexion h1 {
+    font-size: clamp(2.5rem, 4vw, 3.625rem); /* 58 px */
+    line-height: 0.95; /* 55 px */
+  }
+
+  .eco-connexion h1 mark {
+    color: var(--wp--preset--color--principale) !important; /* voir la règle mobile */
+  }
+
+  .eco-connexion__texte > p {
+    max-width: 34.75rem; /* 556 px */
+    font-size: 1.125rem; /* 18 px */
+    line-height: 1.5625; /* 25 px */
+  }
+
+  /* ---------- 3 avantages (icône ronde + titre + texte) ---------- */
+  .eco-avantages {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; /* 16 px */
+  }
+
+  .eco-avantages > * {
+    margin: 0 !important;
+  }
+
+  .eco-avantage {
+    flex-wrap: nowrap !important;
+    align-items: flex-start !important; /* une Rangée WP centre ses blocs */
+    gap: 0.75rem !important; /* 12 px */
+  }
+
+  .eco-avantage > * {
+    margin: 0 !important;
+  }
+
+  .eco-avantage img {
+    width: 2.4375rem; /* 39 px */
+    height: auto;
+  }
+
+  .eco-avantage .wp-block-group > * {
+    margin: 0 !important; /* WordPress centre les blocs (marges auto) : texte collé à gauche */
+  }
+
+  .eco-avantage .wp-block-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem; /* 2 px */
+    padding-left: 1rem; /* 16 px */
+  }
+
+  .eco-avantage p {
+    margin: 0;
+    font-size: 0.875rem; /* 14 px */
+    font-weight: 300;
+    line-height: 1.5625rem; /* 25 px */
+  }
+
+  .eco-avantage p:first-child {
+    font-size: 1.125rem; /* 18 px */
+    font-weight: 700;
+  }
+
+  /* Apparition une par une (Figma : départ 0,4 s, puis toutes les 0,1 s).
+     Le groupe reste visible, ce sont ses 3 rangées qui apparaissent. */
+  .js .eco-avantages.reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js .eco-avantages.reveal > * {
+    opacity: 0;
+    transform: translateY(1rem);
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+  }
+
+  .js .eco-avantages.reveal.is-visible > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js .eco-avantages.reveal.is-visible > :nth-child(2) {
+    transition-delay: 0.6s;
+  }
+
+  .js .eco-avantages.reveal.is-visible > :nth-child(3) {
+    transition-delay: 0.8s;
+  }
+
+  .js .eco-avantages.reveal.is-visible > :nth-child(1) {
+    transition-delay: 0.4s;
+  }
+
+  /* ---------- Carte (desktop : 526 de large, padding 48) ---------- */
+  .eco-compte {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 32.875rem; /* 526 px */
+    padding: 3rem; /* 48 px */
+  }
+
+  /* Carte sous le texte (782 à 1099 px) : place pour le lapin qui dépasse */
+  .eco-connexion > .eco-compte {
+    margin-top: 5rem !important; /* .eco-connexion > * met la marge à 0 en !important */
+  }
+
+  .eco-compte__lapin {
+    top: -6.8125rem; /* 109 px au-dessus de la carte */
+    right: 2.25rem; /* 36 px */
+    width: 8.25rem; /* 132 px */
+  }
+
+  /* Onglets desktop : 18 px, gap 48, trait vert 1 px sur toute la largeur */
+  .eco-compte__onglets {
+    gap: 3rem; /* 48 px */
+    max-width: none;
+    border-bottom-color: var(--wp--preset--color--texte);
+  }
+
+  .eco-compte__onglet {
+    padding-bottom: 0;
+    border-bottom-width: 1px;
+    color: rgb(27 52 39 / 0.6); /* inactif : vert à 60 % */
+    font-size: 1.125rem; /* 18 px */
+  }
+
+  .eco-compte__onglet:is([aria-current="true"], [aria-selected="true"]) {
+    color: var(--wp--preset--color--principale);
+  }
+
+  /* Champs desktop : 430 × 38, fond blanc, label 18 px */
+  .eco-compte__champs {
+    gap: var(--wp--preset--spacing--l); /* 24 px */
+  }
+
+  .eco-compte__champ {
+    gap: 0.75rem; /* 12 px */
+  }
+
+  .eco-compte__champ label {
+    font-size: 1.125rem; /* 18 px */
+  }
+
+  .eco-compte__champ input {
+    height: 2.375rem; /* 38 px */
+    background: var(--wp--preset--color--blanc);
+  }
+
+  .eco-compte__aide,
+  .eco-compte__oubli {
+    font-size: 0.9375rem;
+  }
+
+  /* Cases desktop : 20 × 20, rayon 3, bordure prune, fond blanc */
+  .eco-compte__cases {
+    gap: 0.75rem; /* 12 px */
+  }
+
+  .eco-compte__case {
+    gap: 0.75rem;
+    font-size: 1.125rem; /* 18 px */
+  }
+
+  .eco-compte__case input {
+    width: 1.25rem; /* 20 px */
+    height: 1.25rem;
+    border-color: var(--wp--preset--color--principale);
+    border-radius: 3px;
+    background-color: var(--wp--preset--color--blanc);
+  }
+
+  /* Bouton desktop : 430 × 52, pilule ; survol transparent + bordure verte */
+  .eco-compte__bouton {
+    min-height: 3.25rem; /* 52 px */
+    border-radius: var(--wp--custom--pilule);
+    font-size: 1.125rem; /* 18 px */
+  }
+
+  .eco-compte__bouton:hover {
+    border-color: var(--wp--preset--color--texte);
+    background: transparent;
+    color: var(--wp--preset--color--texte);
+  }
+
+  .eco-compte__titre {
+    font-size: 1.375rem;
+  }
+
+  .eco-compte__texte {
+    font-size: 1.125rem;
+  }
+}
+
+/* =========================================================
+   4. Grand écran (1100 px et plus) : 2 colonnes, texte 636 + carte 526, gap 74
+   ========================================================= */
+@media (min-width: 1100px) {
+  .eco-connexion {
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 4.625rem; /* 74 px */
+    min-height: calc(100vh - var(--wp--custom--hauteur-header)); /* la section remplit l'écran */
+  }
+
+  .eco-connexion__texte {
+    flex: 0 1 39.75rem;
+  }
+
+  .eco-connexion > .eco-compte {
+    flex: 0 0 32.875rem;
+    margin-top: 0 !important; /* côte à côte : la carte s'aligne en haut du texte */
+  }
+}
+
+/* ---------- Moins d'animations si demandé ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .js .eco-avantages.reveal > * {
+    opacity: 1;
+    transform: none;
+  }
+}

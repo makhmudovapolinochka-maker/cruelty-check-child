@@ -3,6 +3,9 @@
 // Produits, fiche et recherche (type de contenu « Produit »)
 require_once get_stylesheet_directory() . '/inc/produits.php';
 
+// Compte : inscription et connexion sans plugin (bloc Shortcode [eco_compte])
+require_once get_stylesheet_directory() . '/inc/compte.php';
+
 // Polices : 2 familles (Source Serif 4 + Pinyon Script) hébergées dans
 // assets/fonts et déclarées dans theme.json (RGPD : rien chez Google)
 
@@ -83,6 +86,24 @@ add_action( 'wp_enqueue_scripts', function () {
         );
     }
 
+    // Page Connexion : styles de la page et onglets du formulaire
+    if ( is_page( 'connexion' ) ) {
+        wp_enqueue_style(
+            'cruelty-check-connexion',
+            $dossier . '/assets/css/connexion.css',
+            array( 'cruelty-check-child-style' ),
+            $version( 'assets/css/connexion.css' )
+        );
+
+        wp_enqueue_script(
+            'cruelty-check-connexion',
+            $dossier . '/assets/js/connexion.js',
+            array(),
+            $version( 'assets/js/connexion.js' ),
+            array( 'strategy' => 'defer', 'in_footer' => true )
+        );
+    }
+
     // Pages Recherche, fiche produit et résultats : styles + suggestions
     if ( is_page( 'recherche' ) || is_singular( 'produit' ) || is_search() ) {
         wp_enqueue_style(
@@ -128,12 +149,13 @@ add_action( 'wp_enqueue_scripts', function () {
     );
 } );
 
-// Dans l'éditeur Gutenberg : le composant carte, l'accueil, le guide et le quiz
+// Dans l'éditeur Gutenberg : le composant carte, l'accueil, le guide, le quiz et la connexion
 add_action( 'after_setup_theme', function () {
     add_editor_style( array(
         'assets/css/components/card.css',
         'assets/css/accueil.css',
         'assets/css/guide.css',
         'assets/css/quiz.css',
+        'assets/css/connexion.css',
     ) );
 } );

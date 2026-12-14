@@ -27,3 +27,26 @@ if (elementsReveal.length > 0) {
     elementsReveal.forEach((element) => element.classList.add("is-visible"));
   }
 }
+
+// 3. Menu : souligner la page en cours
+//    Les liens du menu sont « /?pagename=… » : WordPress met
+//    aria-current="page" sur TOUS les liens (même chemin « / »).
+//    On compare le « pagename » de l'adresse avec celui de chaque lien.
+//    Fiche produit et résultats de recherche → « Recherche ».
+const corps = document.body.classList;
+const pageEnCours =
+  new URLSearchParams(window.location.search).get("pagename") ||
+  (corps.contains("single-produit") || corps.contains("search") ? "recherche" : "");
+
+document.querySelectorAll(".eco-nav a.wp-block-navigation-item__content").forEach((lien) => {
+  const cible = new URL(lien.href, window.location.href).searchParams.get("pagename");
+  const actif = cible !== null && cible === pageEnCours;
+
+  lien.classList.toggle("est-actif", actif);
+
+  if (actif) {
+    lien.setAttribute("aria-current", "page");
+  } else {
+    lien.removeAttribute("aria-current");
+  }
+});
