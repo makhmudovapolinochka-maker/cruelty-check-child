@@ -1,5 +1,5 @@
 /* =========================================================
-   CRUELTY CHECK — Page « Guide des mentions » (v3.6)
+   CRUELTY CHECK — Page « Guide des mentions » (v3.7)
    La page est construite À LA MAIN dans l'éditeur (blocs Groupe,
    Colonnes, Titre, Paragraphe, Image, Liste, Boutons, Détails).
    Ce fichier ne fait que la mise en forme, grâce aux classes
@@ -416,7 +416,7 @@
   position: relative;
   display: grid !important;
   grid-template-columns: repeat(3, 1fr);
-  align-items: start !important; /* !important : mise en page WordPress ; carrés alignés en haut, même si le libellé fait 2 lignes */
+  align-items: stretch !important; /* !important : mise en page WordPress ; mobile : 3 cartes de même hauteur */
   gap: var(--wp--preset--spacing--s) !important;
 }
 
@@ -715,6 +715,7 @@
      !important : mise en page WordPress du bloc Groupe */
   .eco-guide-echelle {
     display: flex !important;
+    align-items: flex-start !important; /* carrés alignés en haut, même si le libellé fait 2 lignes */
     justify-content: space-between;
     gap: var(--wp--preset--spacing--l) !important;
   }
