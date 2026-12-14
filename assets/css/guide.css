@@ -1,5 +1,5 @@
 /* =========================================================
-   CRUELTY CHECK — Page « Guide des mentions » (v3.5)
+   CRUELTY CHECK — Page « Guide des mentions » (v3.6)
    La page est construite À LA MAIN dans l'éditeur (blocs Groupe,
    Colonnes, Titre, Paragraphe, Image, Liste, Boutons, Détails).
    Ce fichier ne fait que la mise en forme, grâce aux classes
@@ -280,6 +280,13 @@
   border-radius: var(--wp--custom--rayon-m);
   background: var(--wp--preset--color--fond);
   box-shadow: 0 0.125rem 0.5rem rgb(0 0 0 / 0.06); /* ombre Figma mobile */
+}
+
+/* La carte remplit toute la hauteur de sa case, même si elle est
+   enveloppée dans un Groupe en plus */
+.eco-guide-cartes .eco-guide-carte,
+.eco-guide-labels .eco-guide-label {
+  height: 100%;
 }
 
 .eco-guide-carte > *,
