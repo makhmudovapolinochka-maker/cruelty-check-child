@@ -1,5 +1,5 @@
 /* =========================================================
-   CRUELTY CHECK — Page « Éco-quiz » (v1.10)
+   CRUELTY CHECK — Page « Éco-quiz » (v1.11)
    Construite À LA MAIN dans l'éditeur (Groupe, Titre, Paragraphe,
    Image, Boutons). La carte question, le score et la correction
    sont remplis par assets/js/quiz.js.
@@ -79,6 +79,15 @@
 
 .eco-quiz-infos > * {
   margin: 0 !important;
+}
+
+/* Icône collée à « 10 questions », plus d'espace avant « 3 niveaux » */
+.eco-quiz-infos {
+  column-gap: 0.5rem !important;
+}
+
+.eco-quiz-infos > p + p {
+  margin-left: var(--wp--preset--spacing--l) !important;
 }
 
 .eco-quiz-infos img {
@@ -716,7 +725,11 @@
   }
 
   .eco-quiz-infos {
-    gap: 2rem !important;
+    gap: 0.75rem !important;
+  }
+
+  .eco-quiz-infos > p + p {
+    margin-left: 2rem !important;
   }
 
   .eco-quiz-infos p {
