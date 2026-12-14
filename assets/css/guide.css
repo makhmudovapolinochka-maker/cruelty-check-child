@@ -1,5 +1,5 @@
 /* =========================================================
-   CRUELTY CHECK — Page « Guide des mentions » (v3.3)
+   CRUELTY CHECK — Page « Guide des mentions » (v3.4)
    La page est construite À LA MAIN dans l'éditeur (blocs Groupe,
    Colonnes, Titre, Paragraphe, Image, Liste, Boutons, Détails).
    Ce fichier ne fait que la mise en forme, grâce aux classes
@@ -320,6 +320,19 @@
 
 .eco-guide-label .wp-block-group > * {
   margin: 0 !important;
+}
+
+/* Section 02 : en-tête de carte label = logo à gauche du nom (Figma),
+   texte en dessous. Classe sur la Rangée qui contient logo + nom */
+.eco-guide-label .eco-guide-label__tete {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.eco-guide-label .eco-guide-label__tete img {
+  width: auto;
+  height: 3.25rem; /* 52 px */
 }
 
 /* Badge « Audité » / « Sur déclaration » : pilule verte avec coche */
