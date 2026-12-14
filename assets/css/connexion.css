@@ -1,5 +1,5 @@
 /* =========================================================
-   CRUELTY CHECK — Page « Connexion » (v1.2)
+   CRUELTY CHECK — Page « Connexion » (v1.3)
    Colonne texte construite À LA MAIN dans l'éditeur (Groupe, Titre,
    Paragraphe, Rangées). La carte du formulaire vient du bloc
    Shortcode [eco_compte] (inc/compte.php), onglets : connexion.js.
@@ -51,7 +51,7 @@
 .eco-connexion h1 {
   margin: 0;
   color: var(--wp--preset--color--texte);
-  font-size: 1.25rem; /* 20 px */
+  font-size: 1.5rem; /* 24 px (style Figma « titre mobile ») : 20 px était trop petit */
   font-weight: 700;
   line-height: 1.3;
 }
@@ -92,9 +92,18 @@
   margin: 0;
 }
 
-/* Lapin qui dépasse : desktop seulement */
+/* Lapin qui dépasse de la carte (mobile : petit, 80 px) */
+.eco-connexion > .eco-compte {
+  margin-top: 2.5rem !important; /* place pour le lapin ; .eco-connexion > * met la marge à 0 en !important */
+}
+
 .eco-compte__lapin {
-  display: none;
+  position: absolute;
+  top: -4.0625rem; /* les pattes posées sur le bord de la carte */
+  right: 1.5rem;
+  z-index: 1;
+  width: 5rem; /* 80 px */
+  height: auto;
 }
 
 /* ---------- Onglets (mobile : 13 px, trait gris 285 px + indicateur prune 2 px) ---------- */
@@ -445,12 +454,9 @@
   }
 
   .eco-compte__lapin {
-    position: absolute;
     top: -6.8125rem; /* 109 px au-dessus de la carte */
     right: 2.25rem; /* 36 px */
-    display: block;
     width: 8.25rem; /* 132 px */
-    height: auto;
   }
 
   /* Onglets desktop : 18 px, gap 48, trait vert 1 px sur toute la largeur */
