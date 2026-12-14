@@ -1,5 +1,5 @@
 /* =========================================================
-   CRUELTY CHECK — Page « Éco-quiz » (v1.3)
+   CRUELTY CHECK — Page « Éco-quiz » (v1.4)
    Construite À LA MAIN dans l'éditeur (Groupe, Titre, Paragraphe,
    Image, Boutons). La carte question, le score et la correction
    sont remplis par assets/js/quiz.js.
@@ -52,7 +52,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--wp--preset--spacing--l);
-  padding: 2rem var(--wp--preset--spacing--l) 2rem !important;
+  padding: 3.25rem var(--wp--preset--spacing--l) 2rem !important; /* texte un peu plus bas */
   background: var(--wp--preset--color--surface) url("../images/quiz/hero-mobile-fond.webp") center / cover no-repeat;
 }
 
@@ -100,6 +100,12 @@
   display: block;
   width: 100%;
   height: auto; /* 440 × 230 */
+}
+
+/* Bouton remonté sur le bas en fondu de la photo (mobile).
+   !important : marge 0 des blocs du hero, plus haut */
+.eco-quiz-hero > .wp-block-buttons {
+  margin-top: -1.5rem !important;
 }
 
 /* Bouton « Commencer le quiz » : vert, coins 12 (Figma mobile) */
@@ -676,10 +682,10 @@
   .eco-quiz-hero {
     justify-content: center;
     gap: 2rem;
-    /* Moins haute que la photo : le bas de l'image est rogné */
-    min-height: clamp(30rem, 40vw, 36rem); /* 576 px sur 1440 */
+    /* Photo entière en largeur, seul le bas est rogné (≈ 770 px sur 1440) */
+    min-height: 53.5vw;
     padding: 3rem 8.2vw !important; /* texte à 118 px du bord */
-    background: var(--wp--preset--color--fond) url("../images/quiz/hero.webp") center 20% / cover no-repeat;
+    background: var(--wp--preset--color--fond) url("../images/quiz/hero.webp") center top / cover no-repeat;
   }
 
   .eco-quiz-hero > * {
@@ -712,6 +718,10 @@
 
   .eco-quiz-hero__photo {
     display: none;
+  }
+
+  .eco-quiz-hero > .wp-block-buttons {
+    margin-top: 0 !important;
   }
 
   /* Bouton vert en pilule, sans bordure */
