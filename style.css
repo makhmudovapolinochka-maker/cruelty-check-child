@@ -91,6 +91,14 @@ body {
   text-decoration: none;
 }
 
+/* Safari : pas de soulignement natif sur le menu ni sur ses parents.
+   !important : le style des liens de WordPress (theme.json) souligne les <a> */
+.eco-header .eco-nav,
+.eco-header .eco-nav :is(ul, li, a, span) {
+  text-decoration: none !important;
+}
+
+/* Trait caché par défaut (opacité 0 ET largeur 0 : sûr aussi dans Safari) */
 .eco-header .eco-nav .wp-block-navigation-item__content::after {
   content: "";
   position: absolute;
@@ -100,11 +108,22 @@ body {
   height: 2px;
   background: currentColor;
   opacity: 0;
-  transition: opacity var(--wp--custom--duree) ease-out;
+  transform: scaleX(0);
+  transition: opacity var(--wp--custom--duree) ease-out,
+              transform var(--wp--custom--duree) ease-out;
 }
 
-.eco-header .eco-nav .wp-block-navigation-item__content:is(:hover, :focus-visible, [aria-current="page"])::after {
+/* Trait visible : survol, focus clavier, page en cours (3 règles séparées :
+   un ancien Safari ignore toute la règle s'il ne connaît pas :focus-visible) */
+.eco-header .eco-nav .wp-block-navigation-item__content:hover::after,
+.eco-header .eco-nav .wp-block-navigation-item__content[aria-current="page"]::after {
   opacity: 1;
+  transform: none;
+}
+
+.eco-header .eco-nav .wp-block-navigation-item__content:focus-visible::after {
+  opacity: 1;
+  transform: none;
 }
 
 /* « Se connecter » dans le menu : seulement dans le menu burger */
