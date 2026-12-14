@@ -103,7 +103,10 @@ body {
   transition: opacity var(--wp--custom--duree) ease-out;
 }
 
-.eco-header .eco-nav .wp-block-navigation-item__content:is(:hover, :focus-visible, [aria-current="page"])::after {
+/* Trait au survol et au focus clavier seulement (Figma « Lien nav »).
+   Pas sur [aria-current] : avec les liens « /?pagename=… », WordPress
+   marque TOUS les liens comme page en cours (même chemin « / »). */
+.eco-header .eco-nav .wp-block-navigation-item__content:is(:hover, :focus-visible)::after {
   opacity: 1;
 }
 
