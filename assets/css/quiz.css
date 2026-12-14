@@ -1,0 +1,1002 @@
+/* =========================================================
+   CRUELTY CHECK — Page « Éco-quiz » (v1.10)
+   Construite À LA MAIN dans l'éditeur (Groupe, Titre, Paragraphe,
+   Image, Boutons). La carte question, le score et la correction
+   sont remplis par assets/js/quiz.js.
+   Mobile first : base = mobile (Figma 440), puis ≥ 782 px (Figma 1440).
+   ========================================================= */
+
+/* Page blanche, sans marges « constrained » de WordPress.
+   !important : marges et largeur écrites par WordPress */
+.eco-page-quiz.eco-page-quiz {
+  margin-top: 0 !important;
+  background: var(--wp--preset--color--blanc);
+}
+
+.eco-page-quiz .entry-content > * {
+  max-width: none;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Les blocs des sections prennent toute la largeur disponible */
+:is(.eco-quiz-hero, .eco-quiz-niveaux, .eco-quiz-section, .eco-quiz-resultat) > * {
+  max-width: none !important;
+}
+
+/* Titres : police du site en gras (remplace Lust Didone) */
+:is(.eco-quiz-hero, .eco-quiz-niveaux, .eco-quiz-section, .eco-quiz-resultat) :is(h1, h2, h3, legend) {
+  margin: 0;
+  color: var(--wp--preset--color--texte);
+  font-family: var(--wp--preset--font-family--texte);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.eco-page-quiz [id] {
+  scroll-margin-top: var(--wp--preset--spacing--l);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+
+/* =========================================================
+   1. Hero
+   ========================================================= */
+/* Mobile : fond rose flou, texte, photo en fondu, bouton */
+.eco-quiz-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--l);
+  padding: 3.25rem var(--wp--preset--spacing--l) 2rem !important; /* texte un peu plus bas */
+  background: var(--wp--preset--color--surface) url("../images/quiz/hero-mobile-fond.webp") center / cover no-repeat;
+}
+
+/* !important : marges « flow » de WordPress */
+.eco-quiz-hero > * {
+  margin: 0 !important;
+}
+
+.eco-quiz-hero h1 {
+  font-size: 1.5rem; /* 24 px */
+  text-align: left;
+}
+
+.eco-quiz-hero > p {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Rangée « 10 questions · 3 niveaux » */
+.eco-quiz-infos {
+  align-items: center;
+  gap: var(--wp--preset--spacing--l) !important;
+}
+
+.eco-quiz-infos > * {
+  margin: 0 !important;
+}
+
+.eco-quiz-infos img {
+  width: 2.1875rem; /* 35 px */
+  height: auto;
+}
+
+.eco-quiz-infos p {
+  font-size: 0.8125rem; /* 13 px */
+}
+
+/* Photo en fondu (mobile seulement) : le fondu est déjà dans l'image */
+.eco-quiz-hero__photo {
+  margin-right: calc(-1 * var(--wp--preset--spacing--l)) !important;
+  margin-left: calc(-1 * var(--wp--preset--spacing--l)) !important;
+}
+
+.eco-quiz-hero__photo img {
+  display: block;
+  width: 100%;
+  height: auto; /* 440 × 230 */
+}
+
+/* Bouton remonté sur le bas en fondu de la photo (mobile).
+   !important : marge 0 des blocs du hero, plus haut */
+.eco-quiz-hero > .wp-block-buttons {
+  margin-top: -3.5rem !important; /* plus négatif = bouton plus haut */
+}
+
+/* Bouton « Commencer le quiz » : vert, coins 12 (Figma mobile) */
+.eco-quiz-hero .wp-block-button__link {
+  min-height: 2.75rem; /* 44 px : zone tactile confortable */
+  padding: 0.5rem 1.25rem;
+  border: 0 !important; /* !important : bordure prune des boutons (theme.json) */
+  border-radius: var(--wp--custom--rayon);
+  background: var(--wp--preset--color--texte);
+  color: var(--wp--preset--color--fond);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  transition: background var(--wp--custom--duree) ease-out;
+}
+
+.eco-quiz-hero .wp-block-button__link:is(:hover, :focus-visible) {
+  background: var(--wp--preset--color--principale);
+}
+
+
+/* =========================================================
+   2. Choisis ton niveau
+   ========================================================= */
+.eco-quiz-niveaux {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--l);
+  padding: 3rem var(--wp--preset--spacing--l) !important;
+  background: var(--wp--preset--color--fond);
+  text-align: center;
+}
+
+.eco-quiz-niveaux > * {
+  margin: 0 !important;
+}
+
+.eco-quiz-niveaux h2 {
+  font-size: 1.5rem;
+}
+
+.eco-quiz-niveaux > p {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Liste des 3 cartes. !important : mise en page du bloc Groupe */
+.eco-quiz-niveaux__liste {
+  display: flex !important;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--m) !important;
+}
+
+.eco-quiz-niveaux__liste > * {
+  margin: 0 !important;
+}
+
+/* Mobile : carte en ligne = étoiles | nom + texte | flèche.
+   Toute la carte est cliquable (le lien s'étend sur la carte). */
+.eco-quiz-niveau {
+  position: relative;
+  display: grid !important;
+  grid-template-columns: 5rem 1fr auto;
+  grid-template-areas:
+    "etoiles titre fleche"
+    "etoiles texte fleche";
+  align-items: center;
+  column-gap: var(--wp--preset--spacing--m);
+  row-gap: 0.25rem;
+  padding: 0.75rem var(--wp--preset--spacing--l) !important;
+  border: 1px solid var(--wp--preset--color--fond);
+  border-radius: var(--wp--custom--rayon);
+  background: var(--wp--preset--color--blanc);
+  text-align: left;
+}
+
+.eco-quiz-niveau > * {
+  margin: 0 !important;
+}
+
+.eco-quiz-niveau h3 {
+  grid-area: titre;
+  font-size: 0.9375rem; /* 15 px */
+}
+
+.eco-quiz-niveau figure {
+  grid-area: etoiles;
+}
+
+.eco-quiz-niveau img {
+  width: 5rem;
+  height: auto;
+}
+
+.eco-quiz-niveau > p {
+  grid-area: texte;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+}
+
+.eco-quiz-niveau .wp-block-buttons {
+  grid-area: fleche;
+}
+
+/* Le bouton « Commencer » devient une flèche ; son texte reste lu
+   par les lecteurs d'écran (font-size 0 + flèche décorative) */
+.eco-quiz-niveau .wp-block-button__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--wp--preset--color--texte);
+  font-size: 0;
+}
+
+.eco-quiz-niveau .wp-block-button__link::before {
+  content: "→" / "";
+  font-size: 1.25rem;
+}
+
+/* Zone cliquable étendue à toute la carte */
+.eco-quiz-niveau .wp-block-button__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.eco-quiz-niveau:has(.wp-block-button__link:focus-visible) {
+  outline: 3px solid var(--wp--preset--color--principale);
+  outline-offset: 3px;
+}
+
+.eco-quiz-niveau .wp-block-button__link:focus-visible {
+  outline: none;
+}
+
+
+/* =========================================================
+   3. Carte question (remplie par quiz.js)
+   ========================================================= */
+.eco-quiz-section {
+  padding: 3rem var(--wp--preset--spacing--l) !important;
+}
+
+.eco-quiz-section > * {
+  margin: 0 !important;
+}
+
+/* La carte prend toute la largeur (annule les 645 px du groupe « constrained » de WP) */
+.eco-quiz-zone > * {
+  max-width: none !important;
+}
+
+/* Texte affiché avant de choisir un niveau, et en fin de quiz */
+.eco-quiz-zone > p,
+.eco-quiz-fin {
+  text-align: center;
+}
+
+.eco-quiz-carte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--m);
+  padding: 0.75rem;
+  border: 1px solid var(--wp--preset--color--texte);
+  background: var(--wp--preset--color--blanc);
+}
+
+/* En-tête : compteur et niveau sur une ligne, barre en dessous */
+.eco-quiz-carte__entete {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "compteur niveau"
+    "barre barre";
+  align-items: center;
+  gap: var(--wp--preset--spacing--m) var(--wp--preset--spacing--m);
+}
+
+.eco-quiz-carte__entete p {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.eco-quiz-compteur {
+  grid-area: compteur;
+}
+
+.eco-quiz-niveau-actif {
+  grid-area: niveau;
+  font-weight: 700;
+}
+
+.eco-quiz-progression {
+  grid-area: barre;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.eco-quiz-barre {
+  flex: 1;
+  height: 1.1875rem; /* 19 px */
+  padding: 1px;
+  border: 1px solid var(--wp--preset--color--texte);
+  border-radius: var(--wp--custom--pilule);
+  background: var(--wp--preset--color--blanc);
+}
+
+.eco-quiz-barre__remplissage {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--wp--preset--color--principale);
+  transition: width var(--wp--custom--duree-apparition) ease-out;
+}
+
+.eco-quiz-pourcent {
+  display: none; /* Figma mobile : pas de pourcentage */
+}
+
+/* Question + réponses : groupe de boutons radio */
+.eco-quiz-corps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--m);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.eco-quiz-question {
+  padding: 0;
+  font-size: 0.9375rem;
+}
+
+.eco-quiz-question:focus {
+  outline: none; /* reçoit le focus par JS, pas au clavier */
+}
+
+.eco-quiz-reponses {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.eco-quiz-reponse {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.75rem 0.5rem;
+  border: 1px solid var(--wp--preset--color--surface);
+  cursor: pointer;
+  transition: background var(--wp--custom--duree) ease-out;
+}
+
+.eco-quiz-reponse:hover {
+  background: var(--wp--preset--color--fond);
+}
+
+/* Le vrai bouton radio est invisible mais reste utilisable au clavier */
+.eco-quiz-reponse input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.eco-quiz-reponse:has(input:focus-visible) {
+  outline: 3px solid var(--wp--preset--color--principale);
+  outline-offset: 2px;
+}
+
+/* Pastille ronde ; cochée = verte avec une coche blanche */
+.eco-quiz-pastille {
+  position: relative;
+  flex: none;
+  width: 1.0625rem; /* 17 px */
+  height: 1.0625rem;
+  margin-top: 0.25rem;
+  border: 1px solid var(--wp--preset--color--texte);
+  border-radius: 50%;
+  background: var(--wp--preset--color--blanc);
+}
+
+.eco-quiz-reponse input:checked + .eco-quiz-pastille {
+  border-color: var(--wp--preset--color--texte);
+  background: var(--wp--preset--color--texte);
+}
+
+.eco-quiz-reponse input:checked + .eco-quiz-pastille::after {
+  content: "";
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 45%;
+  height: 25%;
+  border-bottom: 2px solid var(--wp--preset--color--blanc);
+  border-left: 2px solid var(--wp--preset--color--blanc);
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.eco-quiz-reponse__texte {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Navigation : précédente à gauche, suivante à droite */
+.eco-quiz-nav {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--wp--preset--spacing--m);
+}
+
+.eco-quiz-nav button {
+  font-family: var(--wp--preset--font-family--texte);
+  cursor: pointer;
+}
+
+.eco-quiz-precedente {
+  margin-right: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--wp--preset--color--texte);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  transition: color var(--wp--custom--duree) ease-out;
+}
+
+.eco-quiz-precedente::before {
+  content: "← " / "";
+}
+
+.eco-quiz-precedente:hover {
+  color: var(--wp--preset--color--principale);
+}
+
+.eco-quiz-suivante {
+  min-height: 2.75rem; /* 44 px */
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  border-radius: var(--wp--custom--rayon);
+  background: var(--wp--preset--color--texte);
+  color: var(--wp--preset--color--fond);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  transition: background var(--wp--custom--duree) ease-out;
+}
+
+.eco-quiz-suivante:hover:not(:disabled) {
+  background: var(--wp--preset--color--principale);
+}
+
+/* Pas de réponse choisie : bouton grisé */
+.eco-quiz-suivante:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.eco-quiz-nav button:focus-visible {
+  outline: 3px solid var(--wp--preset--color--principale);
+  outline-offset: 3px;
+}
+
+
+/* =========================================================
+   4. Résultat (caché tant que le quiz n'est pas fini)
+   ========================================================= */
+/* Sans JavaScript, la section reste visible (rien n'est caché) */
+.js .eco-quiz-resultat:not(.est-visible) {
+  display: none;
+}
+
+.eco-quiz-resultat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--l);
+  padding: 3rem var(--wp--preset--spacing--l) !important;
+  background: var(--wp--preset--color--surface);
+}
+
+.eco-quiz-resultat > * {
+  width: 100%;
+  margin: 0 !important;
+}
+
+.eco-quiz-resultat .wp-block-button[hidden] {
+  display: none;
+}
+
+/* Carte score */
+.eco-quiz-score-carte {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--wp--preset--spacing--m);
+  padding: var(--wp--preset--spacing--m) !important;
+  background: var(--wp--preset--color--fond);
+  text-align: center;
+}
+
+.eco-quiz-score-carte > * {
+  margin: 0 !important;
+}
+
+.eco-quiz-titre-resultat {
+  color: var(--wp--preset--color--principale);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.eco-quiz-score {
+  color: var(--wp--preset--color--principale);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.eco-quiz-message {
+  font-weight: 700;
+}
+
+/* Boutons prune (Niveau suivant, Recommencer, Vérifier un produit) */
+.eco-quiz-resultat .wp-block-buttons {
+  justify-content: center;
+  gap: var(--wp--preset--spacing--m);
+}
+
+.eco-quiz-resultat .wp-block-button__link {
+  min-height: 2.75rem; /* 44 px */
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--wp--preset--color--principale);
+  border-radius: var(--wp--custom--pilule);
+  background: var(--wp--preset--color--principale);
+  color: var(--wp--preset--color--fond);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  transition: background var(--wp--custom--duree) ease-out,
+              color var(--wp--custom--duree) ease-out;
+}
+
+.eco-quiz-resultat .wp-block-button__link:is(:hover, :focus-visible) {
+  background: transparent;
+  color: var(--wp--preset--color--principale);
+}
+
+/* Bandeau « Envie de garder ton score ? » */
+.eco-quiz-compte {
+  flex-wrap: wrap;
+  gap: 0.25rem var(--wp--preset--spacing--m) !important;
+  padding: 0.75rem var(--wp--preset--spacing--m) !important;
+  border: 1px solid var(--wp--preset--color--principale);
+  border-radius: var(--wp--custom--rayon-m);
+}
+
+.eco-quiz-compte > * {
+  margin: 0 !important;
+}
+
+.eco-quiz-compte a {
+  color: var(--wp--preset--color--principale);
+  font-style: italic;
+  font-weight: 700;
+}
+
+/* « Ta correction » : un bloc qui s'ouvre par question */
+.eco-quiz-resultat h2 {
+  font-size: 1.25rem;
+}
+
+.eco-quiz-correction {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--m);
+}
+
+.eco-quiz-correction > * {
+  max-width: none !important; /* annule la largeur 645 px du groupe « constrained » de WP */
+  margin: 0 !important;
+}
+
+.eco-quiz-correction__item {
+  border: 1px solid var(--wp--preset--color--texte);
+  background: var(--wp--preset--color--blanc);
+}
+
+.eco-quiz-correction__resume {
+  display: flex;
+  align-items: center;
+  gap: var(--wp--preset--spacing--m);
+  padding: 0.75rem var(--wp--preset--spacing--m);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.eco-quiz-correction__resume::-webkit-details-marker {
+  display: none;
+}
+
+/* Chevron : vers la droite (fermé), vers le bas (ouvert) */
+.eco-quiz-correction__resume::after {
+  content: "";
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-left: auto;
+  border-right: 2px solid var(--wp--preset--color--texte);
+  border-bottom: 2px solid var(--wp--preset--color--texte);
+  transform: rotate(-45deg);
+  transition: transform var(--wp--custom--duree) ease-out;
+}
+
+.eco-quiz-correction__item[open] .eco-quiz-correction__resume::after {
+  transform: rotate(45deg);
+}
+
+.eco-quiz-correction__item[open] .eco-quiz-correction__resume {
+  border-bottom: 1px solid var(--wp--preset--color--texte);
+}
+
+.eco-quiz-correction__resume:focus {
+  outline: none;
+}
+
+.eco-quiz-correction__resume:focus-visible {
+  outline: 3px solid var(--wp--preset--color--principale);
+  outline-offset: -3px;
+}
+
+.eco-quiz-correction__icone {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+}
+
+.eco-quiz-correction__detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: var(--wp--preset--spacing--m);
+}
+
+.eco-quiz-correction__detail p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.eco-quiz-correction__explication {
+  font-style: italic;
+}
+
+/* Bandeau « Passe à la pratique » */
+.eco-quiz-pratique {
+  flex-wrap: wrap;
+  justify-content: space-between !important;
+  align-items: center;
+  gap: var(--wp--preset--spacing--m) !important;
+  padding: var(--wp--preset--spacing--m) !important;
+  border-radius: var(--wp--custom--rayon-m);
+  background: var(--wp--preset--color--fond);
+}
+
+.eco-quiz-pratique > * {
+  margin: 0 !important;
+}
+
+.eco-quiz-pratique > p {
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   Desktop (Figma 1440)
+   ========================================================= */
+@media (min-width: 782px) {
+  /* Hero : grande photo, texte à gauche */
+  .eco-quiz-hero {
+    justify-content: flex-start; /* texte en haut, pas centré */
+    gap: 2rem;
+    /* Photo entière en largeur, seul le bas est rogné (≈ 770 px sur 1440) */
+    min-height: 53.5vw;
+    /* Haut : 144 px au-dessus du titre (plus grand = plus bas). Côtés : 118 px */
+    padding: 9rem 8.2vw 3rem !important;
+    background: var(--wp--preset--color--fond) url("../images/quiz/hero.webp") center top / cover no-repeat;
+  }
+
+  .eco-quiz-hero > * {
+    max-width: 45.875rem !important; /* 734 px */
+  }
+
+  .eco-quiz-hero h1 {
+    font-size: clamp(2.25rem, 3.5vw, 3.125rem); /* 50 px */
+    text-align: left;
+  }
+
+  /* 16 px entre le titre et le texte (Figma), 32 px ailleurs */
+  .eco-quiz-hero > h1 + p {
+    margin-top: -1rem !important;
+  }
+
+  .eco-quiz-hero > p {
+    max-width: 34.75rem !important; /* 556 px */
+    font-size: 1.125rem;
+    line-height: 1.39;
+  }
+
+  .eco-quiz-infos {
+    gap: 2rem !important;
+  }
+
+  .eco-quiz-infos p {
+    font-size: 1.125rem;
+  }
+
+  .eco-quiz-hero__photo {
+    display: none;
+  }
+
+  .eco-quiz-hero > .wp-block-buttons {
+    margin-top: 0 !important;
+  }
+
+  /* Bouton vert en pilule, sans bordure */
+  .eco-quiz-hero .wp-block-button__link {
+    min-height: 3.25rem;
+    padding: 0 1.75rem;
+    border-radius: var(--wp--custom--pilule);
+    font-size: 1.125rem;
+  }
+
+  /* Niveaux : 3 cartes côte à côte, 306 px, écart 24 */
+  .eco-quiz-niveaux {
+    align-items: center;
+    gap: 3rem;
+    padding: 7.5rem var(--wp--custom--marge-laterale) !important;
+  }
+
+  .eco-quiz-niveaux h2 {
+    font-size: clamp(2.25rem, 3.5vw, 3.125rem); /* 50 px */
+  }
+
+  .eco-quiz-niveaux > p {
+    font-size: 1.125rem;
+    line-height: 1.39;
+  }
+
+  .eco-quiz-niveaux__liste {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--wp--preset--spacing--l) !important;
+    width: 100%;
+  }
+
+  .eco-quiz-niveau {
+    display: flex !important;
+    flex: 0 1 19.125rem; /* 306 px */
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 2rem !important;
+    border: 0;
+    border-radius: var(--wp--custom--rayon-l);
+    text-align: center;
+  }
+
+  .eco-quiz-niveau h3 {
+    font-size: 1.375rem; /* 22 px */
+  }
+
+  .eco-quiz-niveau img {
+    width: auto;
+    height: 4.0625rem; /* 65 px */
+  }
+
+  .eco-quiz-niveau > p {
+    font-size: 1.125rem;
+    line-height: 1.39;
+  }
+
+  /* Bouton « Commencer » en bas de la carte */
+  .eco-quiz-niveau .wp-block-buttons {
+    justify-content: center;
+    margin-top: auto !important;
+  }
+
+  .eco-quiz-niveau .wp-block-button__link {
+    position: static;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--wp--custom--pilule);
+    background: var(--wp--preset--color--surface);
+    color: var(--wp--preset--color--texte);
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    transition: background var(--wp--custom--duree) ease-out,
+                color var(--wp--custom--duree) ease-out;
+  }
+
+  .eco-quiz-niveau .wp-block-button__link::before {
+    content: none;
+  }
+
+  .eco-quiz-niveau .wp-block-button__link:is(:hover, :focus-visible) {
+    background: var(--wp--preset--color--principale);
+    color: var(--wp--preset--color--fond);
+  }
+
+  /* Carte question : 1296 px, contour vert */
+  .eco-quiz-section {
+    padding: 6rem var(--wp--custom--marge-laterale) !important;
+  }
+
+  .eco-quiz-carte {
+    gap: 2.1875rem; /* 35 px */
+    padding: 2rem;
+  }
+
+  .eco-quiz-carte__entete {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    padding: 1.5rem 1rem;
+    border-bottom: 1px solid var(--wp--preset--color--texte);
+  }
+
+  .eco-quiz-carte__entete p {
+    font-size: 1.125rem;
+  }
+
+  .eco-quiz-progression {
+    flex: 1;
+  }
+
+  .eco-quiz-barre {
+    height: 1.375rem; /* 22 px */
+  }
+
+  .eco-quiz-barre__remplissage {
+    background: var(--wp--preset--color--texte);
+  }
+
+  .eco-quiz-pourcent {
+    display: inline;
+    font-size: 1.125rem;
+    white-space: nowrap;
+  }
+
+  .eco-quiz-corps {
+    gap: 2.5rem;
+    padding: 0 2rem;
+  }
+
+  .eco-quiz-question {
+    font-size: 1.375rem; /* 22 px */
+  }
+
+  /* Espace entre la question et les réponses (la légende n'est pas touchée par gap) */
+  .eco-quiz-carte .eco-quiz-question {
+    margin-bottom: 2rem;
+  }
+
+  .eco-quiz-reponses {
+    gap: 1.5rem;
+    max-width: 53.5625rem; /* 857 px */
+  }
+
+  .eco-quiz-reponse {
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 3rem;
+  }
+
+  .eco-quiz-pastille {
+    width: 2.25rem; /* 36 px */
+    height: 2.25rem;
+    margin-top: 0;
+  }
+
+  .eco-quiz-reponse__texte {
+    font-size: 1.125rem;
+    line-height: 1.39;
+  }
+
+  .eco-quiz-nav {
+    padding: 0 2rem;
+  }
+
+  .eco-quiz-precedente {
+    color: var(--wp--preset--color--principale);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .eco-quiz-precedente:hover {
+    color: var(--wp--preset--color--texte);
+  }
+
+  .eco-quiz-suivante {
+    min-height: 3.25rem;
+    padding: 0 1.75rem;
+    border-radius: var(--wp--custom--pilule);
+    background: var(--wp--preset--color--surface);
+    color: var(--wp--preset--color--texte);
+    font-size: 1.125rem;
+    font-weight: 400;
+  }
+
+  .eco-quiz-suivante:hover:not(:disabled) {
+    background: var(--wp--preset--color--fond);
+  }
+
+  /* Résultat : fond blanc, blocs de 1296 px */
+  .eco-quiz-resultat {
+    align-items: center;
+    gap: 3rem;
+    padding: 6rem var(--wp--custom--marge-laterale) !important;
+    background: none;
+  }
+
+  .eco-quiz-score-carte {
+    gap: var(--wp--preset--spacing--l);
+    padding: 4rem !important;
+    border-radius: var(--wp--custom--rayon-l);
+    background: var(--wp--preset--color--surface);
+  }
+
+  .eco-quiz-titre-resultat {
+    color: var(--wp--preset--color--texte);
+    font-size: 1.125rem;
+  }
+
+  .eco-quiz-score {
+    color: var(--wp--preset--color--texte);
+    font-size: 4rem; /* 64 px */
+    font-weight: 300;
+  }
+
+  .eco-quiz-message {
+    font-size: 1.25rem;
+  }
+
+  .eco-quiz-resultat .wp-block-button__link {
+    min-height: 3.25rem;
+    padding: 0 1.75rem;
+    font-size: 1.125rem;
+    font-weight: 400;
+  }
+
+  .eco-quiz-compte {
+    gap: var(--wp--preset--spacing--m) !important;
+    padding: 0.75rem 2rem !important;
+  }
+
+  .eco-quiz-compte p {
+    font-size: 1.125rem;
+  }
+
+  .eco-quiz-resultat h2 {
+    margin-bottom: -2rem !important; /* 16 px au-dessus de la correction (48 - 32) */
+    font-size: clamp(1.5rem, 2.2vw, 1.9375rem); /* 31 px */
+  }
+
+  .eco-quiz-correction__resume {
+    padding: 1rem 1.5rem;
+    font-size: 1.125rem;
+  }
+
+  .eco-quiz-correction__icone {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .eco-quiz-correction__detail {
+    padding: 1rem 4.5rem;
+  }
+
+  .eco-quiz-correction__detail p {
+    font-size: 1.125rem;
+    line-height: 1.39;
+  }
+
+  .eco-quiz-pratique {
+    padding: 1.5rem 2.5rem !important;
+    background: var(--wp--preset--color--surface);
+  }
+
+  .eco-quiz-pratique > p {
+    font-size: 1.125rem;
+  }
+}
