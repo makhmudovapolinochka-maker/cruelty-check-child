@@ -1,5 +1,5 @@
 /* =========================================================
-   CRUELTY CHECK — Page « Éco-quiz » (v1.8)
+   CRUELTY CHECK — Page « Éco-quiz » (v1.9)
    Construite À LA MAIN dans l'éditeur (Groupe, Titre, Paragraphe,
    Image, Boutons). La carte question, le score et la correction
    sont remplis par assets/js/quiz.js.
@@ -251,6 +251,11 @@
 
 .eco-quiz-section > * {
   margin: 0 !important;
+}
+
+/* La carte prend toute la largeur (annule les 645 px du groupe « constrained » de WP) */
+.eco-quiz-zone > * {
+  max-width: none !important;
 }
 
 /* Texte affiché avant de choisir un niveau, et en fin de quiz */
