@@ -493,7 +493,7 @@
   flex-direction: column;
   gap: var(--wp--preset--spacing--l);
   padding: 3rem var(--wp--preset--spacing--l) !important;
-  background: var(--wp--preset--color--surface);
+  background: var(--wp--preset--color--blanc);
 }
 
 .eco-quiz-resultat > * {
@@ -512,7 +512,8 @@
   align-items: center;
   gap: var(--wp--preset--spacing--m);
   padding: var(--wp--preset--spacing--m) !important;
-  background: var(--wp--preset--color--fond);
+  border-radius: var(--wp--custom--rayon-m);
+  background: var(--wp--preset--color--surface); /* rose sur fond blanc */
   text-align: center;
 }
 
@@ -521,13 +522,13 @@
 }
 
 .eco-quiz-titre-resultat {
-  color: var(--wp--preset--color--principale);
+  color: var(--wp--preset--color--texte);
   font-size: 0.8125rem;
   font-weight: 700;
 }
 
 .eco-quiz-score {
-  color: var(--wp--preset--color--principale);
+  color: var(--wp--preset--color--texte);
   font-size: 2.5rem;
   font-weight: 700;
   line-height: 1;
@@ -677,7 +678,7 @@
   gap: var(--wp--preset--spacing--m) !important;
   padding: var(--wp--preset--spacing--m) !important;
   border-radius: var(--wp--custom--rayon-m);
-  background: var(--wp--preset--color--fond);
+  background: var(--wp--preset--color--surface); 
 }
 
 .eco-quiz-pratique > * {
@@ -978,6 +979,27 @@
 
   .eco-quiz-compte p {
     font-size: 1.125rem;
+  }
+
+  /* Desktop : « Crée un compte gratuit » = lien souligné (Figma), pas un bouton.
+     !important : bordure prune des boutons (theme.json) */
+  .eco-quiz-resultat .eco-quiz-compte .wp-block-button__link {
+    min-height: 0;
+    padding: 0;
+    border: 0 !important;
+    border-radius: 0;
+    background: none;
+    color: var(--wp--preset--color--principale);
+    font-size: 1.125rem;
+    font-style: italic;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .eco-quiz-resultat .eco-quiz-compte .wp-block-button__link:is(:hover, :focus-visible) {
+    background: none;
+    text-decoration-thickness: 2px;
   }
 
   .eco-quiz-resultat h2 {
