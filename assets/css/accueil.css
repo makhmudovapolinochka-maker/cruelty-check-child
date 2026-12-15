@@ -123,7 +123,13 @@
 /* Tablette et plus : texte à gauche, comme Figma */
 @media (min-width: 782px) {
   .eco-hero.eco-hero {
-    min-height: clamp(36rem, 57vw, 51.25rem) !important; /* 820 px sur 1440 */
+    /* 820 px sur 1440, mais jamais plus haut que l'écran moins le header
+       moins 10 px : une petite bande de la section suivante reste visible
+       et invite à descendre */
+    min-height: min(
+      clamp(36rem, 57vw, 51.25rem),
+      calc(100svh - var(--wp--custom--hauteur-header) - var(--wp-admin--admin-bar--height, 0px) - 0.625rem)
+    ) !important;
     padding: clamp(5rem, 11vw, 9.875rem) 4.6vw clamp(4rem, 9vw, 7.5rem) !important;
     justify-content: flex-start !important;
   }
@@ -138,9 +144,13 @@
     background: none;
   }
 
+  /* Photo calée en haut : si le hero est plus bas que 820 px, on coupe
+     seulement le bas de la photo. Les produits et le lapin restent à
+     leur place, entre le texte et le bouton (comme Figma).
+     !important : point focal écrit par Gutenberg dans style="…" */
   .eco-hero .wp-block-cover__image-background {
     display: block;
-    object-position: center;
+    object-position: center top !important;
   }
 
   .eco-hero h1 + p {
@@ -159,9 +169,13 @@
   }
 
   /* Bouton : 240 × 60, pilule, texte 21,6 px (Figma) */
+  /* Bouton poussé en bas du hero (margin-top: auto) : 222 px sous le
+     texte quand le hero fait 820 px, moins si l'écran est plus bas.
+     Au moins 48 px entre le texte et le bouton.
+     !important : marge « flow » écrite par WordPress entre les blocs */
   .eco-hero .wp-block-buttons {
-    margin-top: 0;
-    padding-top: clamp(3rem, 15.4vw, 13.875rem); /* 222 px sur 1440 */
+    margin-top: auto !important;
+    padding-top: 3rem;
   }
 
   .eco-hero .wp-element-button {
