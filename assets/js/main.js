@@ -50,3 +50,79 @@ document.querySelectorAll(".eco-nav a.wp-block-navigation-item__content").forEac
     lien.removeAttribute("aria-current");
   }
 });
+
+// 4. FAQ du Guide : ouverture et fermeture douces des questions
+//    Les blocs « Détails » s'ouvrent d'un coup par défaut.
+//    On anime la hauteur de la case (Web Animations API).
+//    Mouvement réduit demandé ou navigateur ancien : ouverture normale.
+const questionsFaq = document.querySelectorAll(".eco-guide-faq details");
+const mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function animerQuestion(details, ouvrir) {
+  const hauteurDepart = details.getBoundingClientRect().height;
+
+  // Une animation déjà en cours (double clic) repart d'où elle en est
+  if (details.animationFaq) {
+    details.animationFaq.cancel();
+  }
+
+  // Mesure des deux hauteurs (fermée / ouverte) avant d'animer
+  details.open = false;
+  const hauteurFermee = details.getBoundingClientRect().height;
+  details.open = true;
+  const hauteurOuverte = details.getBoundingClientRect().height;
+
+  details.dataset.etat = ouvrir ? "ouverture" : "fermeture";
+  details.style.overflow = "hidden";
+  details.style.boxSizing = "border-box";
+
+  const animation = details.animate(
+    { height: [hauteurDepart + "px", (ouvrir ? hauteurOuverte : hauteurFermee) + "px"] },
+    { duration: 450, easing: "cubic-bezier(0.22, 1, 0.36, 1)" } // départ rapide, arrivée douce
+  );
+  details.animationFaq = animation;
+
+  // La réponse apparaît en fondu pendant l'ouverture
+  if (ouvrir) {
+    details.querySelectorAll(":scope > :not(summary)").forEach((reponse) => {
+      reponse.animate({ opacity: [0, 1] }, { duration: 450, easing: "ease-out" });
+    });
+  }
+
+  const nettoyer = () => {
+    details.style.overflow = "";
+    details.style.boxSizing = "";
+    details.animationFaq = null;
+  };
+
+  animation.onfinish = () => {
+    details.open = ouvrir;
+    delete details.dataset.etat;
+    nettoyer();
+  };
+  animation.oncancel = nettoyer;
+}
+
+questionsFaq.forEach((details) => {
+  const question = details.querySelector("summary");
+
+  if (!question || typeof details.animate !== "function") {
+    return;
+  }
+
+  // Le clic (et Entrée / Espace au clavier) passe par le summary
+  question.addEventListener("click", (evenement) => {
+    if (mouvementReduit.matches) {
+      return; // ouverture immédiate, comme avant
+    }
+
+    evenement.preventDefault();
+
+    // Pendant une animation, un nouveau clic inverse le sens
+    const ouvrir = details.dataset.etat
+      ? details.dataset.etat === "fermeture"
+      : !details.open;
+
+    animerQuestion(details, ouvrir);
+  });
+});
