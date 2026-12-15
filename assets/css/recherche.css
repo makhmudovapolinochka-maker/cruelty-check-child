@@ -692,3 +692,70 @@
     padding: var(--wp--custom--espace-section) var(--wp--custom--marge-laterale);
   }
 }
+
+
+/* =========================================================
+   Source (page Recherche) : même style que les sources du Guide.
+   Placée hors de <main> : la section Recherche reste seule dans
+   <main> et garde toute la hauteur de l'écran (:only-child).
+   ========================================================= */
+.wp-site-blocks > .eco-sources {
+  margin-block-start: 0; /* pas de bande entre la recherche et la source */
+}
+
+.eco-sources {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--l);
+  padding: var(--wp--preset--spacing--xl) var(--wp--preset--spacing--l);
+  border-top: 1px solid rgb(27 52 39 / 0.15);
+  background: var(--wp--preset--color--fond);
+}
+
+/* !important : marges « flow » de WordPress entre les blocs */
+.eco-sources > * {
+  margin: 0 !important;
+}
+
+.eco-sources__titre {
+  font-size: 1.375rem; /* 22 px mobile */
+}
+
+.eco-sources__liste {
+  padding-left: 0;
+  list-style: none; /* une ligne par source, sans puce */
+  line-height: 1.5;
+}
+
+.eco-sources__liste li {
+  margin: 0;
+}
+
+.eco-sources a {
+  color: var(--wp--preset--color--texte);
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 782px) {
+  .eco-sources {
+    padding: 5rem var(--wp--custom--marge-laterale);
+  }
+
+  .eco-sources__titre {
+    font-size: clamp(1.75rem, 2.8vw, 2.5rem); /* 40 px */
+  }
+
+  .eco-sources__liste {
+    font-size: 1.125rem;
+    line-height: 1.39; /* 18 / 25 */
+  }
+
+  /* Bloc de 1176 px centré, comme sur le Guide.
+     !important : marges remises à 0 plus haut */
+  .eco-sources > * {
+    width: 100%;
+    max-width: 73.5rem;
+    margin-right: auto !important;
+    margin-left: auto !important;
+  }
+}

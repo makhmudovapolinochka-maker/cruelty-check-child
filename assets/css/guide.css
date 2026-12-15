@@ -533,6 +533,12 @@
   content: "−" / "";
 }
 
+/* Pendant l'animation de fermeture (main.js), la case est encore
+   ouverte : le « + » revient tout de suite, sans attendre la fin */
+.eco-guide-faq details[data-etat="fermeture"] summary::after {
+  content: "+" / "";
+}
+
 /* Pas de cadre au clic de souris ; le cadre prune reste au clavier (accessibilité) */
 .eco-guide-faq summary:focus {
   outline: none;
