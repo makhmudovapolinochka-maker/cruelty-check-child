@@ -128,7 +128,7 @@
        et invite à descendre */
     min-height: min(
       clamp(36rem, 57vw, 51.25rem),
-      calc(100svh - var(--wp--custom--hauteur-header) - 0.625rem)
+      calc(100svh - var(--wp--custom--hauteur-header) - var(--wp-admin--admin-bar--height, 0px) - 0.625rem)
     ) !important;
     padding: clamp(5rem, 11vw, 9.875rem) 4.6vw clamp(4rem, 9vw, 7.5rem) !important;
     justify-content: flex-start !important;
@@ -144,9 +144,13 @@
     background: none;
   }
 
+  /* Photo calée en haut : si le hero est plus bas que 820 px, on coupe
+     seulement le bas de la photo. Les produits et le lapin restent à
+     leur place, entre le texte et le bouton (comme Figma).
+     !important : point focal écrit par Gutenberg dans style="…" */
   .eco-hero .wp-block-cover__image-background {
     display: block;
-    object-position: center;
+    object-position: center top !important;
   }
 
   .eco-hero h1 + p {
