@@ -299,6 +299,19 @@ body {
   }
 }
 
+/* Petits téléphones (moins de 480 px) : logo plus petit et marges réduites,
+   pour que le logo, FR / EN et le burger tiennent sur une ligne */
+@media (max-width: 479px) {
+  .eco-header {
+    gap: 0.75rem;
+    padding-inline: 1rem;
+  }
+
+  .eco-header .eco-logo-entete img {
+    width: min(14.5rem, calc(100vw - 11rem));
+  }
+}
+
 /* Grand écran (1024 px et plus) : menu visible, FR / EN et bouton à droite */
 @media (min-width: 1024px) {
   .eco-header {
