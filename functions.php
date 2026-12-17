@@ -12,6 +12,12 @@ require_once get_stylesheet_directory() . '/inc/langues.php';
 // Chatbot « Ton assistant » (extension Eco IA) : bulle en bas à droite
 require_once get_stylesheet_directory() . '/inc/chatbot.php';
 
+// SEO : meta description depuis le champ « Extrait » de chaque page
+require_once get_stylesheet_directory() . '/inc/seo.php';
+
+// Polices : préchargement pour limiter le décalage du texte (CLS)
+require_once get_stylesheet_directory() . '/inc/polices.php';
+
 // Polices : 2 familles (Source Serif 4 + Pinyon Script) hébergées dans
 // assets/fonts et déclarées dans theme.json (RGPD : rien chez Google)
 
