@@ -354,6 +354,12 @@
   outline: none; /* reçoit le focus par JS, pas au clavier */
 }
 
+/* Mobile : espace entre la question et les réponses
+   (le gap ne s'applique pas à la légende) */
+.eco-quiz-carte .eco-quiz-question {
+  margin-bottom: 1.25rem;
+}
+
 .eco-quiz-reponses {
   display: flex;
   flex-direction: column;
@@ -925,15 +931,15 @@
     min-height: 3.25rem;
     padding: 0 1.75rem;
     border-radius: var(--wp--custom--pilule);
-    background: var(--wp--preset--color--surface);
-    color: var(--wp--preset--color--texte);
+    background: var(--wp--preset--color--texte);
+    color: var(--wp--preset--color--fond);
     font-size: 1.125rem;
     font-weight: 400;
   }
 
   .eco-quiz-suivante:hover:not(:disabled) {
-    background: var(--wp--preset--color--fond);
-  }
+    background: var(--wp--preset--color--principale);
+    }
 
   /* Résultat : fond blanc, blocs de 1296 px */
   .eco-quiz-resultat {
