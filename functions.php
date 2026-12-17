@@ -9,6 +9,9 @@ require_once get_stylesheet_directory() . '/inc/compte.php';
 // Sélecteur de langue FR / EN (Polylang)
 require_once get_stylesheet_directory() . '/inc/langues.php';
 
+// Chatbot « Ton assistant » (extension Eco IA) : bulle en bas à droite
+require_once get_stylesheet_directory() . '/inc/chatbot.php';
+
 // Polices : 2 familles (Source Serif 4 + Pinyon Script) hébergées dans
 // assets/fonts et déclarées dans theme.json (RGPD : rien chez Google)
 
