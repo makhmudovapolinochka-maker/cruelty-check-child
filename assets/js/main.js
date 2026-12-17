@@ -78,14 +78,14 @@ function animerQuestion(details, ouvrir) {
 
   const animation = details.animate(
     { height: [hauteurDepart + "px", (ouvrir ? hauteurOuverte : hauteurFermee) + "px"] },
-    { duration: 450, easing: "cubic-bezier(0.22, 1, 0.36, 1)" } // départ rapide, arrivée douce
+    { duration: 400, easing: "cubic-bezier(0.22, 1, 0.36, 1)" } // départ rapide, arrivée douce
   );
   details.animationFaq = animation;
 
   // La réponse apparaît en fondu pendant l'ouverture
   if (ouvrir) {
     details.querySelectorAll(":scope > :not(summary)").forEach((reponse) => {
-      reponse.animate({ opacity: [0, 1] }, { duration: 450, easing: "ease-out" });
+      reponse.animate({ opacity: [0, 1] }, { duration: 400, easing: "ease-out" });
     });
   }
 
