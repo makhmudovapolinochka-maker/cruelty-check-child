@@ -1,0 +1,319 @@
+/* =========================================================
+   CRUELTY CHECK — Chatbot « Ton assistant »
+   Bulle en bas à droite sur toutes les pages, panneau qui s'ouvre.
+   Maquettes Figma « Les états du chatbot » : bulle avec la phrase
+   seule (pas d'icône), en-tête + croix, mention de transparence,
+   « Nouvelle conversation » à gauche, « Envoyer » à droite.
+   Mobile : panneau sur tout l'écran, grande croix.
+
+   Le contenu du panneau (classes .ecologis…) vient de l'extension
+   Eco IA, dont le CSS est chargé APRÈS celui-ci : les sélecteurs
+   commencent par .eco-chat pour passer devant, sans !important.
+   ========================================================= */
+
+/* ---------- Bulle fermée ---------- */
+.eco-chat {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1000;
+}
+
+.eco-chat__bulle {
+  min-height: 3rem; /* 48 px : facile à toucher */
+  padding: 0.75rem 1.5rem;
+  border: var(--wp--custom--bordure) solid var(--wp--preset--color--fond);
+  border-radius: var(--wp--custom--pilule);
+  background: var(--wp--preset--color--texte);
+  color: var(--wp--preset--color--fond);
+  box-shadow: var(--wp--custom--ombre);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--wp--custom--duree) ease-out;
+}
+
+.eco-chat__bulle:hover {
+  background: var(--wp--preset--color--principale);
+}
+
+.eco-chat__bulle:focus-visible,
+.eco-chat__fermer:focus-visible {
+  outline: 3px solid var(--wp--preset--color--principale);
+  outline-offset: 3px;
+}
+
+/* ---------- Panneau ouvert : tout l'écran sur mobile ---------- */
+.eco-chat__panneau {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--wp--preset--color--fond);
+  color: var(--wp--preset--color--texte);
+}
+
+/* L'attribut hidden doit gagner sur display: flex */
+.eco-chat__panneau[hidden],
+.eco-chat__bulle[hidden] {
+  display: none;
+}
+
+.eco-chat__entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--wp--preset--color--texte);
+  color: var(--wp--preset--color--fond);
+}
+
+.eco-chat__entete p {
+  margin: 0;
+}
+
+.eco-chat__nom {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.eco-chat__sous-titre {
+  font-size: 0.8125rem;
+  opacity: 0.85;
+}
+
+/* Grande croix : 48 px sur mobile */
+.eco-chat__fermer {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: var(--wp--custom--bordure) solid var(--wp--preset--color--fond);
+  border-radius: var(--wp--custom--rayon);
+  background: transparent;
+  color: var(--wp--preset--color--fond);
+  cursor: pointer;
+}
+
+.eco-chat__fermer svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.eco-chat__corps {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem 1.25rem 2.5rem; /* plus d'espace en bas */
+}
+
+/* ---------- Contenu de l'extension (.ecologis) ---------- */
+.eco-chat .ecologis {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: none;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.eco-chat .ecologis > *,
+.eco-chat .ecologis p {
+  margin: 0;
+}
+
+/* Étiquette « Version connectée » et titre : déjà dans la bulle et l'en-tête */
+.eco-chat .ecologis__version,
+.eco-chat .ecologis__titre {
+  display: none;
+}
+
+/* Phrase d'accueil : première bulle du chatbot */
+.eco-chat .ecologis__accroche {
+  align-self: flex-start;
+  max-width: 90%;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgb(27 52 39 / 0.12);
+  border-radius: var(--wp--custom--rayon-m);
+  background: var(--wp--preset--color--blanc);
+}
+
+/* Mention de transparence : encadré avec un trait à gauche */
+.eco-chat .ecologis__mention {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--wp--preset--color--texte);
+  border-radius: 0 var(--wp--custom--rayon) var(--wp--custom--rayon) 0;
+  background: var(--wp--preset--color--surface);
+  color: var(--wp--preset--color--texte);
+  font-size: 0.8125rem;
+}
+
+/* Conversation */
+.eco-chat .ecologis__conversation {
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.eco-chat .ecologis__conversation:empty {
+  display: none;
+}
+
+.eco-chat .ecologis__bulle {
+  max-width: 90%;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgb(27 52 39 / 0.12);
+  border-radius: var(--wp--custom--rayon-m);
+  background: var(--wp--preset--color--blanc);
+}
+
+.eco-chat .ecologis__bulle--personne {
+  border-color: transparent;
+  background: var(--wp--preset--color--surface);
+}
+
+.eco-chat .ecologis__etiquette--ia {
+  color: var(--wp--preset--color--texte);
+}
+
+.eco-chat .ecologis .ecologis__lien {
+  color: var(--wp--preset--color--principale);
+  font-weight: 700;
+}
+
+/* Boutons de la FAQ (version sans IA et plan B) */
+.eco-chat .ecologis .ecologis__boutons {
+  gap: 0.5rem;
+}
+
+.eco-chat .ecologis .ecologis__boutons .ecologis__secondaire {
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--wp--preset--color--principale);
+  color: var(--wp--preset--color--principale);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+/* Champ de question */
+.eco-chat .ecologis__champ {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.eco-chat .ecologis__champ textarea {
+  margin-top: 0.4rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgb(27 52 39 / 0.3);
+  border-radius: var(--wp--custom--rayon);
+  background: var(--wp--preset--color--blanc);
+  color: var(--wp--preset--color--texte);
+  resize: none;
+}
+
+.eco-chat .ecologis__champ textarea:focus-visible {
+  outline: 3px solid var(--wp--preset--color--principale);
+  outline-offset: 1px;
+}
+
+.eco-chat .ecologis__compteur {
+  margin-top: 0.25rem;
+  text-align: right;
+}
+
+.eco-chat .ecologis__compteur,
+.eco-chat .ecologis__rappel {
+  color: var(--wp--preset--color--texte);
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+/* Boutons du formulaire : « Nouvelle conversation » à gauche, « Envoyer » à droite */
+.eco-chat .ecologis__question-libre > p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.eco-chat .ecologis__question-libre > p .ecologis__secondaire {
+  order: -1;
+}
+
+.eco-chat .ecologis button {
+  min-height: 2.75rem; /* 44 px */
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--wp--preset--color--texte);
+  border-radius: var(--wp--custom--pilule);
+  background: var(--wp--preset--color--texte);
+  color: var(--wp--preset--color--fond);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.eco-chat .ecologis .ecologis__secondaire {
+  background: transparent;
+  color: var(--wp--preset--color--texte);
+}
+
+.eco-chat .ecologis button:focus-visible,
+.eco-chat .ecologis a:focus-visible {
+  outline: 3px solid var(--wp--preset--color--principale);
+  outline-offset: 2px;
+}
+
+/* Bouton de démonstration (personnes connectées) : plus discret */
+.eco-chat .ecologis__bascule {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.eco-chat .ecologis__bascule label {
+  min-height: 2.75rem;
+}
+
+/* ---------- Tablette et ordinateur : panneau flottant ---------- */
+@media (min-width: 782px) {
+  .eco-chat {
+    right: 1.5rem;
+    bottom: 1.5rem;
+  }
+
+  .eco-chat__panneau {
+    inset: auto 1.5rem 1.5rem auto;
+    width: min(26rem, calc(100vw - 3rem));
+    height: min(40rem, calc(100vh - 3rem));
+    overflow: hidden;
+    border-radius: var(--wp--custom--rayon-l);
+    box-shadow: var(--wp--custom--ombre-sombre);
+  }
+
+  .eco-chat__fermer {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .eco-chat__fermer svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+/* Apparition douce du panneau, sauf si mouvement réduit demandé */
+@media (prefers-reduced-motion: no-preference) {
+  .eco-chat__panneau:not([hidden]) {
+    animation: eco-chat-ouvrir 0.25s ease-out;
+  }
+
+  @keyframes eco-chat-ouvrir {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+}
