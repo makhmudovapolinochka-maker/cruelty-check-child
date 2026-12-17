@@ -219,11 +219,9 @@ body {
   font-size: 1rem;
 }
 
-/* FR / EN + « Se connecter » : cachés sous 1024 px (dans le menu burger).
-   Sélecteur à 2 classes : WordPress écrit « body .is-layout-flex { display: flex } » */
-.eco-header .eco-header__actions {
-  display: none;
-}
+/* FR / EN visible partout ; « Se connecter » caché sous 1024 px
+   (il est dans le menu burger). Sous 1024 px, FR / EN se place
+   juste avant le burger (voir le bloc max-width plus bas). */
 
 .eco-langues {
   margin: 0;
@@ -234,6 +232,23 @@ body {
 
 .eco-langues__actif {
   color: var(--wp--preset--color--surface);
+}
+
+/* Lien vers l'autre langue : même couleur que le texte du header */
+.eco-langues__lien {
+  color: var(--wp--preset--color--fond);
+  text-decoration: none;
+}
+
+.eco-langues__lien:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.eco-langues__lien:focus-visible {
+  outline: 2px solid var(--wp--preset--color--surface);
+  outline-offset: 3px;
+  border-radius: 0.125rem;
 }
 
 /* Bouton « Se connecter » : pilule rose poudré, texte vert */
@@ -267,6 +282,19 @@ body {
   }
 
   .eco-header .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+    display: none;
+  }
+
+  /* Ordre : logo à gauche, puis FR / EN et le burger à droite */
+  .eco-header .eco-nav {
+    order: 2;
+  }
+
+  .eco-header .eco-header__actions {
+    margin-left: auto;
+  }
+
+  .eco-header .eco-header__actions .wp-block-buttons {
     display: none;
   }
 }

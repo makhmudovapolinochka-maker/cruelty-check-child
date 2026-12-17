@@ -6,6 +6,9 @@ require_once get_stylesheet_directory() . '/inc/produits.php';
 // Compte : inscription et connexion sans plugin (bloc Shortcode [eco_compte])
 require_once get_stylesheet_directory() . '/inc/compte.php';
 
+// Sélecteur de langue FR / EN (Polylang)
+require_once get_stylesheet_directory() . '/inc/langues.php';
+
 // Polices : 2 familles (Source Serif 4 + Pinyon Script) hébergées dans
 // assets/fonts et déclarées dans theme.json (RGPD : rien chez Google)
 
