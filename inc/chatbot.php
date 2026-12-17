@@ -85,3 +85,25 @@ add_action( 'wp_footer', function () {
 	</div>
 	<?php
 }, 5 );
+
+/**
+ * Textes du chatbot écrits dans le code de l'extension (pas dans Réglages › Eco IA).
+ * On les remplace par ceux de notre document (Feuilles-Equipe-04), juste avant
+ * le script de l'extension. Vaut pour la bulle ET pour la page « Chatbot ».
+ */
+add_action( 'wp_footer', function () {
+	if ( ! wp_script_is( 'eco-ia-ecologis', 'enqueued' ) ) {
+		return;
+	}
+	$messages = array(
+		// Question avec un e-mail, un téléphone ou un lien
+		'donnee_perso' => 'Oh... pourriez-vous retirer votre e-mail, tél, nom, je ne veux que savoir si vous êtes un consommateur de make-up responsable.',
+	);
+	wp_add_inline_script(
+		'eco-ia-ecologis',
+		'if (window.ECOLOGIS && ECOLOGIS.textes && ECOLOGIS.textes.chatbot) {'
+			. 'Object.assign(ECOLOGIS.textes.chatbot.messages, ' . wp_json_encode( $messages ) . ');'
+			. '}',
+		'before'
+	);
+}, 15 );
